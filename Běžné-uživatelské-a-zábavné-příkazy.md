@@ -1,0 +1,231 @@
+# 🎉 Uživatelské a Zábavné Příkazy
+
+Tento modul rozšiřuje funkčnost vašeho bota o řadu užitečných a zábavných příkazů pro všechny členy serveru. Obsahuje také systém **AFK zpráv**, který informuje ostatní, když jste nepřítomni.
+
+---
+
+## ⚙️ Důležitá oprávnění bota pro správnou funkci
+
+Aby mohl modul správně fungovat, ujistěte se, že bot má na vašem Discord serveru následující **oprávnění**:
+
+* **Číst zprávy/Zobrazit kanály**: Aby bot mohl detekovat a číst zprávy, zejména pro funkci AFK.
+* **Posílat zprávy**: Aby bot mohl odesílat odpovědi na příkazy a oznámení.
+* **Používat příkazy aplikací**: Aby bot mohl reagovat na `/slash` příkazy.
+* **Spravovat zprávy**: Pro příkaz `/say` (pokud ho používá moderátor).
+* **Měnit přezdívky**: Pro možnost bota měnit přezdívky (není přímo v kódu, ale obecně dobré mít pro boty).
+
+---
+
+## 💡 Co modul umí?
+
+### 1. Obecné uživatelské příkazy
+
+* **Zobrazení času**: Zobrazí aktuální datum a čas bota.
+* **Vykřičení zprávy (`/say`)**: Moderátoři mohou poslat zprávu jménem bota do libovolného kanálu.
+* **Měření odezvy (`/latency`)**: Moderátoři mohou změřit odezvu bota na Discord API.
+* **Generování náhodného čísla**: Vygeneruje náhodné číslo v zadaném rozmezí.
+* **Informace o botovi**: Zobrazí stručné informace o historii a účelu bota.
+* **Poslání objetí (`/hug`)**: Poslání virtuálního objetí jinému uživateli.
+* **Pochválení uživatele (`/compliment`)**: Odeslání náhodného komplimentu určenému uživateli.
+* **Získání avataru (`/avatar`)**: Zobrazí avatar zvoleného uživatele (nebo váš).
+* **Informace o serveru (`/serverinfo`)**: Zobrazí základní informace o Discord serveru.
+* **Informace o uživateli (`/userinfo`)**: Zobrazí základní informace o zvoleném uživateli (nebo o vás).
+
+### 2. Zábavné příkazy s cooldowny
+
+* **"Už je patch?" (`/uzjepatch`)**: Bot odpoví jednou z předdefinovaných vtipných hlášek ohledně aktualizací, s 5sekundovým cooldownem na uživatele.
+* **Vygenerování vtipu (`/vtip`)**: Bot vygeneruje náhodný vtip ze seznamu, s 5sekundovým cooldownem na uživatele.
+
+### 3. AFK systém
+
+* **Nastavení AFK zprávy (`/afk`)**: Uživatelé si mohou nastavit status AFK se zprávou.
+* **Odebrání AFK zprávy (`/afkremove`)**: Uživatelé mohou svůj AFK status zrušit.
+* **Automatické upozornění**: Pokud někdo zmíní AFK uživatele, bot automaticky odpoví nastavenou AFK zprávou tohoto uživatele.
+
+---
+
+## 🚀 Jak používat modul?
+
+### 1. Obecné uživatelské příkazy
+
+#### a. Zobrazení času: `/hodiny`
+Zobrazí aktuální datum a čas bota.
+
+* **Jak použít:**
+    ```
+    /hodiny
+    ```
+* **Co se stane:** Bot odpoví aktuálním datem a časem v časové zóně Praha. Tato zpráva je **ephemeral** (viditelná jen pro vás).
+
+#### b. Vykřičení zprávy: `/say` (MOD)
+Poslání zprávy jménem bota do vybraného kanálu.
+
+* **Jak použít:**
+    ```
+    /say message:<vaše zpráva> channel:<#kanál>
+    ```
+* **Parametry:**
+    * `message`: Text, který má bot odeslat.
+    * `channel`: Kanál, do kterého se má zpráva odeslat.
+* **Příklad:**
+    ```
+    /say message:Vítejte na našem serveru! channel:#general
+    ```
+
+#### c. Měření API odezvy: `/latency` (MOD)
+Měří, jak rychle bot reaguje na požadavky z Discord API.
+
+* **Jak použít:**
+    ```
+    /latency
+    ```
+* **Co se stane:** Bot zobrazí odezvu v milisekundách.
+
+#### d. Vygenerování náhodného čísla: `/random`
+Vygeneruje náhodné celé číslo v zadaném rozmezí.
+
+* **Jak použít:**
+    ```
+    /random min_value:<minimální_číslo> max_value:<maximální_číslo>
+    ```
+* **Parametry:**
+    * `min_value`: Nejnižší možné číslo.
+    * `max_value`: Nejvyšší možné číslo.
+* **Příklad:**
+    ```
+    /random min_value:1 max_value:100
+    ```
+
+#### e. Informace o botovi: `/about`
+Zobrazí popis a historii bota.
+
+* **Jak použít:**
+    ```
+    /about
+    ```
+* **Co se stane:** Bot odešle text o sobě. Zpráva je **ephemeral**.
+
+#### f. Poslání objetí: `/hug`
+Pošle virtuální objetí jinému uživateli.
+
+* **Jak použít:**
+    ```
+    /hug user:<@uživatel>
+    ```
+* **Parametry:**
+    * `user`: Uživatel, kterému chcete poslat objetí.
+* **Příklad:**
+    ```
+    /hug user:@PetrNovak
+    ```
+
+#### g. Pochválení uživatele: `/compliment`
+Pošle náhodný kompliment vybranému uživateli.
+
+* **Jak použít:**
+    ```
+    /compliment user:<@uživatel>
+    ```
+* **Parametry:**
+    * `user`: Uživatel, kterého chcete pochválit.
+* **Příklad:**
+    ```
+    /compliment user:@AnnaMala
+    ```
+
+#### h. Získání avataru uživatele: `/avatar`
+Zobrazí odkaz na avatar zvoleného uživatele. Pokud uživatel není zadán, zobrazí váš avatar.
+
+* **Jak použít:**
+    ```
+    /avatar user:<@uživatel (volitelné)>
+    ```
+* **Parametry:**
+    * `user` (volitelné): Uživatel, jehož avatar chcete vidět.
+* **Příklad:**
+    ```
+    /avatar user:@JanaDvorakova
+    ```
+    nebo
+    ```
+    /avatar
+    ```
+
+#### i. Získání informací o serveru: `/serverinfo`
+Zobrazí základní statistiky a informace o aktuálním Discord serveru.
+
+* **Jak použít:**
+    ```
+    /serverinfo
+    ```
+* **Co se stane:** Bot vypíše název serveru, ID, počet členů a datum vytvoření.
+
+#### j. Získání informací o uživateli: `/userinfo`
+Zobrazí základní informace o zvoleném uživateli. Pokud uživatel není zadán, zobrazí informace o vás.
+
+* **Jak použít:**
+    ```
+    /userinfo user:<@uživatel (volitelné)>
+    ```
+* **Parametry:**
+    * `user` (volitelné): Uživatel, o kterém chcete informace.
+* **Příklad:**
+    ```
+    /userinfo user:@PavelCerny
+    ```
+    nebo
+    ```
+    /userinfo
+    ```
+
+---
+
+### 2. Zábavné příkazy s cooldowny
+
+#### a. "Už vyšel patch?": `/uzjepatch`
+Zeptá se bota, zda už vyšla nová aktualizace. Bot odpoví jednou z vtipných hlášek.
+
+* **Jak použít:**
+    ```
+    /uzjepatch
+    ```
+* **Cooldown:** 5 sekund na uživatele.
+* **Co se stane:** Bot odpoví náhodnou předdefinovanou hláškou. Pokud se pokusíte použít příkaz příliš brzy, bot vás upozorní na zbývající čas.
+
+#### b. Vygenerování náhodného vtipu: `/vtip`
+Bot vám poví náhodný vtip.
+
+* **Jak použít:**
+    ```
+    /vtip
+    ```
+* **Cooldown:** 5 sekund na uživatele.
+* **Co se stane:** Bot odpoví náhodným vtipem ze svého seznamu. Pokud se pokusíte použít příkaz příliš brzy, bot vás upozorní na zbývající čas.
+
+---
+
+### 3. AFK systém
+
+#### a. Nastavení AFK zprávy: `/afk`
+Nastaví váš status na "pryč od klávesnice" (AFK) s vlastní zprávou.
+
+* **Jak použít:**
+    ```
+    /afk message:<vaše AFK zpráva>
+    ```
+* **Parametry:**
+    * `message`: Zpráva, která se zobrazí, když vás někdo zmíní.
+* **Příklad:**
+    ```
+    /afk message:Jsem na obědě, vrátím se za hodinu!
+    ```
+* **Co se stane:** Bot potvrdí nastavení vaší AFK zprávy. Pokud vás poté někdo zmíní v libovolném kanále, bot automaticky odpoví vaší nastavenou AFK zprávou.
+
+#### b. Odebrání AFK statusu: `/afkremove`
+Zruší váš AFK status.
+
+* **Jak použít:**
+    ```
+    /afkremove
+    ```
+* **Co se stane:** Bot potvrdí, že už nejste AFK a vaše AFK zpráva bude odstraněna.
