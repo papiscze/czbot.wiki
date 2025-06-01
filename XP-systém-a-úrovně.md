@@ -40,11 +40,10 @@ Aby mohl XP systém správně fungovat, ujistěte se, že bot má na vašem Disc
 
 ## 🧠 Jak XP systém funguje v pozadí?
 
-* **Trvalé ukládání dat (MySQL)**: Všechny uživatelské XP a úrovně jsou uloženy v databázi MySQL. Pro každý server se vytvoří samostatná tabulka s názvem ve formátu `[ID_serveru]_rank_xp`, což zajišťuje, že data jsou oddělená a persistentní.
-* **Nastavení serveru**: Status XP systému (povolen/zakázán) je uložen v tabulce `guild_settings`.
+* **Trvalé ukládání dat (MySQL)**: Všechny uživatelské XP a úrovně jsou uloženy v databázi MySQL. Pro každý server se vytvoří samostatná tabulka, což zajišťuje, že data jsou oddělená pro každý server zvlášť.
 * **Cooldown pro zprávy**: Aby uživatelé nemohli zneužívat systém XP spamováním, je nastaven cooldown (výchozí: 60 sekund) mezi získáváním XP za zprávy.
 * **Sledování hlasové aktivity**: Bot pravidelně (výchozí: každých 60 sekund) kontroluje aktivitu uživatelů v hlasových kanálech a přiděluje jim XP.
-* **Výpočet úrovní**: Úroveň je počítána na základě celkového XP uživatele pomocí progresivní formule, která vyžaduje více XP pro vyšší úrovně.
+* **Výpočet úrovní**: Úroveň je počítána na základě celkového XP uživatele pomocí vzorce, která vyžaduje více XP pro vyšší úrovně.
 * **Leaderboard**: Data pro žebříček jsou načítána přímo z databáze a řazena podle XP, s omezením na prvních 100 záznamů pro efektivitu.
 
 ---
