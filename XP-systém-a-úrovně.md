@@ -57,13 +57,14 @@ Tento příkaz umožňuje administrátorům serveru zapnout nebo vypnout celý X
 
 * **Jak použít:**
     ```
-    /set_xp_status status:<True/False>
+    /set_xp_status status:<True/False> kanal:
     ```
 * **Parametry:**
     * `status`: Zvolte `True` pro povolení nebo `False` pro zakázání XP systému.
+    * `kanal`: Zvolte kanál, kam bude bot zasílat oznámení o zvýšení úrovně. Bez zadání bot zasílá oznámení do kanálu poslední odeslané zprávy uživatele.
 * **Příklad:**
     ```
-    /set_xp_status status:True
+    /set_xp_status status:True kanal: bot-commands
     ```
     * Bot odpoví: `XP systém byl na tomto serveru **povolen**! Uživatelé nyní budou sbírat XP.`
 
