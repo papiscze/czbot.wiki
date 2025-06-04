@@ -1,0 +1,1 @@
+[Odkaz](http://hd00881qhr3.sn.mynetname.net:25551/warns)
