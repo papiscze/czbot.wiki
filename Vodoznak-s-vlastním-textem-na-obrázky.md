@@ -68,6 +68,7 @@ Tento příkaz slouží k nahrání obrázku, přidání vodoznaku a volitelném
 * Bot potřebuje mít dostatečná oprávnění k odesílání souborů do kanálu, kde je příkaz použit.
 * **Pro vytváření diskuzních vláken musí mít bot oprávnění `Spravovat vlákna` v daném kanálu.** Pokud tato oprávnění chybí a zvolíte `create_thread: True`, bot vám pošle upozornění.
 * Pokud dojde k chybě při zpracování obrázku (např. neplatný formát, poškozený soubor), bot vám pošle chybovou zprávu.
+* **Vodoznaky nefungují v moderovaných kanálech a je nutné použít atribut pro vytvoření vlákna.**
 
 ---
 
