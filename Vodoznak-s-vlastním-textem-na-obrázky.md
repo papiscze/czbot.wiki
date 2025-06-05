@@ -1,62 +1,74 @@
-# 🖼️ Modul Vodoznak s vlastním textem na obrázky
+# 🖼️ Vodoznak s vlastním textem na obrázky
 
-Tento modul umožňuje uživatelům **přidávat dynamické vodoznaky na obrázky**, které nahrají na server. Vodoznak automaticky obsahuje informace o serveru, jméně nahrávajícího uživatele a volitelný vlastní text, který uživatel zadá. Je to skvělý způsob, jak ochránit autorská práva nebo přidat kontext k vizuálnímu obsahu.
+Modul **Vodoznak** umožňuje uživatelům snadno přidat informativní vodoznak na obrázky přímo přes Discord. Tento vodoznak automaticky obsahuje informace o serveru a autorovi obrázku. Nově máte také možnost **automaticky vytvořit diskuzní vlákno** k odeslanému obrázku, což je skvělé pro udržení pořádku a cílené diskuze. Zajišťuje transparentnost, originalitu a organizaci sdílených obrázků.
 
 ---
 
 ## ⚙️ Důležitá oprávnění bota pro správnou funkci
 
-Aby modul `Vodoznak` fungoval bez problémů, ujistěte se, že váš bot má na Discord serveru následující **oprávnění**:
+Aby modul **Vodoznak** fungoval bez problémů, ujistěte se, že váš bot má na Discord serveru následující **oprávnění**:
 
-* **Zobrazit kanály** / **Číst zprávy**: Bot potřebuje vidět textové kanály pro příjem příkazů.
-* **Posílat zprávy**: Aby bot mohl odeslat zpracovaný obrázek s vodoznakem a případné chybové zprávy.
-* **Připojit soubory**: Nezbytné pro odesílání obrázků.
+* **Číst zprávy/Zobrazit kanály**: Bot potřebuje vidět kanály, aby mohl detekovat příkazy.
+* **Posílat zprávy**: Bot potřebuje posílat odpovědi a výsledné obrázky.
+* **Nahrát soubory**: Bot potřebuje nahrát upravený obrázek zpět na Discord.
 * **Používat příkazy aplikací**: Aby bot mohl reagovat na `/slash` příkazy (jako je `/vodoznak`).
+* **Spravovat vlákna** (`manage_threads`): **Toto je klíčové oprávnění pro novou funkci vláken!** Bot ho potřebuje k vytváření diskuzních vláken k odeslaným obrázkům.
 
 ---
 
 ## 💡 Co modul umí?
 
-* **Přidání vodoznaku na obrázek**: Jednoduše nahrajte obrázek a bot k němu přidá textový vodoznak.
-* **Dynamický vodoznak**: Vodoznak automaticky obsahuje:
-    * Název serveru, na kterém byl obrázek nahrán.
-    * Jméno uživatele, který obrázek nahrál.
-* **Volitelný vlastní text**: Můžete přidat i svůj vlastní popisný text, který se stane součástí vodoznaku.
-* **Automatické škálování**: Velikost a pozice vodoznaku se automaticky přizpůsobí rozměrům obrázku, aby byl vždy dobře čitelný a nepřekrýval důležité části obrázku.
-* **Pozadí vodoznaku**: Vodoznak má lehké, průhledné tmavé pozadí pro lepší čitelnost na různých typech obrázků.
+* **Přidání vodoznaku na obrázky**: Hlavní funkcí je přidání textového vodoznaku na jakýkoli přiložený obrázek.
+* **Automatické informace**: Vodoznak automaticky zahrnuje:
+    * Název serveru, kde byl obrázek nahrán.
+    * Uživatelské jméno autora, který obrázek nahrál.
+* **Volitelný vlastní text**: Uživatelé mohou k vodoznaku přidat i **vlastní popisný text**, například pro vysvětlení obsahu obrázku nebo další důležité detaily.
+* **Dynamická velikost textu**: Velikost textu vodoznaku se automaticky přizpůsobuje velikosti obrázku, aby byl vždy čitelný a nepřekrýval příliš velkou část obrazu.
+* **Transparentní pozadí vodoznaku**: Vodoznak má lehce transparentní černé pozadí, které zlepšuje jeho čitelnost na různých typech obrázků, aniž by je zcela zakrývalo.
+* **Umístění v pravém dolním rohu**: Vodoznak je konzistentně umístěn v pravém dolním rohu obrázku s malým odsazením.
+* **Automatické diskuzní vlákno (NOVÉ)**: Při odesílání obrázku si můžete zvolit, zda se má automaticky vytvořit diskuzní vlákno k danému příspěvku. To udržuje hlavní kanál čistý a umožňuje cílené diskuze pod konkrétním obrázkem.
+* **Podpora pro běžné obrazové formáty**: Modul by měl pracovat s většinou standardních obrazových formátů, které Discord podporuje (např. PNG, JPG).
 
 ---
 
 ## 🚀 Jak používat modul?
 
-Modul `Vodoznak` má jeden jednoduchý slash příkaz, který mohou používat **všichni členové serveru**.
+Modul Vodoznak používá jednoduchý **slash příkaz**, který může použít **kdokoli** na serveru.
 
-### 1. Přidání vodoznaku k obrázku: `/vodoznak`
+### a. Přidání vodoznaku na obrázek: `/vodoznak`
 
-Tento příkaz vám umožní nahrát obrázek a nechat ho automaticky opatřit vodoznakem.
+Tento příkaz slouží k nahrání obrázku, přidání vodoznaku a volitelnému vytvoření diskuzního vlákna.
 
-* **Jak použít:** Napište do chatu `/vodoznak` a Discord vám nabídne pole k vyplnění:
-    * `image_file`: Klikněte na toto pole a **přiložte obrázek** (pouze soubor obrázku, ne odkaz).
-    * `custom_text` (volitelné): Zde můžete zadat **krátký text**, který bude přidán do vodoznaku jako doplňující informace (např. "Moje kresba", "Letní krajina", "Produkt X").
+* **Jak použít:**
+    1.  Napište do chatu `/vodoznak`.
+    2.  Discord vám nabídne pole pro vyplnění:
+        * `image_file`: Zde **připojte obrázek**, na který chcete vodoznak přidat. Klikněte na pole, a poté se objeví možnost "Přiložit soubor" nebo přetáhněte soubor přímo do tohoto pole. **Je nutné přiložit platný obrázek!**
+        * `create_thread`: **Pravdivostní hodnota (True/False)**, zda se má k odeslanému obrázku vytvořit diskuzní vlákno. Zvolte **`True`** (Ano), pokud chcete, aby bot automaticky vytvořil nové vlákno pro diskuzi o obrázku, nebo **`False`** (Ne), pokud vlákno nechcete.
+        * `custom_text` (volitelné): Zde můžete zadat **jakýkoli vlastní text**, který se přidá k automatickým informacím ve vodoznaku. Například "Moje nová kresba" nebo "Fotka z akce 2024". Pokud toto pole necháte prázdné, vodoznak bude obsahovat pouze informace o serveru a autorovi.
 
-* **Příklad 1 (bez vlastního textu):**
-    1.  Napište `/vodoznak`.
-    2.  U pole `image_file` přiložte soubor obrázku z vašeho počítače.
-    3.  Pole `custom_text` nechte prázdné.
-    4.  Stiskněte Enter.
+* **Příklad použití s vlastním textem a vytvořením vlákna:**
+    ```
+    /vodoznak image_file:[váš obrázek] create_thread:True custom_text:Nová budova v centru města
+    ```
+    * Bot odešle obrázek s vodoznakem a automaticky pod ním vytvoří diskuzní vlákno s názvem "Diskuze ke snímku s vodoznakem od autora [Uživatelské jméno]".
+    * Výsledný vodoznak bude vypadat přibližně takto: "Obrázek nahrán na server **[Název serveru]**, Autor: **[Uživatelské jméno]**. Popis: Nová budova v centru města"
 
-    *Co se stane:* Bot vám odešle zpět váš obrázek s vodoznakem ve formátu:
-    `Obrázek nahrán na server [NázevServeru], Autor: [VašeJménoDiscordu]`
-
-* **Příklad 2 (s vlastním textem):**
-    1.  Napište `/vodoznak`.
-    2.  U pole `image_file` přiložte soubor obrázku z vašeho počítače.
-    3.  Do pole `custom_text` zadejte například: `První zkušební obrázek`
-    4.  Stiskněte Enter.
-
-    *Co se stane:* Bot vám odešle zpět váš obrázek s vodoznakem ve formátu:
-    `Obrázek nahrán na server [NázevServeru], Autor: [VašeJménoDiscordu]. Popis: První zkušební obrázek`
+* **Příklad použití bez vlastního textu a bez vlákna:**
+    ```
+    /vodoznak image_file:[váš obrázek] create_thread:False
+    ```
+    * Bot odešle obrázek s vodoznakem, ale nevytvoří diskuzní vlákno.
+    * Výsledný vodoznak bude vypadat přibližně takto: "Obrázek nahrán na server **[Název serveru]**, Autor: **[Uživatelské jméno]**"
 
 ---
 
-Doufáme, že se vám modul Vodoznak bude líbit a pomůže vám s ochranou a sdílením vašich obrázků! Pokud máte nějaké dotazy, neváhejte se zeptat administrátorů serveru.
+### Důležné poznámky:
+
+* Bot potřebuje mít přístup k fontu `arial.ttf`. Pokud font není na serveru, kde bot běží, kód se pokusí použít výchozí font, což může ovlivnit vzhled vodoznaku.
+* Bot potřebuje mít dostatečná oprávnění k odesílání souborů do kanálu, kde je příkaz použit.
+* **Pro vytváření diskuzních vláken musí mít bot oprávnění `Spravovat vlákna` v daném kanálu.** Pokud tato oprávnění chybí a zvolíte `create_thread: True`, bot vám pošle upozornění.
+* Pokud dojde k chybě při zpracování obrázku (např. neplatný formát, poškozený soubor), bot vám pošle chybovou zprávu.
+
+---
+
+Doufáme, že tento vylepšený modul vám pomůže s efektivnější správou a organizací obrázků a diskuzí na vašem Discord serveru! Máte nějaké další otázky k tomuto modulu, nebo byste chtěli dokumentaci pro jinou funkci?
