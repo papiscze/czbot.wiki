@@ -158,10 +158,10 @@ Zobrazí základní statistiky a informace o aktuálním Discord serveru.
     ```
     /serverinfo
     ```
-* **Co se stane:** Bot vypíše název serveru, ID, počet členů a datum vytvoření.
+* **Co se stane:** Bot vypíše název serveru, ID, počet členů, datum vytvoření a další informace.
 
 #### j. Získání informací o uživateli: `/userinfo`
-Zobrazí základní informace o zvoleném uživateli. Pokud uživatel není zadán, zobrazí informace o vás.
+Zobrazí informace o zvoleném uživateli. Pokud uživatel není zadán, zobrazí informace o vás.
 
 * **Jak použít:**
     ```
@@ -182,17 +182,7 @@ Zobrazí základní informace o zvoleném uživateli. Pokud uživatel není zad�
 
 ### 2. Zábavné příkazy s cooldowny
 
-#### a. "Už vyšel patch?": `/uzjepatch`
-Zeptá se bota, zda už vyšla nová aktualizace. Bot odpoví jednou z vtipných hlášek.
-
-* **Jak použít:**
-    ```
-    /uzjepatch
-    ```
-* **Cooldown:** 5 sekund na uživatele.
-* **Co se stane:** Bot odpoví náhodnou předdefinovanou hláškou. Pokud se pokusíte použít příkaz příliš brzy, bot vás upozorní na zbývající čas.
-
-#### b. Vygenerování náhodného vtipu: `/vtip`
+#### a. Vygenerování náhodného vtipu: `/vtip`
 Bot vám poví náhodný vtip.
 
 * **Jak použít:**
