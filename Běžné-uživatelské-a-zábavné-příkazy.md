@@ -28,12 +28,11 @@ Aby mohl modul správně fungovat, ujistěte se, že bot má na vašem Discord s
 * **Poslání objetí (`/hug`)**: Poslání virtuálního objetí jinému uživateli.
 * **Pochválení uživatele (`/compliment`)**: Odeslání náhodného komplimentu určenému uživateli.
 * **Získání avataru (`/avatar`)**: Zobrazí avatar zvoleného uživatele (nebo váš).
-* **Informace o serveru (`/serverinfo`)**: Zobrazí základní informace o Discord serveru.
-* **Informace o uživateli (`/userinfo`)**: Zobrazí základní informace o zvoleném uživateli (nebo o vás).
+* **Informace o serveru (`/serverinfo`)**: Zobrazí informace o Discord serveru.
+* **Informace o uživateli (`/userinfo`)**: Zobrazí informace o zvoleném uživateli (nebo o vás).
 
 ### 2. Zábavné příkazy s cooldowny
 
-* **"Už je patch?" (`/uzjepatch`)**: Bot odpoví jednou z předdefinovaných vtipných hlášek ohledně aktualizací, s 5sekundovým cooldownem na uživatele.
 * **Vygenerování vtipu (`/vtip`)**: Bot vygeneruje náhodný vtip ze seznamu, s 5sekundovým cooldownem na uživatele.
 
 ### 3. AFK systém
