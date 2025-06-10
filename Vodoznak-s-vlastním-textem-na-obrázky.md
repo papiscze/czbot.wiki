@@ -27,7 +27,7 @@ Aby modul **Vodoznak** fungoval bez problémů, ujistěte se, že váš bot má 
 * **Transparentní pozadí vodoznaku**: Vodoznak má lehce transparentní černé pozadí, které zlepšuje jeho čitelnost na různých typech obrázků, aniž by je zcela zakrývalo.
 * **Umístění v pravém dolním rohu**: Vodoznak je konzistentně umístěn v pravém dolním rohu obrázku s malým odsazením.
 * **Automatické diskuzní vlákno (NOVÉ)**: Při odesílání obrázku si můžete zvolit, zda se má automaticky vytvořit diskuzní vlákno k danému příspěvku. To udržuje hlavní kanál čistý a umožňuje cílené diskuze pod konkrétním obrázkem.
-* **Podpora pro běžné obrazové formáty**: Modul by měl pracovat s většinou standardních obrazových formátů, které Discord podporuje (např. PNG, JPG).
+* **Podpora pro běžné obrazové formáty**: Modul by měl pracovat s většinou standardních obrazových formátů, které Discord podporuje (např. BMP, GIF, PNG, JPG, WEBP).
 
 ---
 
