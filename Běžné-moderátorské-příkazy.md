@@ -15,6 +15,7 @@ Aby mohl modul správně fungovat, ujistěte se, že bot má na vašem Discord s
 * **Zabanovat členy**: Pro příkaz `/ban`.
 * **Umlčet členy**: Pro příkaz `/mute` (nastavení timeoutu).
 * **Číst historii zpráv**: Pro příkaz `/logs`.
+* **Zpomalení chatu**: Pro příkaz `/slowmode`
 * **Používat příkazy aplikací**: Aby bot mohl reagovat na `/slash` příkazy.
 * **Zasílat soukromé zprávy (DM)**: Pro upozornění uživatelů o moderačních akcích.
 
@@ -130,3 +131,29 @@ Poskytne odkaz na externí webovou stránku, kde jsou uloženy detailní záznam
     /warns
     ```
 * **Co se stane:** Bot odešle odkaz na webovou stránku s moderačními logy. (Ujistěte se, že `base_url` je správně nastaveno v kódu bota, aby odkaz fungoval.)
+
+### g. Zpomalení chatu `/slowmode`
+
+Tento příkaz umožňuje **moderátorům** nastavit nebo vypnout pomalý režim v textovém kanále. Pomalý režim omezuje, jak často mohou uživatelé posílat zprávy v daném kanále, což pomáhá předcházet spamu nebo rychlému toku zpráv.
+
+#### Jak používat:
+
+* **Příkaz:** `/slowmode`
+* **Parametry:**
+    * `seconds` (povinné): Zadejte **počet sekund**, po které musí uživatelé počkat mezi odesíláním zpráv.
+        * Pro **vypnutí** pomalého režimu zadejte `0`.
+        * Discord limit je 6 hodin, takže hodnota musí být mezi `0` a `21600` sekundami.
+
+#### Příklady:
+
+* **Nastavení pomalého režimu na 10 sekund:**
+    ```
+    /slowmode seconds:10
+    ```
+    (Uživatelé pak mohou posílat zprávy každých 10 sekund.)
+
+* **Vypnutí pomalého režimu:**
+    ```
+    /slowmode seconds:0
+    ```
+    (Pomalý režim bude v kanále vypnut.)
