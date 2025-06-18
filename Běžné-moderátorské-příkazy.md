@@ -130,7 +130,7 @@ Poskytne odkaz na externí webovou stránku, kde jsou uloženy detailní záznam
     ```
     /warns
     ```
-* **Co se stane:** Bot odešle odkaz na webovou stránku s moderačními logy. (Ujistěte se, že `base_url` je správně nastaveno v kódu bota, aby odkaz fungoval.)
+* **Co se stane:** Bot odešle odkaz na webovou stránku s moderačními logy.
 
 ### g. Zpomalení chatu `/slowmode`
 
