@@ -26,9 +26,9 @@ Aby modul `TicketSystem` fungoval bez problémů, ujistěte se, že váš bot m�
 * **Soukromá vlákna**: Každý nový ticket se vytvoří jako **soukromé vlákno** v určené kategorii. Toto vlákno je viditelné pouze pro uživatele, který ticket založil, a pro členy definované role moderátorů.
 * **Ochrana proti spamu**: Uživatelé nemohou mít současně otevřeno více ticketů, což zabraňuje zbytečnému zatížení vašeho týmu podpory.
 * **Téma ticketu**: Při zakládání ticketu uživatel zadá krátké téma, což pomáhá moderátorům rychle pochopit povahu dotazu.
-* **Uzavírání ticketů**: Moderátoři (nebo sám zakladatel ticketu) mohou ticket uzavřít kliknutím na tlačítko ve vlákně ticketu. Uzavřené tickety jsou automaticky archivovány a uzamčeny pro další komunikaci.
-* **Export do PDF**: Moderátoři (nebo zakladatel ticketu) mohou snadno exportovat celou konverzaci z ticket vlákna do PDF souboru pro uchování záznamů.
-* **Snadná konfigurace**: Všechna nastavení (zapnutí/vypnutí systému, nastavení panelu, kategorie pro tickety, role moderátorů) se spravují jednoduchými slash příkazy přímo v Discordu.
+* **Uzavírání ticketů**: Po vyřešení problému mohou **moderátoři** (nebo **sám zakladatel ticketu**) ticket uzavřít kliknutím na tlačítko přímo ve vlákně ticketu. Tím se ticket označí jako vyřízený, vlákno se archivuje a uzamkne pro další komunikaci.
+* **Export do PDF**: Pro účely evidence nebo sdílení mohou **moderátoři** (nebo **zakladatel ticketu**) snadno exportovat celou konverzaci z ticket vlákna do PDF souboru. Toto PDF obsahuje všechny zprávy, časy a odesílatele, což je skvělé pro záznamy.
+* **Snadná konfigurace**: Všechna nastavení (zapnutí/vypnutí systému, nastavení panelu, kategorie pro tickety, role moderátorů) se spravují jednoduchými slash příkazy přímo v Discordu, bez nutnosti přístupu k databázi.
 
 ---
 
@@ -86,3 +86,6 @@ Tento příkaz slouží k nastavení kanálu, kde bude zobrazeno tlačítko pro 
 * **Založení ticketu**: Přejděte do kanálu, který byl nastaven jako "kanál s ticket panelem" (pomocí `/ticketpanel setup`). Klikněte na tlačítko **"Založit nový Ticket"**. Objeví se modální okno, do kterého zadejte krátké téma vašeho dotazu nebo problému.
 * **Komunikace v ticketu**: Po založení se automaticky vytvoří soukromé vlákno. Bot vás do něj přesune a vy můžete začít komunikovat s týmem podpory. Vlákno je viditelné pouze pro vás a moderátory.
 * **Uzavření ticketu**: Až bude váš problém vyřešen, klikněte na tlačítko **"Zavřít Ticket"** uvnitř ticket vlákna. Tím se ticket označí jako uzavřený a vlákno se archivuje.
+* **Export konverzace (PDF)**: Pokud potřebujete uložit záznam o konverzaci, klikněte na tlačítko **"Export do PDF"** ve vlákně ticketu. Bot vygeneruje PDF soubor s celou historií chatu a odešle vám jej přímo do vlákna.
+
+---
