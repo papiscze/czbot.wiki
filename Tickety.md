@@ -1,6 +1,6 @@
 # 🎫 Modul Ticket Systému
 
-Tento modul přináší na váš Discord server organizovaný a efektivní způsob, jak uživatelé mohou kontaktovat moderátory a administrátory s dotazy, problémy nebo nahlášeními. Namísto soukromých zpráv nebo přeplněných kanálů, Ticket Systém vytváří **soukromá vlákna**, kde může probíhat diskuse mezi uživatelem a týmem podpory.
+Tento modul přináší na váš Discord server organizovaný a efektivní způsob, jak uživatelé mohou kontaktovat moderátory a administrátory s dotazy, problémy nebo nahlášeními. Místo soukromých zpráv nebo přeplněných veřejných kanálů vytváří Ticket Systém **soukromá vlákna**, kde může probíhat diskuse mezi uživatelem a týmem podpory.
 
 ---
 
@@ -8,53 +8,27 @@ Tento modul přináší na váš Discord server organizovaný a efektivní způs
 
 Aby modul `TicketSystem` fungoval bez problémů, ujistěte se, že váš bot má na Discord serveru následující **oprávnění**:
 
-* **Zobrazit kanály** / **Číst zprávy**: Bot potřebuje vidět textové kanály pro příjem příkazů a interakcí s panelem.
+* **Zobrazit kanály**: Bot potřebuje vidět textové kanály pro příjem příkazů a sledování interakcí s panelem.
 * **Posílat zprávy**: Bot potřebuje posílat zprávy do kanálu s panelem a do nově vytvořených ticket vláken.
-* **Spravovat zprávy**: Pro mazání starých panelových zpráv při aktualizaci.
-* **Spravovat vlákna** (`manage_threads`): **Toto je klíčové oprávnění!** Bot ho potřebuje k vytváření nových soukromých vláken ticketů, k jejich archivaci a zamykání.
-* **Číst historii zpráv**: Pro získání obsahu ticket vlákna pro funkci exportu do PDF.
-* **Připojit se** (volitelné, ale doporučené): Ačkoli se bot nepřipojuje do hlasových kanálů, je to často potřebné pro manipulaci s kanály obecně.
-* **Vkládat odkazy**: Pro správné zobrazení embedů.
+* **Spravovat zprávy**: Pro mazání starých zpráv s panelem, pokud se panel aktualizuje.
+* **Spravovat vlákna** (`Manage Threads`): **Toto je klíčové oprávnění!** Bot ho potřebuje k vytváření nových soukromých vláken ticketů, k jejich archivaci a uzamykání.
+* **Číst historii zpráv**: Aby mohl získat obsah ticket vlákna pro funkci exportu do PDF.
+* **Vkládat odkazy**: Pro správné zobrazení informativních zpráv (embedů).
 * **Připojit soubory**: Pro odesílání exportovaných PDF souborů.
 
-**Důležité**: Pro správné fungování by **role bota měla být v seznamu rolí serveru výše než role členů**, aby mohl efektivně spravovat oprávnění kanálů a vláken.
+**Důležité**: Pro správné fungování by **role bota měla být v seznamu rolí serveru umístěna výše než role členů**, aby mohl efektivně spravovat oprávnění kanálů a vláken.
 
 ---
 
 ## 💡 Co modul umí?
 
-* **Centralizovaný panel**: Uživatelé zakládají tickety kliknutím na tlačítko v předem nastaveném textovém kanále.
-* **Soukromá vlákna**: Každý nový ticket se vytvoří jako **soukromé vlákno** v určené kategorii. Toto vlákno je viditelné pouze pro zakladatele ticketu a pro definovanou roli moderátorů.
-* **Automatické ukládání**: Informace o každém ticketu (kdo ho založil, kdy, téma, ID vlákna) jsou uloženy v databázi.
-* **Ochrana proti spamu**: Uživatelé nemohou mít současně otevřeno více ticketů, což zabraňuje přetížení systému.
-* **Téma ticketu**: Uživatelé při zakládání ticketu zadají krátké téma, což pomáhá moderátorům rychle pochopit povahu dotazu.
-* **Uzavírání ticketů**: Moderátoři (nebo zakladatel ticketu) mohou ticket uzavřít kliknutím na tlačítko ve vlákně ticketu. Uzavřené tickety jsou automaticky archivovány a uzamčeny.
-* **Export do PDF**: Moderátoři (nebo zakladatel ticketu) mohou exportovat celou konverzaci z ticket vlákna do PDF souboru pro záznamy.
-* **Persistentní panel**: Nastavení ticket panelu (kanál, zpráva) je uloženo, takže tlačítko pro zakládání ticketů zůstane funkční i po restartu bota.
-* **Konfigurace přes příkazy**: Všechna nastavení (zapnutí/vypnutí, nastavení panelu, kategorie, role moderátorů) se spravují jednoduchými slash příkazy.
-
----
-
-## 🧠 Jak modul funguje v pozadí?
-
-1.  **Tabulka `tickets` v databázi**:
-    * Modul používá MySQL databázi k ukládání informací o jednotlivých ticketech. Tabulka `tickets` uchovává `ticket_id` (ID vlákna ticketu), `guild_id` (ID serveru), `user_id` (ID uživatele, který ticket založil), `channel_id` (ID rodičovského textového kanálu, ve kterém se vlákno nachází), `created_at`, `is_closed`, `closed_by`, `closed_at` a `topic`.
-    * Tato tabulka se automaticky vytvoří při prvním spuštění modulu, pokud ještě neexistuje.
-2.  **Nastavení v `guild_settings`**:
-    * Nastavení ticket systému (jako je `ticket_module_enabled`, `ticket_category_id`, `ticket_moderator_role_id`, `ticket_panel_channel_id`, `ticket_panel_message_id`) jsou uložena v tabulce `guild_settings`. Tato tabulka je spravována `XPCog` modulem a `TicketSystem` modul z ní pouze čte a zapisuje data.
-3.  **Naslouchání interakcím (`on_interaction` a `on_modal_submit`)**:
-    * Bot aktivně naslouchá interakcím z Discord tlačítek a modálních oken.
-    * **Založení ticketu**: Když uživatel klikne na tlačítko "Založit nový Ticket" (v `TicketPanelView`), bot mu zobrazí modální okno (`TicketModal`) pro zadání tématu. Po odeslání modalu (`on_modal_submit`):
-        * Bot ověří, zda uživatel již nemá otevřený ticket.
-        * Vytvoří nové **soukromé vlákno** v nastavené kategorii (`ticket_category_id`).
-        * Nastaví název vlákna s uživatelským jménem a tématem.
-        * Do vlákna přidá zakladatele a pingne definovanou roli moderátorů (`ticket_moderator_role_id`).
-        * Uloží detaily ticketu do tabulky `tickets`.
-        * Odešle do vlákna embed s informacemi a tlačítky pro "Zavřít Ticket" a "Export do PDF".
-    * **Akce ve vlákně ticketu**: Tlačítka "Zavřít Ticket" a "Export do PDF" (`TicketThreadView`) mají své vlastní `custom_id` a jsou obsluhována v rámci `on_interaction`.
-        * **Zavřít Ticket**: Změní stav ticketu na "uzavřený" v databázi a archivuje/uzamkne vlákno.
-        * **Export do PDF**: Získá historii zpráv z vlákna, vygeneruje z ní HTML a poté PDF soubor pomocí `wkhtmltopdf` (musí být nainstalován na serveru, kde bot běží). Vygenerované PDF je odesláno do vlákna a dočasný soubor je smazán.
-4.  **Zpracování chyb**: Modul obsahuje robustní zpracování chyb pro situace, jako je nedostatek oprávnění k vytváření/mazání kanálů/vláken, problémy s databází, nebo chybějící konfigurace.
+* **Centralizovaný panel**: Uživatelé zakládají tickety jednoduše kliknutím na tlačítko v předem nastaveném textovém kanále.
+* **Soukromá vlákna**: Každý nový ticket se vytvoří jako **soukromé vlákno** v určené kategorii. Toto vlákno je viditelné pouze pro uživatele, který ticket založil, a pro členy definované role moderátorů.
+* **Ochrana proti spamu**: Uživatelé nemohou mít současně otevřeno více ticketů, což zabraňuje zbytečnému zatížení vašeho týmu podpory.
+* **Téma ticketu**: Při zakládání ticketu uživatel zadá krátké téma, což pomáhá moderátorům rychle pochopit povahu dotazu.
+* **Uzavírání ticketů**: Moderátoři (nebo sám zakladatel ticketu) mohou ticket uzavřít kliknutím na tlačítko ve vlákně ticketu. Uzavřené tickety jsou automaticky archivovány a uzamčeny pro další komunikaci.
+* **Export do PDF**: Moderátoři (nebo zakladatel ticketu) mohou snadno exportovat celou konverzaci z ticket vlákna do PDF souboru pro uchování záznamů.
+* **Snadná konfigurace**: Všechna nastavení (zapnutí/vypnutí systému, nastavení panelu, kategorie pro tickety, role moderátorů) se spravují jednoduchými slash příkazy přímo v Discordu.
 
 ---
 
@@ -63,7 +37,7 @@ Aby modul `TicketSystem` fungoval bez problémů, ujistěte se, že váš bot m�
 ### 1. Konfigurace Ticket Systému (pouze pro Administrátory)
 
 #### a. Zapnutí/Vypnutí Ticket Systému a zobrazení stavu: `/ticketconfig`
-Tento příkaz spravuje celkovou aktivaci/deaktivaci ticket systému na serveru a umožňuje zkontrolovat jeho aktuální nastavení.
+Tento příkaz slouží k celkové aktivaci nebo deaktivaci ticket systému na vašem serveru a umožňuje zkontrolovat jeho aktuální nastavení.
 
 * **Jak použít:**
     ```
@@ -71,9 +45,9 @@ Tento příkaz spravuje celkovou aktivaci/deaktivaci ticket systému na serveru 
     ```
 * **Parametry:**
     * `action`:
-        * `on`: Zapne ticket systém.
-        * `off`: Vypne ticket systém a zároveň resetuje nastavení panelu.
-        * `status`: Zobrazí aktuální stav ticket systému a jeho konfiguraci (nastavený kanál panelu, kategorii ticketů, roli moderátorů).
+        * `on`: **Zapne** ticket systém.
+        * `off`: **Vypne** ticket systém a zároveň resetuje nastavení panelu.
+        * `status`: **Zobrazí** aktuální stav ticket systému a jeho konfiguraci (nastavený kanál panelu, kategorii ticketů, roli moderátorů).
 * **Příklad:**
     ```
     /ticketconfig action:on
@@ -83,20 +57,19 @@ Tento příkaz spravuje celkovou aktivaci/deaktivaci ticket systému na serveru 
 ### 2. Správa Ticket Panelu (pouze pro Administrátory)
 
 #### a. Nastavení nebo resetování Ticket Panelu: `/ticketpanel`
-Tento příkaz slouží k nastavení kanálu, kde bude zobrazeno tlačítko pro zakládání ticketů, a také k definování kategorie, do které se budou tickety vytvářet, a role moderátorů.
+Tento příkaz slouží k nastavení kanálu, kde bude zobrazeno tlačítko pro zakládání ticketů. Také zde definujete kategorii, do které se budou tickety vytvářet, a roli moderátorů, kteří k nim budou mít přístup.
 
 * **Jak použít:**
     ```
-    /ticketpanel action:<setup|reset|status> [panel_channel:<kanál>] [ticket_category:<kategorie>] [moderator_role:<role>]
+    /ticketpanel action:<setup|reset> [panel_channel:<kanál>] [ticket_category:<kategorie>] [moderator_role:<role>]
     ```
 * **Parametry:**
     * `action`:
-        * `setup`: Nastaví nový ticket panel. **Vyžaduje** `panel_channel`, `ticket_category` a `moderator_role`.
-        * `reset`: Smaže stávající panelovou zprávu a resetuje veškerá nastavení panelu v databázi.
-        * `status`: (Lze použít také `/ticketconfig status` pro komplexnější přehled.)
-    * `panel_channel`: **Textový kanál**, kde bude bot odesílat zprávu s tlačítkem "Založit nový Ticket".
-    * `ticket_category`: **Kategorie**, ve které se budou vytvářet soukromá vlákna ticketů. V této kategorii musí být alespoň jeden textový kanál, aby bot mohl vlákna vytvářet.
-    * `moderator_role`: **Role**, jejíž členové budou mít přístup k soukromým vláknům ticketů a budou moci tickety spravovat.
+        * `setup`: **Nastaví** nový ticket panel. **Vyžaduje** zadání `panel_channel`, `ticket_category` a `moderator_role`.
+        * `reset`: **Smaže** stávající panelovou zprávu a resetuje veškerá nastavení panelu.
+    * `panel_channel`: **Textový kanál**, kam bot odešle zprávu s tlačítkem "Založit nový Ticket".
+    * `ticket_category`: **Kategorie**, ve které se budou vytvářet soukromá vlákna ticketů. Aby bot mohl vlákna vytvářet, musí v této kategorii existovat alespoň jeden textový kanál.
+    * `moderator_role`: **Role**, jejíž členové budou mít přístup k soukromým vláknům ticketů a budou je moci spravovat.
 * **Příklad nastavení:**
     ```
     /ticketpanel action:setup panel_channel:#podpora ticket_category:Tickets moderator_role:@Moderator
