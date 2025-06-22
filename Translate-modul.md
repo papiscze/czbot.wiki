@@ -112,17 +112,17 @@ Tato sekce je určena **pouze pro moderátory** serveru, kteří mají oprávně
 
 Všechny příkazy pro správu automatického překladu začínají s `/autopreklad`.
 
-### `/autopreklad set`
+### `/autopreklad setup`
 
 Tento příkaz nastaví automatický překlad pro zprávy odeslané v zadaném kanálu do určeného jazyka.
 
-* **Použití**: `/autopreklad set <kanál> <jazyk>`
+* **Použití**: `/autopreklad setup <kanál> <jazyk>`
 * **Parametry**:
     * `<kanál>`: Kanál, ve kterém se mají zprávy automaticky překládat (můžete vybrat ze seznamu kanálů).
     * `<jazyk>`: Cílový jazyk pro překlad (např. `CS`, `EN-GB`).
 * **Příklad**:
     ```
-    /autopreklad set channel:#english-chat lang:en-gb
+    /autopreklad setup channel:#english-chat lang:en-gb
     ```
     **Výsledek bota**:
     ```
