@@ -82,14 +82,14 @@ Tento příkaz vybere nové vítěze pro již ukončený giveaway.
 
 * **Příklad:** `!giveaway reroll 123456789012345678`
 
-### 4. Zobrazení aktivních giveawayů: `/giveaway list`
+### 4. Zobrazení aktivních giveawayů: `/giveaway seznam`
 
 Tento příkaz zobrazí seznam všech probíhajících giveawayů na serveru.
 
-* **Příkaz:** `/giveaway list`
+* **Příkaz:** `/giveaway seznam`
 * **Parametry:** Žádné.
 
-* **Příklad:** `/giveaway list`
+* **Příklad:** `/giveaway seznam`
 
 ---
 
