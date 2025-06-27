@@ -50,11 +50,7 @@ Jako administrátor jste zodpovědní za nastavení bota na vašem Discord serve
 
 Než začnete, ujistěte se, že:
 
-* Váš Discord bot je spuštěný a má správná oprávnění (zejména pro správu rolí) na vašem serveru. Role bota musí být **výše** než role, které má přidělovat.
-
-* Máte svůj **Patreon `ACCESS_TOKEN`** nastavený jako proměnnou prostředí (`PATREON_ACCESS_TOKEN`) pro bota. Bez něj bot nemůže komunikovat s Patreon API.
-
-* Znáte **ID své Patreon kampaně**. Najdete ho v URL adrese, když jste přihlášeni jako tvůrce a prohlížíte si nastavení kampaně nebo příspěvky, např. `patreon.com/creator/posts?campaign_id=XXXXXXXX`. To **XXXXXXXX** je vaše ID kampaně.
+* Znáte **ID své Patreon kampaně**. Najdete ho v URL adrese, když jste přihlášeni jako tvůrce a prohlížíte si nastavení kampaně nebo příspěvky, např. `patreon.com/creator/posts?campaign_id=XXXXXXXX`. To **XXXXXXXX** je vaše ID kampaně. Nebo přes Ctrl+U a najít campaign_id v kódu.
 
 #### 1. Nastavení Patreon kampaně pro server: `/patreonsetup`
 
