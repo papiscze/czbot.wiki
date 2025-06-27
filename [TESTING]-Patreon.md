@@ -178,8 +178,6 @@ Pokud již nechcete mít propojený svůj Discord a Patreon účet, můžete pro
 
 * **Časová prodleva**: Změny na Patreonu se nemusí projevit okamžitě. Doporučuje se počkat několik minut před opětovným spuštěním `/verifypatreon` nebo `/patreonsyncnow`.
 
-* **API Token**: Pro administrátory je klíčové, aby byl `PATREON_ACCESS_TOKEN` správně nastaven v prostředí bota. Bez něj nebude fungovat žádná Patreon integrace.
-
 * **Omezení změny jména**: Patreon může omezovat, jak často můžete měnit své "Display Name". Buďte si toho vědomi při testování.
 
 * **Viditelnost profilu**: Ujistěte se, že vaše "Display Name" je na Patreonu veřejně viditelné, aby ho bot mohl přečíst.
