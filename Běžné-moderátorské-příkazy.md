@@ -15,9 +15,10 @@ Aby mohl modul správně fungovat, ujistěte se, že bot má na vašem Discord s
 * **Zabanovat členy**: Pro příkaz `/ban`.
 * **Umlčet členy**: Pro příkaz `/mute` (nastavení timeoutu).
 * **Číst historii zpráv**: Pro příkaz `/logs`.
-* **Zpomalení chatu**: Pro příkaz `/slowmode`
+* **Zpomalení chatu**: Pro příkaz `/slowmode`.
 * **Používat příkazy aplikací**: Aby bot mohl reagovat na `/slash` příkazy.
 * **Zasílat soukromé zprávy (DM)**: Pro upozornění uživatelů o moderačních akcích.
+* **Měnit úroveň ověření**: Pro automatické zvýšení verifikační úrovně při detekci raidu.
 
 ---
 
@@ -30,6 +31,7 @@ Aby mohl modul správně fungovat, ujistěte se, že bot má na vašem Discord s
 * **Zabanování (ban)**: Trvale zabanuje uživatele ze serveru.
 * **Logování akcí**: Všechny moderační akce (mute, warn, kick, ban) jsou automaticky zaznamenány do databáze pro přehled a audit.
 * **Odkaz na logy**: Poskytne přímý odkaz na webovou stránku se záznamy o varováních (předpokládá se externí webová aplikace).
+* **Raid Prevence**: Automaticky detekuje a reaguje na náhlý příliv nových členů.
 
 ---
 
@@ -132,7 +134,7 @@ Poskytne odkaz na externí webovou stránku, kde jsou uloženy detailní záznam
     ```
 * **Co se stane:** Bot odešle odkaz na webovou stránku s moderačními logy.
 
-### g. Zpomalení chatu `/slowmode`
+### h. Zpomalení chatu `/slowmode`
 
 Tento příkaz umožňuje **moderátorům** nastavit nebo vypnout pomalý režim v textovém kanále. Pomalý režim omezuje, jak často mohou uživatelé posílat zprávy v daném kanále, což pomáhá předcházet spamu nebo rychlému toku zpráv.
 
@@ -157,3 +159,78 @@ Tento příkaz umožňuje **moderátorům** nastavit nebo vypnout pomalý režim
     /slowmode seconds:0
     ```
     (Pomalý režim bude v kanále vypnut.)
+
+---
+
+## 🚨 Raid prevence
+
+Tento modul slouží k **automatické detekci a reakci na potenciální útoky (raidy)** na váš Discord server, které se projevují náhlým nárůstem počtu nových členů.
+
+---
+
+### ⚙️ Jak funguje detekce raidu?
+
+Raid prevence monitoruje **rychlost připojování nových uživatelů** na server. Máte k dispozici dva klíčové parametry pro nastavení citlivosti detekce:
+
+* **`RAID_THRESHOLD`**: Definuje **počet uživatelů** (aktuálně: **10 uživatelů**), kteří se musí připojit.
+* **`RAID_TIME_WINDOW`**: Určuje **časové okno v sekundách** (aktuálně: **30 sekund**), ve kterém je monitorován počet připojení.
+
+**Detekce probíhá takto:** Pokud se během `RAID_TIME_WINDOW` sekund připojí `RAID_THRESHOLD` nebo více uživatelů, bot vyhodnotí situaci jako potenciální raid.
+
+**Příklad:** S výchozím nastavením (10 uživatelů za 30 sekund) spustí bot alarm, pokud se 10 nebo více nových členů připojí na server během půl minuty.
+
+---
+
+### 🚀 Automatické akce při detekci raidu
+
+Jakmile je raid detekován, bot automaticky provede následující kroky, aby ochránil váš server:
+
+1.  **Upozornění moderátorů**:
+    * Bot odešle **naléhavou zprávu s `@here` zmínkou** do kanálu, který je nastaven pro upozornění na raidy (pomocí příkazu `/setraidalertchannel`). Tato zpráva bude obsahovat embed s informacemi o detekovaném raidu a doporučenými akcemi.
+    * **Důležité**: Pro správné fungování upozornění musí být nastaven **kanál pro raid upozornění**. Pokud není, bot nemůže upozornění odeslat.
+
+2.  **Zvýšení verifikační úrovně serveru**:
+    * Bot okamžitě změní **úroveň ověřování serveru na "Nejvyšší" (Highest)**. To znamená, že noví uživatelé, kteří se chtějí připojit, budou muset mít ověřené telefonní číslo na svém Discord účtu. Tím se výrazně omezí nával spamovacích botů a nově vytvořených účtů.
+    * Bot poté odešle zprávu do kanálu pro raid upozornění (pokud je nastaven), že úroveň ověřování byla změněna.
+
+---
+
+### 🛠️ Jak používat příkazy pro Raid prevenci?
+
+Příkazy pro správu raid prevence jsou určeny **pouze pro moderátory serveru**.
+
+### a. Nastavení kanálu pro upozornění na raidy: `/setraidalertchannel`
+Nastaví kanál, kam budou odesílána upozornění o detekovaných raidech.
+
+* **Jak použít:**
+    ```
+    /setraidalertchannel channel:<#kanál>
+    ```
+* **Parametry:**
+    * `channel`: Textový kanál, který chcete nastavit pro upozornění na raidy.
+* **Příklad:**
+    ```
+    /setraidalertchannel channel:#mod-log
+    ```
+
+### b. Odstranění kanálu pro upozornění na raidy: `/removeraidalertchannel`
+Odstraní nastavený kanál pro upozornění na raidy. Po odstranění nebudou žádná upozornění o raidech zasílána.
+
+* **Jak použít:**
+    ```
+    /removeraidalertchannel
+    ```
+
+### c. Resetování módu detekce raidu: `/resetraidmode`
+
+Pokud byl detekován raid a automatické akce byly spuštěny, bot přejde do stavu `raid_mode_active = True`. To zabrání opakovaným upozorněním na tentýž raid. Jakmile je situace pod kontrolou, **administrátor** musí tento mód ručně resetovat.
+
+* **Jak použít:**
+    ```
+    /resetraidmode
+    ```
+* **Co se stane:**
+    * Bot vynuluje interní sledování připojení a deaktivuje `raid_mode_active` flag.
+    * Umožní tak detekci budoucích raidů.
+    * **Důležité upozornění**: Tento příkaz **NEVRACÍ verifikační úroveň serveru** do původního stavu. Tu musí moderátoři nastavit zpět ručně přes nastavení serveru v Discordu, nebo pokud máte jiný příkaz pro správu verifikační úrovně.
+* **Oprávnění:** Tento příkaz mohou použít **pouze uživatelé s oprávněním Administrátora**.
