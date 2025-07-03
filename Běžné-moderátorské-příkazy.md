@@ -172,7 +172,7 @@ Tento modul slouží k **automatické detekci a reakci na potenciální útoky (
 
 Raid prevence monitoruje **rychlost připojování nových uživatelů** na server. Máte k dispozici dva klíčové parametry pro nastavení citlivosti detekce:
 
-* **`RAID_THRESHOLD`**: Definuje **počet uživatelů** (aktuálně: **10 uživatelů**), kteří se musí připojit.
+* **`RAID_THRESHOLD`**: Definuje **počet uživatelů** (aktuálně: **20 uživatelů**), kteří se musí připojit.
 * **`RAID_TIME_WINDOW`**: Určuje **časové okno v sekundách** (aktuálně: **30 sekund**), ve kterém je monitorován počet připojení.
 
 **Detekce probíhá takto:** Pokud se během `RAID_TIME_WINDOW` sekund připojí `RAID_THRESHOLD` nebo více uživatelů, bot vyhodnotí situaci jako potenciální raid.
