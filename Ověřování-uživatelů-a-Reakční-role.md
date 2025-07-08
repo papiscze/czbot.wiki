@@ -137,6 +137,52 @@ Tato sekce je určena **pouze pro moderátory** serveru, kteří mají oprávně
         - Zpráva ID: `987654321098765432` | Emoji: ✅ | Role: @Oznámení
         ```
 
+### Správa dočasných rolí
+
+Dočasné role umožňují moderátorům přiřadit uživatelům roli na omezenou dobu, po jejímž uplynutí je role automaticky odebrána. To je užitečné pro dočasné oprávnění, tresty nebo speciální události.
+
+* **`temp_role set <uživatel> <role> <doba_trvání>`**:
+    * **Popis**: Přiřadí uživateli dočasnou roli na specifikovanou dobu.
+    * **Doba trvání formát**: Použijte číslo následované písmenem: `s` (sekundy), `m` (minuty), `h` (hodiny), `d` (dny). Např. `30m`, `2h`, `7d`.
+    * **Použití**: `/temp_role set member:@Uživatel role:@DočasnáRole duration:1h`
+    * **Důležité**: Bot musí mít oprávnění `Spravovat role` a jeho nejvyšší role musí být nad rolí, kterou se snažíte přiřadit.
+    * **Příklad**:
+        ```
+        /temp_role set member:Pepa Novák role:Mute duration:30m
+        ```
+        **Výsledek bota (ephemeral)**:
+        ```
+        Roli @Mute byla přidělena uživateli @Pepa Novák do 08.07.2025 10:40 UTC. ✅
+        ```
+* **`temp_role remove <uživatel> <role>`**:
+    * **Popis**: Ručně odebere dočasnou roli uživateli před vypršením času.
+    * **Použití**: `/temp_role remove member:@Uživatel role:@DočasnáRole`
+    * **Příklad**:
+        ```
+        /temp_role remove member:Pepa Novák role:Mute
+        ```
+        **Výsledek bota (ephemeral)**:
+        ```
+        Role @Mute byla odebrána uživateli @Pepa Novák. ✅
+        ```
+* **`temp_role list`**:
+    * **Popis**: Zobrazí seznam všech aktivních dočasných rolí na serveru, včetně uživatele, role a času vypršení.
+    * **Použití**: `/temp_role list`
+    * **Příklad**:
+        ```
+        /temp_role list
+        ```
+        **Výsledek bota (ephemeralní embed)**:
+        ```
+        ⏳ Seznam dočasných rolí
+        - Uživatel: @Pepa Novák
+          Role: @Mute
+          Vyprší: **08.07.2025 10:40 UTC**
+        - Uživatel: @Anna Veselá
+          Role: @VIP
+          Vyprší: **15.07.2025 12:00 UTC**
+        ```
+
 ---
 
 Doufáme, že vám tento průvodce pomůže efektivně využívat funkce našeho bota pro správu rolí! Pokud máte jakékoli dotazy nebo narazíte na problémy, neváhejte se zeptat administrátorů serveru nebo bot supportu.
