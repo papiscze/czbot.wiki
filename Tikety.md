@@ -23,7 +23,7 @@ Aby mohl systém tiketů správně fungovat, ujistěte se, že bot má na vašem
 
 * **Soukromá vlákna**: Každý tiket je samostatné soukromé vlákno, viditelné jen uživateli, botovi a pingnuté roli.
 * **Dva způsoby vytvoření**:
-    * Pomocí **slash příkazu** `/ticket create_manual`.
+    * Pomocí **slash příkazu** `/ticket vytvorit`.
     * Kliknutím na **tlačítko** v definovaném kanále.
 * **Automatické pingování**: Při vytvoření nového tiketu je pingnuta předem nastavená role.
 * **Správa moderátory**: Moderátoři mohou tikety spravovat, prohlížet si seznam otevřených tiketů a uzavírat je.
@@ -46,26 +46,14 @@ Tento příkaz inicializuje systém tiketů na serveru.
 * **Jak použít:** Napište do chatu `/ticket setup` a vyplňte parametry:
     * `ticket_parent_channel`: Vyberte **textový kanál**, ve kterém se budou vytvářet **soukromá vlákna** tiketů.
     * `ping_role`: Vyberte **roli**, která bude pingnuta v každém nově vytvořeném tiketu.
+    * `button_channel`: Vyberte **textový kanál**, kam má být odeslána zpráva s tlačítkem. Bot odešle do kanálu `#vytvorit-tiket` embed zprávu s tlačítkem "Vytvořit nový tiket". Pokud již existovala jiná zpráva s tlačítkem na serveru, bude smazána.
 * **Příklad:**
     ```
-    /ticket setup ticket_parent_channel:#podpora ping_role:@PodporaTým
+    /ticket setup ticket_parent_channel:#podpora ping_role:@PodporaTým button_channel:#podpora
     ```
 * **Co se stane:** Bot potvrdí nastavení. Vlákna se budou zakládat v kanále `#podpora` a při každém novém tiketu bude pingnuta role `@PodporaTým`.
 
-#### 2. Odeslání tlačítka pro tiket: `/ticket send_button_message`
-
-Tento příkaz odešle do určeného kanálu zprávu s tlačítkem, které uživatelé mohou použít k vytvoření tiketu.
-
-* **Předpoklad**: Systém tiketů musí být již nastaven pomocí `/ticket setup`.
-* **Jak použít:** Napište do chatu `/ticket send_button_message` a vyplňte parametr:
-    * `channel`: Vyberte **textový kanál**, kam má být odeslána zpráva s tlačítkem.
-* **Příklad:**
-    ```
-    /ticket send_button_message channel:#vytvorit-tiket
-    ```
-* **Co se stane:** Bot odešle do kanálu `#vytvorit-tiket` embed zprávu s tlačítkem "Vytvořit nový tiket". Pokud již existovala jiná zpráva s tlačítkem na serveru, bude smazána.
-
-#### 3. Zrušení nastavení systému tiketů: `/ticket remove_setup`
+#### 2. Zrušení nastavení systému tiketů: `/ticket remove_setup`
 
 Tento příkaz odstraní veškerá nastavení tiketového systému pro váš server.
 
@@ -75,7 +63,7 @@ Tento příkaz odstraní veškerá nastavení tiketového systému pro váš ser
     ```
 * **Co se stane:** Bot odstraní nastavení z databáze a cache. Pokud existovala zpráva s tlačítkem pro tiket, pokusí se ji smazat.
 
-#### 4. Zobrazení seznamu otevřených tiketů: `/ticket list`
+#### 3. Zobrazení seznamu otevřených tiketů: `/ticket list`
 
 Tento příkaz zobrazí přehled všech aktivních (otevřených) tiketů na serveru.
 
@@ -85,7 +73,7 @@ Tento příkaz zobrazí přehled všech aktivních (otevřených) tiketů na ser
     ```
 * **Co se stane:** Bot zobrazí embed se seznamem otevřených tiketů, včetně uživatele, ID vlákna a části původní otázky.
 
-#### 5. Uzavření tiketu: `/ticket close`
+#### 4. Uzavření tiketu: `/ticket close`
 
 Tento příkaz slouží k uzavření konkrétního tiketu.
 
@@ -103,16 +91,16 @@ Tento příkaz slouží k uzavření konkrétního tiketu.
 
 Tyto příkazy může používat **každý člen** serveru.
 
-#### 1. Vytvoření tiketu manuálně: `/ticket create_manual`
+#### 1. Vytvoření tiketu manuálně: `/ticket vytvorit`
 
 Tento příkaz umožňuje uživatelům vytvořit tiket přímo pomocí slash příkazu.
 
 * **Předpoklad**: Systém tiketů musí být nastaven moderátorem.
-* **Jak použít:** Napište do chatu `/ticket create_manual` a vyplňte parametr:
+* **Jak použít:** Napište do chatu `/ticket vytvorit` a vyplňte parametr:
     * `question`: Zadejte **vaši otázku nebo problém**, se kterým potřebujete pomoc.
 * **Příklad:**
     ```
-    /ticket create_manual question:Mám problém s rolí, nemohu vidět určité kanály.
+    /ticket vytvorit question:Mám problém s rolí, nemohu vidět určité kanály.
     ```
 * **Co se stane:** Bot vytvoří nové soukromé vlákno s vaší otázkou a upozorní nastavenou roli. Dostanete zprávu s odkazem na vaše nové vlákno.
 
