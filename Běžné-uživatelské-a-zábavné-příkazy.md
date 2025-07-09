@@ -41,6 +41,12 @@ Aby mohl modul správně fungovat, ujistěte se, že bot má na vašem Discord s
 * **Odebrání AFK zprávy (`/afkremove`)**: Uživatelé mohou svůj AFK status zrušit.
 * **Automatické upozornění**: Pokud někdo zmíní AFK uživatele, bot automaticky odpoví nastavenou AFK zprávou tohoto uživatele.
 
+### 4. Kolo štěstí (postupné losování)
+
+* **Nastavení kola (`/kolostesti nastavit`)**: Nastaví možnosti pro postupné losování.
+* **Točení kola (`/kolostesti tocit`)**: Vylosuje jednu možnost z aktuálního kola a odstraní ji.
+* **Reset kola (`/kolostesti reset`)**: Vymaže aktuálně nastavené kolo.
+
 ---
 
 ## 🚀 Jak používat modul?
@@ -218,3 +224,49 @@ Zruší váš AFK status.
     /afkremove
     ```
 * **Co se stane:** Bot potvrdí, že už nejste AFK a vaše AFK zpráva bude odstraněna.
+
+---
+
+### 4. Kolo štěstí (postupné losování)
+
+Tato sada příkazů vám umožní nastavit kolo štěstí, ze kterého se budou postupně losovat možnosti, dokud nezbude žádná.
+
+#### a. Nastavení kola: `/kolostesti nastavit`
+Nastaví nové kolo štěstí s definovanými možnostmi. Minimálně 2 možnosti jsou povinné, maximálně můžete zadat 5.
+
+* **Jak použít:**
+    ```
+    /kolostesti nastavit opt1:<možnost1> opt2:<možnost2> opt3:<možnost3 (volitelné)> opt4:<možnost4 (volitelné)> opt5:<možnost5 (volitelné)>
+    ```
+* **Parametry:**
+    * `opt1`: První povinná možnost na kole.
+    * `opt2`: Druhá povinná možnost na kole.
+    * `opt3`, `opt4`, `opt5` (volitelné): Další možnosti pro kolo.
+* **Příklad:**
+    ```
+    /kolostesti nastavit opt1:Dostane banánek opt2:Dostane oplatku opt3:Dostane kick
+    ```
+* **Co se stane:** Bot potvrdí nastavení kola s uvedeným počtem možností.
+
+#### b. Točení kola: `/kolostesti tocit`
+Vylosuje jednu náhodnou možnost z aktuálního kola štěstí. Vylosovaná možnost je z kola odstraněna a na GIFu se již nezobrazuje.
+
+* **Jak použít:**
+    ```
+    /kolostesti tocit
+    ```
+* **Co se stane:**
+    * Bot zobrazí GIF rotujícího kola s aktuálně dostupnými možnostmi.
+    * Oznámí vylosovanou možnost.
+    * Vylosovaná možnost bude pro další točení odstraněna z kola.
+    * Pokud po otočení zbývá pouze jedna možnost, bot ji oznámí a kolo se dokončí (další točení není možné).
+    * Pokud nezbývají žádné možnosti, bot oznámí dokončení kola a vyzve k novému nastavení.
+
+#### c. Resetování kola: `/kolostesti reset`
+Resetuje (vymaže) aktuální postupné kolo štěstí, pokud je aktivní.
+
+* **Jak použít:**
+    ```
+    /kolostesti reset
+    ```
+* **Co se stane:** Bot potvrdí resetování kola.
