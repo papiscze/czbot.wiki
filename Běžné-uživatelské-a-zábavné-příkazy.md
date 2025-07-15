@@ -183,6 +183,13 @@ Zobrazí informace o zvoleném uživateli. Pokud uživatel není zadán, zobraz�
     /userinfo
     ```
 
+#### k. Získání informací o uptime: `/uptime`
+Zobrazí informace o celkovém času uptime bota.
+
+* **Jak použít:**
+    ```
+    /uptime
+    ```
 ---
 
 ### 2. Zábavné příkazy s cooldowny
