@@ -97,12 +97,12 @@ Použijte slash příkaz `/audit_nastaveni` k otevření interaktivního menu pr
 * **Jak použít:**
     1.  Zadejte `/audit_nastaveni` do libovolného textového kanálu na serveru.
     2.  Bot vám pošle **efemérní zprávu** (viditelnou jen pro vás) s přehledem aktuálních nastavení a interaktivními komponentami (rozbalovací menu a tlačítka).
-* **Rozbalovací menu:**
-    * Zde si vyberete **typ události**, kterou chcete nastavit (např. "Smazané zprávy", "Zabanování uživatele"). Po výběru se aktivují tlačítka pro danou událost.
+* **Interaktivní menu:**
+    * **1. Rozbalovací menu (Výběr kategorie):** Zde si nejprve vyberete **kategorii událostí**, kterou chcete nastavit (např. "Zprávy", "Uživatelé a Moderace", "Kanály"). Po výběru kategorie se zpřístupní druhé menu.
+    * **2. Rozbalovací menu (Výběr události):** Po výběru kategorie se vám v tomto menu zobrazí **konkrétní typy událostí** patřící do vybrané kategorie (např. "Smazané zprávy", "Připojení uživatele"). Po výběru konkrétní události se aktivují tlačítka pro danou událost.
 * **Tlačítka:**
-    * **Zapnout / Změnit kanál**: Otevře se modalové okno, kde zadáte **název** nebo **ID** textového kanálu, kam se mají logy pro vybranou událost odesílat.
+    * **Zapnout / Změnit kanál**: Otevře se modalové okno, kam zadáte **název** nebo **ID** textového kanálu, kam se mají logy pro vybranou událost odesílat.
         * **Jak zadat kanál do modalu:** Zadejte buď celý název kanálu (např. `obecne-logy`) nebo jeho numerické ID (např. `123456789012345678`).
-        * **Poznámka k autodoplňování:** Discord modaly aktuálně nepodporují plné autodoplňování pro textová pole. Budete muset zadat celý název nebo ID kanálu ručně.
     * **Vypnout**: Vypne logování pro aktuálně vybraný typ události.
     * **Přepnout globální logování**: Přepne celkové logování pro server (zapnuto/vypnuto). Pokud je globální logování vypnuto, nebudou se odesílat žádné logy, bez ohledu na individuální nastavení kanálů.
 
