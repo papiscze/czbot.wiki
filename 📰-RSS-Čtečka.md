@@ -27,6 +27,7 @@ Náš bot vám pomůže udržovat váš server v obraze s nejnovějšími inform
 * **Přizpůsobit zprávy**: Rozhodněte, zda chcete zobrazit jen název a odkaz, nebo i podrobný popis. Můžete přidat i vlastní úvodní text ke každé zprávě.
 * **Automatické aktualizace**: Bot sám pravidelně kontroluje nové články, takže vám nic neuteče.
 * **Manuální aktualizace**: Kdykoli můžete spustit okamžitou kontrolu novinek.
+* **YouTube kanály**: Možnost volby, jestli odebírat i shorts videa nebo ne.
 
 ---
 
@@ -44,6 +45,7 @@ Tento příkaz řekne botovi, jaký **RSS zdroj** má sledovat a do kterého **D
     * `channel_id`: Vyberte **Discord kanál**, kam se mají novinky z tohoto RSS zdroje posílat.
     * `include_description`: Zvolte `True`, pokud chcete, aby zprávy obsahovaly i **popis článku**. Zvolte `False`, pokud chcete jen název a odkaz.
     * `custom_text` (nepovinné): Sem můžete zadat **vlastní text**, který se objeví před každou novinkou z tohoto RSS zdroje (např. "Nové zprávy z ABC:").
+    * `ignore_youtube_shorts` (nepovinné): Při odběru kanálů z YouTube ve výchozím nastavení se vkládají i shorts videa. Tento parametr je umožňuje ignorovat.
 
 * **Příklad:**
     ```
@@ -63,6 +65,7 @@ Tento příkaz vám umožní změnit nastavení již sledovaného RSS zdroje.
     * `new_channel` (nepovinné): Zvolte **nový kanál**, kam se mají novinky posílat.
     * `include_description` (nepovinné): Změňte na `True` nebo `False` pro úpravu zobrazení popisu článku.
     * `custom_text` (nepovinné): Zadejte **nový vlastní text**. Pokud chcete vlastní text odstranit, zadejte zde pouze uvozovky `""`.
+    * `ignore_youtube_shorts` (nepovinné): Při odběru kanálů z YouTube ve výchozím nastavení se vkládají i shorts videa. Tento parametr je umožňuje ignorovat.
 
 * **Příklad:**
     ```
