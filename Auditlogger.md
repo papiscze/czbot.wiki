@@ -20,16 +20,16 @@ Modul dokáže logovat širokou škálu událostí, rozdělených do kategorií 
 * ✅ **Odbanování uživatele** (`member_unban`): Zaznamenává odbanování uživatele, včetně moderátora a důvodu.
 * 👢 **Vyhození uživatele** (`member_kick`): Loguje vyhození uživatele ze serveru, včetně moderátora a důvodu.
 * ⏱️ **Timeout uživatele** (`member_timeout`): Sleduje udělení a zrušení timeoutu pro uživatele, včetně moderátora a důvodu.
-* 🔇 **Ztlumení uživatele** (server mute) (`member_server_mute`): Zaznamenává serverové ztlumení mikrofonu uživatele moderátorem.
-* 🔊 **Odtlumení uživatele** (server unmute) (`member_server_unmute`): Loguje odtlumení mikrofonu uživatele moderátorem.
-* 🔕 **Odhlučnění uživatele** (server deafen) (`member_server_deafen`): Sleduje serverové odhlučnění sluchátek uživatele moderátorem.
-* 🔔 **Odtlumení sluchátek uživatele** (server undeafen) (`member_server_undeafen`): Zaznamenává ododhlučnění sluchátek uživatele moderátorem.
+* 🔇 **Ztlumení mikrofonu uživatele** (server mute) (`member_server_mute`): Zaznamenává serverové ztlumení mikrofonu uživatele moderátorem.
+* 🔊 **Odtlumení mikrofonu uživatele** (server unmute) (`member_server_unmute`): Loguje odtlumení mikrofonu uživatele moderátorem.
+* 🔕 **Ztlumení sluchátek uživatele** (server deafen) (`member_server_deafen`): Sleduje serverové ztlumení sluchátek uživatele moderátorem.
+* 🔔 **Odtlumení sluchátek uživatele** (server undeafen) (`member_server_undeafen`): Zaznamenává odtlumení sluchátek uživatele moderátorem.
 
 ### Události hlasových kanálů a fází
 * 🎤 **Hlasové aktivity** (`voice_state_update`): Sleduje připojení, odpojení a přesuny uživatelů v hlasových kanálech, stejně jako self-mute/deafen/stream/video.
-* 🎙️ **Fáze vytvořena** (`stage_instance_create`): Loguje vytvoření nové fáze.
-* ✖️ **Fáze smazána** (`stage_instance_delete`): Zaznamenává smazání fáze.
-* 📝 **Fáze upravena** (`stage_instance_update`): Sleduje úpravy existujících fází (např. změna tématu, soukromí).
+* 🎙️ **Pódium vytvořeno** (`stage_instance_create`): Loguje vytvoření nové fáze.
+* ✖️ **Pódium smazáno** (`stage_instance_delete`): Zaznamenává smazání fáze.
+* 📝 **Pódium upraveno** (`stage_instance_update`): Sleduje úpravy existujících fází (např. změna tématu, soukromí).
 
 ### Události rolí a kanálů
 * ✨ **Vytvoření role** (`role_create`): Loguje vytvoření nové role.
