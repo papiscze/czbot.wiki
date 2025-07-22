@@ -36,9 +36,9 @@ Aby modul **Giveaway** fungoval bez problémů, ujistěte se, že váš bot má 
 
 ## 🚀 Jak používat modul?
 
-Modul Giveaway používá **hybridní příkazy**, což znamená, že fungují jako **slash příkazy** (`/`) i jako **prefixové příkazy** (pokud má váš bot prefix, např. `!giveaway`). Pro administraci jsou tyto příkazy omezeny na uživatele s oprávněním `Spravovat zprávy`.
+Modul Giveaway používá **hybridní příkazy**, což znamená, že fungují jako **slash příkazy** (`/`). Pro administraci jsou tyto příkazy omezeny na uživatele s oprávněním `Spravovat zprávy`.
 
-### Základní použití: `/giveaway [podpříkaz]` nebo `!giveaway [podpříkaz]`
+### Základní použití: `/giveaway [podpříkaz]`
 
 ### 1. Spuštění nového giveawaye: `/giveaway start`
 
@@ -59,7 +59,7 @@ Tento příkaz spustí novou soutěž v zadaném nebo aktuálním kanále.
     * `min_level` (volitelné): Minimální úroveň, kterou musí mít uživatelé pro účast. Vyžaduje, aby byl na botovi načten `xp` cog s funkcí `get_user_level`.
 
 * **Příklady:**
-    * `!giveaway start 1h 1 Nitro Boost` (Giveaway na Nitro Boost na 1 hodinu s 1 vítězem v aktuálním kanále)
+    * `/giveaway start 1h 1 Nitro Boost` (Giveaway na Nitro Boost na 1 hodinu s 1 vítězem v aktuálním kanále)
     * `/giveaway start duration:3d winners:3 prize:Steam Hra channel:#souteze required_role:@Věrný-člen min_level:10` (Giveaway na Steam hru na 3 dny s 3 vítězi v kanále `#souteze`, pouze pro uživatele s rolí "Věrný-člen" a minimální úrovní 10)
 
 ### 2. Předčasné ukončení giveawaye: `/giveaway end`
@@ -80,7 +80,7 @@ Tento příkaz vybere nové vítěze pro již ukončený giveaway.
 * **Parametry:**
     * `message_id` (povinné): **ID zprávy** giveawaye, pro který chcete vybrat nové vítěze.
 
-* **Příklad:** `!giveaway reroll 123456789012345678`
+* **Příklad:** `/giveaway reroll 123456789012345678`
 
 ### 4. Zobrazení aktivních giveawayů: `/giveaway seznam`
 
