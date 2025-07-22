@@ -126,14 +126,6 @@ Zobrazí posledních 10 zpráv v kanálu, ve kterém je příkaz použit.
     ```
 * **Co se stane:** Bot vypíše posledních 10 zpráv s autorem a obsahem.
 
-### g. Zobrazení odkazu na moderační logy: `/warns`
-Poskytne odkaz na externí webovou stránku, kde jsou uloženy detailní záznamy o všech moderačních akcích.
-
-* **Jak použít:**
-    ```
-    /warns
-    ```
-* **Co se stane:** Bot odešle odkaz na webovou stránku s moderačními logy.
 
 ### h. Zpomalení chatu `/slowmode`
 
