@@ -192,6 +192,14 @@ Zobrazí informace o celkovém času uptime bota.
     ```
 ---
 
+#### l. Odeslání návrhu pro vylepšení bota: `/navrh`
+Odeslání návrhu pro vylepšení bota o nové funkce na github.
+
+* **Jak použít:**
+    ```
+    /navrh message:<přidat generování vtipů>
+    ```
+---
 ### 2. Zábavné příkazy s cooldowny
 
 #### a. Vygenerování náhodného vtipu: `/vtip`
