@@ -59,7 +59,7 @@ Modul narozenin používá skupinu příkazů `/birthday` pro snadnou správu.
 
 ## Jak to funguje? 🤖
 
-* Bot kontroluje narozeniny **jednou denně**. ⏰
+* Bot kontroluje narozeniny **jednou denně ve 12:00**. ⏰
 * Pokud zjistí, že má některý člen narozeniny a tento člen ještě nebyl v aktuálním roce pozdraven, odešle zprávu do nastaveného kanálu. ✉️
 * Všechny časy a data jsou zpracovány a zobrazeny v **Pražské časové zóně**. 🇨🇿
 
