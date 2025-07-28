@@ -77,8 +77,8 @@ Pro uplatnění jakéhokoli z těchto práv nebo pro dotazy týkající se ochra
 
 Máte-li jakékoli dotazy ohledně těchto Zásad ochrany osobních údajů nebo našich postupů v oblasti ochrany osobních údajů, kontaktujte nás prosím na:
 
-* **Discord:** [@papiscze]
-* **Discord server podpory (volitelné):** [[Odkaz na váš server, pokud máte](https://discord.gg/hk6PdtVxbm)]
+* **Discord:** @papiscze
+* **Discord server podpory (volitelné):** [[Odkaz](https://discord.gg/hk6PdtVxbm)]
 
 ---
 
