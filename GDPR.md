@@ -50,7 +50,7 @@ Shromážděné údaje používáme **výhradně** k poskytování funkcí Disco
 
 ### 4. Kde jsou údaje uloženy
 
-Všechny shromážděné údaje jsou bezpečně uloženy v **databázi umístěné na serverech poskytovatele [Cybrancee]**. Dbáme na to, aby náš poskytovatel hostingu dodržoval vysoké standardy zabezpečení dat a ochrany soukromí. Přístup k databázi je chráněn silnými hesly a je omezen pouze na autorizované osoby.
+Všechny shromážděné údaje jsou bezpečně uloženy v **databázi umístěné na serverech poskytovatele Cybrancee**. Dbáme na to, aby náš poskytovatel hostingu dodržoval vysoké standardy zabezpečení dat a ochrany soukromí. Přístup k databázi je chráněn silnými hesly a je omezen pouze na autorizované osoby.
 
 ---
 
@@ -78,7 +78,7 @@ Pro uplatnění jakéhokoli z těchto práv nebo pro dotazy týkající se ochra
 Máte-li jakékoli dotazy ohledně těchto Zásad ochrany osobních údajů nebo našich postupů v oblasti ochrany osobních údajů, kontaktujte nás prosím na:
 
 * **Discord:** @papiscze
-* **Discord server podpory (volitelné):** [[Odkaz](https://discord.gg/hk6PdtVxbm)]
+* **Discord server podpory:** [[Odkaz](https://discord.gg/hk6PdtVxbm)]
 
 ---
 
