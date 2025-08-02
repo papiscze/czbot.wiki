@@ -28,17 +28,17 @@ Aby mohla reputace správně fungovat, potřebuje bot na vašem Discord serveru 
 
 Systém reputace může používat **každý člen** serveru. Je to jednoduché a interaktivní.
 
-### 1. Přidání kladné reputace: `/repplus`
+### 1. Přidání kladné reputace: `/reputace plus`
 
 Použijte tento příkaz, abyste někomu udělili pozitivní bod reputace.
 
-* **Jak použít:** Napište do chatu `/repplus` a Discord vám nabídne pole k vyplnění:
+* **Jak použít:** Napište do chatu `/reputace plus` a Discord vám nabídne pole k vyplnění:
 
     * `user`: Vyberte **uživatele**, kterému chcete přidat reputaci.
 
 * **Příklad:**
     ```
-    /repplus user:@Jana
+    /reputace plus user:@Jana
     ```
 * **Co se stane:** Bot potvrdí, že jste uživateli `Jana` udělili kladný bod reputace.
 
@@ -48,17 +48,17 @@ Použijte tento příkaz, abyste někomu udělili pozitivní bod reputace.
 
 ---
 
-### 2. Přidání záporné reputace: `/repminus`
+### 2. Přidání záporné reputace: `/reputace minus`
 
 Použijte tento příkaz, abyste někomu udělili záporný bod reputace. **Používejte s rozvahou!**
 
-* **Jak použít:** Napište do chatu `/repminus` a Discord vám nabídne pole k vyplnění:
+* **Jak použít:** Napište do chatu `/reputace minus` a Discord vám nabídne pole k vyplnění:
 
     * `user`: Vyberte **uživatele**, kterému chcete odebrat reputaci.
 
 * **Příklad:**
     ```
-    /repminus user:@Pavel
+    /reputace minus user:@Pavel
     ```
 * **Co se stane:** Bot potvrdí, že jste uživateli `Pavel` udělili záporný bod reputace.
 
@@ -68,13 +68,13 @@ Použijte tento příkaz, abyste někomu udělili záporný bod reputace. **Pou�
 
 ---
 
-### 3. Zobrazení žebříčku reputace: `/reptop`
+### 3. Zobrazení žebříčku reputace: `/reputace top`
 
 Podívejte se, kdo má na serveru nejvyšší reputaci!
 
 * **Jak použít:** Jednoduše napište do chatu:
     ```
-    /reptop
+    /reputace top
     ```
 * **Co se stane:** Bot zobrazí žebříček uživatelů s nejvyšší reputací. Pokud je seznam dlouhý, můžete listovat mezi stránkami pomocí tlačítek **"⬅️"** a **"➡️"** pod zprávou.
 
