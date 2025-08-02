@@ -24,7 +24,6 @@ Modul dokáže logovat širokou škálu událostí, rozdělených do kategorií 
 * 🔊 **Odtlumení mikrofonu uživatele** (server unmute) (`member_server_unmute`): Loguje odtlumení mikrofonu uživatele moderátorem.
 * 🔕 **Ztlumení sluchátek uživatele** (server deafen) (`member_server_deafen`): Sleduje serverové ztlumení sluchátek uživatele moderátorem.
 * 🔔 **Odtlumení sluchátek uživatele** (server undeafen) (`member_server_undeafen`): Zaznamenává odtlumení sluchátek uživatele moderátorem.
-* ⚡** Použití příkazů**: Zaznamenává použití příkazů u czbota uživateli.
 
 ### Události hlasových kanálů a fází
 * 🎤 **Hlasové aktivity** (`voice_state_update`): Sleduje připojení, odpojení a přesuny uživatelů v hlasových kanálech, stejně jako self-mute/deafen/stream/video.
@@ -54,6 +53,8 @@ Modul dokáže logovat širokou škálu událostí, rozdělených do kategorií 
 * ✍️ **Událost upravena** (`scheduled_event_update`): Sleduje úpravy plánovaných událostí.
 * 🗑️ **Událost smazána** (`scheduled_event_delete`): Zaznamenává smazání plánované události.
 
+### Nastavení: Aktivity bota
+* ⚡** Použití příkazů**: Zaznamenává použití příkazů u czbota uživateli.
 ---
 
 ## 🧠 Jak modul funguje v pozadí?
