@@ -54,7 +54,7 @@ Modul dokáže logovat širokou škálu událostí, rozdělených do kategorií 
 * 🗑️ **Událost smazána** (`scheduled_event_delete`): Zaznamenává smazání plánované události.
 
 ### Nastavení: Aktivity bota
-* ⚡** Použití příkazů**: Zaznamenává použití příkazů u czbota uživateli.
+* ⚡**Použití příkazů**: Zaznamenává použití příkazů u czbota uživateli.
 ---
 
 ## 🧠 Jak modul funguje v pozadí?
