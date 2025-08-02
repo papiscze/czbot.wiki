@@ -67,3 +67,39 @@ Zobrazí seznam názvů souborů a textových frází, které bot v současné d
     ```
 * **Odpověď bota:**
     * `Seznam blokovaných prvků` (embedded zpráva se seznamy).
+
+---
+### 📝 Seznam blokovaných prvků a jeho správa
+
+Modul `ScamPrevention` používá interní seznam slov a názvů souborů, který je spravován a průběžně aktualizován tvůrcem bota. Tento seznam se používá pro globální filtrování na všech serverech, kde je ochrana aktivní.
+
+**Aktuálně blokované prvky:**
+
+* **Podezřelá slova a fráze:**
+    * `Solara is back!`
+    * `Free Discord Nitro`
+    * `Nltro`
+    * `Free Nitro`
+    * `Nitro gift`
+    * `You have received a gift`
+    * `steam airdrop`
+    * `steam gift card`
+    * `verify ownership`
+    * `sync your wallet`
+    * `crypto airdrop`
+    * `free nft`
+
+* **Podezřelé názvy souborů:**
+    * `1.jpg`, `2.jpg`, `3.jpg`, `4.jpg`
+    * `free-nitro.scr`
+    * `nitro-giveaway.exe`
+    * `steam-airdrop.zip`
+    * `discord-gift.rar`
+    * `cracked-game.scr`
+    * `free-game.bat`
+
+**Máte návrh na nová slova nebo přílohy, které by se měly přidat?**
+
+Pokud se setkáte s novým scamem, který bot nezachytil, můžete pomoci s vylepšením filtru. Připojte se na náš oficiální Discord server a navrhněte nová slova nebo názvy příloh v příslušném kanálu.
+
+* **Discord server:** [https://discord.gg/hk6PdtVxbm](https://discord.gg/hk6PdtVxbm)
