@@ -39,7 +39,7 @@ Všechny příkazy pro správu RSS čtečky jsou určeny **pouze pro moderátory
 
 Tento příkaz řekne botovi, jaký **RSS zdroj** má sledovat a do kterého **Discord kanálu** má novinky posílat.
 
-* **Jak použít:** Napište do chatu `/rsscatch` a Discord vám nabídne pole k vyplnění:
+* **Jak použít:** Napište do chatu `/rss add` a Discord vám nabídne pole k vyplnění:
 
     * `rss_feed_url`: Sem vložte **adresu (URL) RSS kanálu**, který chcete sledovat. Tuto adresu obvykle najdete na webové stránce, kterou chcete sledovat. Hledejte ikonu RSS (často oranžovou) nebo text jako "RSS feed", "Atom feed", "Odběr novinek" apod.
     * `channel_id`: Vyberte **Discord kanál**, kam se mají novinky z tohoto RSS zdroje posílat.
@@ -49,17 +49,17 @@ Tento příkaz řekne botovi, jaký **RSS zdroj** má sledovat a do kterého **D
 
 * **Příklad:**
     ```
-    /rsscatch rss_feed_url:[https://zpravy.example.cz/rss](https://zpravy.example.cz/rss) channel_id:#novinky include_description:true custom_text:Nové zprávy z Example.cz:
+    /rss add rss_feed_url:[https://zpravy.example.cz/rss](https://zpravy.example.cz/rss) channel_id:#novinky include_description:true custom_text:Nové zprávy z Example.cz:
     ```
 * **Co se stane:** Bot přidá RSS zdroj do seznamu sledovaných a pokusí se okamžitě poslat nejnovější článek do určeného kanálu. Pokud se novinky objeví, uvidíte je v kanále `#novinky`.
 
 ---
 
-### 2. Úprava existujícího RSS zdroje: `/rssedit`
+### 2. Úprava existujícího RSS zdroje: `/rss edit`
 
 Tento příkaz vám umožní změnit nastavení již sledovaného RSS zdroje.
 
-* **Jak použít:** Napište do chatu `/rssedit` a Discord vám nabídne pole k vyplnění:
+* **Jak použít:** Napište do chatu `/rss edit` a Discord vám nabídne pole k vyplnění:
 
     * `rss_feed_url`: Sem vložte **adresu (URL) RSS kanálu**, který chcete upravit. Musí to být přesně ta adresa, kterou jste použili při přidávání.
     * `new_channel` (nepovinné): Zvolte **nový kanál**, kam se mají novinky posílat.
@@ -69,47 +69,47 @@ Tento příkaz vám umožní změnit nastavení již sledovaného RSS zdroje.
 
 * **Příklad:**
     ```
-    /rssedit rss_feed_url:[https://zpravy.example.cz/rss](https://zpravy.example.cz/rss) new_channel:#dulezite-info include_description:false custom_text:"Důležité info:"
+    /rss edit rss_feed_url:[https://zpravy.example.cz/rss](https://zpravy.example.cz/rss) new_channel:#dulezite-info include_description:false custom_text:"Důležité info:"
     ```
 * **Co se stane:** Bot změní nastavení pro daný RSS zdroj. Zprávy se začnou posílat do nového kanálu, s novým nastavením popisu a s novým vlastním textem. Musíte zadat alespoň jednu změnu (nový kanál, popis, nebo vlastní text).
 
 ---
 
-### 3. Odebrání RSS zdroje: `/rssremove`
+### 3. Odebrání RSS zdroje: `/rss remove`
 
 Tento příkaz odstraní RSS zdroj ze seznamu sledovaných.
 
-* **Jak použít:** Napište do chatu `/rssremove` a zadejte:
+* **Jak použít:** Napište do chatu `/rss remove` a zadejte:
 
     * `rss_feed_url`: **Adresu (URL) RSS kanálu**, který chcete přestat sledovat.
 
 * **Příklad:**
     ```
-    /rssremove rss_feed_url:[https://zpravy.example.cz/rss](https://zpravy.example.cz/rss)
+    /rss remove rss_feed_url:[https://zpravy.example.cz/rss](https://zpravy.example.cz/rss)
     ```
 * **Co se stane:** Bot přestane sledovat tento RSS zdroj a nebude už posílat zprávy do kanálu. Také smaže všechny záznamy o článcích z tohoto zdroje, které si pamatoval.
 
 ---
 
-### 4. Zobrazení všech sledovaných RSS zdrojů: `/rsslist`
+### 4. Zobrazení všech sledovaných RSS zdrojů: `/rss list`
 
 Tento příkaz vám ukáže, které RSS zdroje váš server aktuálně sleduje.
 
 * **Jak použít:** Jednoduše napište do chatu:
     ```
-    /rsslist
+    /rss list
     ```
 * **Co se stane:** Bot vypíše seznam všech RSS zdrojů, které má server nastavené. U každého zdroje uvidíte jeho adresu, do kterého kanálu zprávy posílá, zda zahrnuje popis a jaký vlastní text používá. Pokud je seznam dlouhý, můžete listovat pomocí tlačítek **"Předchozí"** a **"Další"** pod zprávou.
 
 ---
 
-### 5. Manuální aktualizace RSS zdrojů: `/rssupdate`
+### 5. Manuální aktualizace RSS zdrojů: `/rss update`
 
 Bot kontroluje novinky automaticky každých 10 minut. Pokud ale chcete vidět nejnovější články ihned, můžete spustit manuální kontrolu.
 
 * **Jak použít:** Jednoduše napište do chatu:
     ```
-    /rssupdate
+    /rss update
     ```
 * **Co se stane:** Bot ihned zkontroluje všechny RSS zdroje a pokud najde nové články, pošle je do určených kanálů.
     * **Důležité:** Tento příkaz můžete použít jen jednou za **5 minut**, abychom zbytečně nezatěžovali webové stránky a Discord. Pokud ho zkusíte použít dříve, bot vám řekne, za jak dlouho můžete zkusit znovu.
