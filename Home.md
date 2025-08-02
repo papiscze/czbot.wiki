@@ -7,6 +7,7 @@ Díky **aktivnímu vývoji** a neustálým novinkám se czbot stává nepostrada
 ### Proč je czbot tvůj ideální parťák?
 
 * 🔐 **Kompletní moderace a zábava:** Základní nástroje pro správu komunity, **pokročilý AutoMod** pro čistší chat (blokování slov, timeouty) a hromada zábavných příkazů, které oživí konverzace.
+* 🪤 **Ochrana proti podvodným odkazům, tzv scamům!**
 * 🗞️ **Inteligentní RSS/Podcast čtečka:** Automatické publikování obsahu z webů, RSS feedů i YouTube kanálů (bez otravných Shorts!) přímo do tvých kanálů.
 * 🤖 **Automatizace pro pořádek:** Usnadni si život s automatickým publikováním oznámení, tvorbou vláken a moderací příspěvků pro přehledné kanály (např. fotogalerie).
 * 📊  **Komunitní interakce na maximum:** Zapoj uživatele s reputačním a XP systémem s ranky, sbírej anonymní zpětnou vazbu a dávej prostor pro návrhy.
