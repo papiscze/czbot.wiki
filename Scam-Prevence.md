@@ -3,7 +3,7 @@
 Tento modul přináší na váš Discord server proaktivní ochranu proti známým podvodům a spamům. Bot automaticky filtruje zprávy, které obsahují podezřelé názvy příloh (např. `1.jpg`, `2.jpg`, `3.jpg`, `4.jpg`) a může být v budoucnu rozšířen o další klíčová slova v textu.
 
 Pokud je scam detekován, bot zasáhne okamžitě, aby ochránil vaši komunitu. Je to efektivní nástroj pro udržení bezpečí a čistoty vašeho serveru.
-
+![](https://i.imgur.com/MyS1seL.png)
 ---
 
 ## ⚙️ Důležitá oprávnění bota pro správnou funkci
