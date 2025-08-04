@@ -19,6 +19,7 @@ Aby mohl modul správně fungovat, ujistěte se, že bot má na vašem Discord s
 * **Používat příkazy aplikací**: Aby bot mohl reagovat na `/slash` příkazy.
 * **Zasílat soukromé zprávy (DM)**: Pro upozornění uživatelů o moderačních akcích.
 * **Měnit úroveň ověření**: Pro automatické zvýšení verifikační úrovně při detekci raidu.
+* **Spravovat kanály**: Pro vytváření a úpravu dynamických hlasových kanálů se statistikami.
 
 ---
 
@@ -33,6 +34,7 @@ Aby mohl modul správně fungovat, ujistěte se, že bot má na vašem Discord s
 * **Odkaz na logy**: Poskytne přímý odkaz na webovou stránku se záznamy o varováních (předpokládá se externí webová aplikace).
 * **Raid Prevence**: Automaticky detekuje a reaguje na náhlý příliv nových členů.
 * **Automatické odpovědi (reakce na klíčová slova)**: Bot automaticky odpoví předdefinovanou zprávou, pokud uživatel napíše klíčové slovo.
+* **Dynamické kanály se statistikami**: Vytváří a automaticky aktualizuje hlasové kanály, které zobrazují různé statistiky o serveru.
 
 ---
 
@@ -126,7 +128,6 @@ Zobrazí posledních 10 zpráv v kanálu, ve kterém je příkaz použit.
     ```
 * **Co se stane:** Bot vypíše posledních 10 zpráv s autorem a obsahem.
 
-
 ### h. Zpomalení chatu `/slowmode`
 
 Tento příkaz umožňuje **moderátorům** nastavit nebo vypnout pomalý režim v textovém kanále. Pomalý režim omezuje, jak často mohou uživatelé posílat zprávy v daném kanále, což pomáhá předcházet spamu nebo rychlému toku zpráv.
@@ -198,6 +199,51 @@ Tato skupina příkazů umožňuje **moderátorům** nastavit, spravovat a zobra
         /odpoved list
         ```
     * **Co se stane:** Bot zobrazí embed se seznamem klíčových slov a jejich přiřazených odpovědí.
+
+---
+
+### 📊 Správa kanálů se statistikami: `/statistiky`
+
+Tato skupina příkazů umožňuje **moderátorům** nastavit dynamické hlasové kanály, jejichž název se bude automaticky aktualizovat s různými statistikami serveru.
+
+#### Jak používat:
+
+* **Skupina příkazů:** `/statistiky`
+* **Oprávnění:** Všechny příkazy jsou dostupné **pouze pro moderátory serveru s oprávněním "Spravovat kanály"**.
+
+#### Příkazy:
+
+1.  **`/statistiky nastavit`**: Nastaví hlasový kanál, který bude zobrazovat vybranou statistiku.
+    * **Jak použít:**
+        ```
+        /statistiky nastavit channel:<hlasový_kanál> action:<typ_statistiky> role:<role (volitelné)>
+        ```
+    * **Parametry:**
+        * `channel`: **Hlasový kanál**, jehož název se bude dynamicky měnit.
+        * `action`: **Typ statistiky**, kterou chcete zobrazit. Můžete vybrat z možností:
+            * `Počet členů`: Zobrazí celkový počet členů na serveru.
+            * `Počet botů`: Zobrazí celkový počet botů na serveru.
+            * `Počet rolí`: Zobrazí celkový počet rolí na serveru.
+            * `Počet lidí s rolí`: Zobrazí počet uživatelů s konkrétní rolí. Pokud vyberete tuto možnost, musíte vyplnit i parametr `role`.
+        * `role` (volitelné): **Role**, jejíž počet členů se bude počítat. Tento parametr je povinný, pokud je `action` nastaveno na `Počet lidí s rolí`.
+    * **Příklady:**
+        ```
+        /statistiky nastavit channel:👥-počet-členů action:Počet členů
+        /statistiky nastavit channel:🤖-počet-botů action:Počet botů
+        /statistiky nastavit channel:🏷️-moderátoři action:Počet lidí s rolí role:Moderátor
+        ```
+
+2.  **`/statistiky odstranit`**: Odstraní statistiku z daného hlasového kanálu. Kanál se vrátí do normálního stavu (bude odemčen a přestane se aktualizovat).
+    * **Jak použít:**
+        ```
+        /statistiky odstranit channel:<hlasový_kanál>
+        ```
+    * **Parametry:**
+        * `channel`: **Hlasový kanál**, ze kterého chcete statistiku odstranit.
+    * **Příklad:**
+        ```
+        /statistiky odstranit channel:👥-počet-členů
+        ```
 
 ---
 
