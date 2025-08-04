@@ -206,6 +206,8 @@ Tato skupina příkazů umožňuje **moderátorům** nastavit, spravovat a zobra
 
 Tato skupina příkazů umožňuje **moderátorům** nastavit dynamické hlasové kanály, jejichž název se bude automaticky aktualizovat s různými statistikami serveru.
 
+> **⚠️ Důležité:** Aktualizace názvů kanálů se provádí automaticky každých **10 minut**. Změna v počtech členů nebo rolí se tak neprojeví okamžitě, ale s malým zpožděním.
+
 #### Jak používat:
 
 * **Skupina příkazů:** `/statistiky`
