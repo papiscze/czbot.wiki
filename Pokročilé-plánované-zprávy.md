@@ -35,17 +35,18 @@ Máte na výběr ze tří typů plánování: **JEDNORÁZOVÉ**, **CRON** a **IN
 
 #### A. Naplánování jednorázové zprávy: `/planzpravu pridat_jednorazovou`
 
-Tento příkaz slouží k nastavení zprávy, která se odešle pouze jednou v přesně daný čas. Je ideální pro připomenutí jednorázové události.
+Tento příkaz slouží k nastavení zprávy, která se odešle pouze jednou v přesně daný čas. Je ideální pro připomenutí jednorázové události. Abyste se vyhnul chybám při zadávání, je čas rozdělen na **dvě samostatné položky**.
 
 * **Jak použít:** Napište do chatu `/planzpravu pridat_jednorazovou` a vyplňte pole:
-    * `datum_cas`: Zadejte **datum a čas** ve formátu **YYYY-MM-DD HH:MM** (např. `2025-08-07 15:30`).
-    * `channel`: Vyberte **textový kanál**, kam má být zpráva odeslána.
-    * `zprava`: Zde zadejte **text zprávy**. Pro nový řádek použijte `|` (svislou čáru).
+    * `datum`: Zadejte **datum** ve formátu **YYYY-MM-DD** (např. `2025-08-07`).
+    * `cas`: Zadejte **čas** ve formátu **HH:MM** (např. `08:03`).
+    * `channel`: Vyberte **textový kanál**, kam má být zpráva odeslána.
+    * `zprava`: Zde zadejte **text zprávy**. Pro nový řádek použijte `|` (svislou čáru).
 
 * **Příklad příkazu:**
-    ```
-    /planzpravu pridat_jednorazovou datum_cas:2025-08-07 15:30 channel:#oznameni zprava:Schůzka začíná v půl čtvrté!
-    ```
+    ```
+    /planzpravu pridat_jednorazovou datum:2025-08-07 cas:08:03 channel:#oznameni zprava:Schůzka začíná v 08:03!
+    ```
 * **Co se stane:** Bot potvrdí naplánování jednorázové zprávy a zobrazí její unikátní **ID**. Po odeslání v určený čas bude úloha automaticky odstraněna.
 
 ---
