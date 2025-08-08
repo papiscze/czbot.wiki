@@ -79,6 +79,7 @@ Jakmile je kanál přidán do seznamu sledovaných (`/publishadd`), bot bude **n
 Pokud má bot správná oprávnění (zejména "Spravovat zprávy" nebo "Publikovat zprávy") a kanál je skutečně kanál oznámení, zpráva se objeví jako "Zveřejněná" a bude dostupná pro sledování jinými servery.
 
 Pokud se jedná o zprávu od bota (bot vloží do kanálu oznámení zprávu) - Taková zpráva se automaticky nepublikuje. Automatická publikace zpráv se pouze týká odeslaných zpráv od uživatelů.
+
 ---
 
 Doufáme, že vám tento modul pomůže s efektivním šířením důležitých oznámení! Pokud máte jakékoli dotazy nebo narazíte na problémy, neváhejte se zeptat administrátorů serveru nebo bot supportu.
