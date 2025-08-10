@@ -1,85 +1,78 @@
 # 📢 Automatické publikování zpráv z kanálů oznámení
 
-Tento modul vám umožňuje automaticky **zveřejňovat (publish)** zprávy z vybraných Discord **kanálů oznámení (Announcement Channels)**. Když je zpráva zveřejněna, může být automaticky šířena na jiné servery, které váš kanál oznámení sledují. To je ideální pro důležité novinky, aktualizace a oznámení, které chcete rychle rozšířit.
+Tento modul vám umožňuje automaticky **zveřejňovat (publish)** zprávy z vybraných Discord **kanálů oznámení**. Když je zpráva zveřejněna, může být automaticky šířena na jiné servery, které váš kanál sledují. To je ideální pro důležité novinky a aktualizace, které chcete rychle rozšířit.
 
 ---
 
-## ⚙️ Důležitá oprávnění bota pro správnou funkci
+## ⚙️ Důležitá oprávnění bota
 
-Aby mohla funkce automatického publikování zpráv správně fungovat, potřebuje bot na vašem Discord serveru určitá **oprávnění**. Ujistěte se, že bot má následující oprávnění v kanálech, kde ho chcete používat:
+Aby modul mohl správně fungovat, potřebuje bot na vašem serveru určitá **oprávnění**. Ujistěte se, že bot má v příslušných kanálech následující oprávnění:
 
-* **Číst zprávy/Zobrazit kanály**: Aby bot mohl vidět zprávy v kanálech oznámení.
-* **Spravovat webhooky/kanály**: Může být potřeba pro plnou funkčnost kanálů oznámení (i když explicitně není potřeba pro `message.publish()`, obecně pomáhá správné funkci bota v těchto kanálech).
-* **Posílat zprávy**: Aby bot mohl odesílat zprávy (i když zde spíše *zveřejňuje* než *odesílá*).
-* **Spravovat zprávy / Publikovat zprávy**: Toto je **klíčové oprávnění** pro tuto funkci. Bez něj bot nemůže zprávy zveřejňovat.
-* **Používat příkazy aplikací**: Aby bot mohl reagovat na `/slash` příkazy (jako jsou ty níže).
+* **Číst zprávy** a **Zobrazit kanály**
+* **Spravovat kanály** nebo **Publikovat zprávy**
+* **Používat příkazy aplikací**
 
 ---
 
-## 💡 Co umí modul automatického publikování?
+## 💡 Co umí modul?
 
-* **Automatické zveřejňování**: Jakmile je zpráva odeslána do sledovaného kanálu oznámení, bot ji automaticky zveřejní.
-* **Snadné nastavení**: Jednoduché příkazy pro přidávání a odebírání kanálů ze sledování.
-* **Přehled sledovaných kanálů**: Můžete si kdykoli zkontrolovat, které kanály bot automaticky zveřejňuje.
+* **Automatické zveřejňování**: Bot automaticky zveřejní nové zprávy v kanálech, které sleduje.
+* **Flexibilní nastavení**: Můžete si vybrat, zda chcete publikovat pouze zprávy od uživatelů, nebo i od ostatních botů (např. z RSS feedů).
+* **Jednoduchá správa**: Snadno přidávejte, odebírejte a kontrolujte sledované kanály pomocí lomítkových příkazů.
 
 ---
 
-## 🚀 Jak používat modul automatického publikování?
+## 🚀 Jak modul používat?
 
-Všechny příkazy pro správu automatického publikování jsou určeny **pouze pro moderátory serveru**. Tím je zajištěno, že jen oprávnění lidé mohou spravovat nastavení pro důležité kanály oznámení.
+Všechny příkazy pro správu automatického publikování jsou dostupné **pouze moderátorům serveru**.
 
-### 1. Přidání kanálu k automatickému publikování: `/publishadd`
+### 1. Přidání kanálu: `/autopublish add`
 
-Tento příkaz řekne botovi, aby automaticky zveřejňoval všechny zprávy odeslané do vybraného kanálu oznámení.
+Tento příkaz přidá kanál do seznamu pro automatické publikování. Můžete si také vybrat, zda se mají publikovat i zprávy od botů.
 
-* **Jak použít:** Napište do chatu `/publishadd` a Discord vám nabídne pole k vyplnění:
+* **Jak použít:** Napište `/autopublish add` a vyplňte pole:
+    * `channel`: Vyberte **kanál oznámení**, který chcete přidat.
+    * `publish_bots` (volitelné): Zvolte, zda se mají publikovat:
+        * `Pouze zprávy od uživatelů` (výchozí)
+        * `Všechny zprávy (včetně botů)`
 
-    * `channel`: Vyberte **kanál oznámení** (Announcement Channel), který chcete přidat. Ujistěte se, že se jedná o skutečný kanál oznámení, který umožňuje publikování.
+* **Příklad (pouze od uživatelů):**
+    ```
+    /autopublish add channel:#novinky publish_bots:Pouze zprávy od uživatelů
+    ```
+* **Příklad (včetně botů):**
+    ```
+    /autopublish add channel:#rss-novinky publish_bots:Všechny zprávy (včetně botů)
+    ```
+
+### 2. Odebrání kanálu: `/autopublish remove`
+
+Použijte tento příkaz, pokud chcete přestat automaticky publikovat zprávy z určitého kanálu.
+
+* **Jak použít:** Napište `/autopublish remove` a zadejte:
+    * `channel`: Vyberte **kanál**, který chcete odebrat.
 
 * **Příklad:**
     ```
-    /publishadd channel:#důležité-oznámení
+    /autopublish remove channel:#staré-oznámení
     ```
-* **Co se stane:** Bot potvrdí, že kanál `#důležité-oznámení` byl přidán k automatickému zveřejňování. Od této chvíle budou všechny nové zprávy v tomto kanálu automaticky publikovány.
 
----
+### 3. Zobrazení seznamu kanálů: `/autopublish list`
 
-### 2. Odebrání kanálu z automatického publikování: `/publishremove`
+Tento příkaz vám zobrazí seznam všech kanálů, které jsou nastaveny pro automatické publikování, včetně jejich specifického nastavení pro zprávy od botů.
 
-Použijte tento příkaz, pokud nechcete, aby bot automaticky zveřejňoval zprávy z určitého kanálu oznámení.
-
-* **Jak použít:** Napište do chatu `/publishremove` a zadejte:
-
-    * `channel`: Vyberte **kanál oznámení**, který chcete odebrat ze sledování.
-
-* **Příklad:**
+* **Jak použít:** Napište:
     ```
-    /publishremove channel:#staré-oznámení
+    /autopublish list
     ```
-* **Co se stane:** Bot potvrdí, že kanál `#staré-oznámení` byl odebrán z automatického zveřejňování. Nové zprávy v tomto kanálu už nebudou automaticky publikovány.
-
----
-
-### 3. Zobrazení seznamu sledovaných kanálů: `/publishlist`
-
-Tento příkaz vám ukáže, které kanály oznámení váš server aktuálně sleduje pro automatické publikování.
-
-* **Jak použít:** Jednoduše napište do chatu:
-    ```
-    /publishlist
-    ```
-* **Co se stane:** Bot vypíše seznam všech kanálů, které má server nastavené pro automatické publikování. Pokud nejsou sledovány žádné kanály, bot vám to oznámí.
 
 ---
 
 ### Jak to funguje v praxi?
 
-Jakmile je kanál přidán do seznamu sledovaných (`/publishadd`), bot bude **naslouchat všem novým zprávám** v tomto kanálu. Pokud je odeslána nová zpráva (a není to zpráva od bota a nebyla již dříve zveřejněna), bot automaticky zavolá funkci pro zveřejnění zprávy.
+Jakmile je kanál přidán do seznamu (`/autopublish add`), bot bude **naslouchat všem novým zprávám** v tomto kanálu.
 
-Pokud má bot správná oprávnění (zejména "Spravovat zprávy" nebo "Publikovat zprávy") a kanál je skutečně kanál oznámení, zpráva se objeví jako "Zveřejněná" a bude dostupná pro sledování jinými servery.
+* Pokud je zpráva od **uživatele**, bot ji vždy publikuje.
+* Pokud je zpráva od **bota**, bot ji publikuje jen v případě, že jste při přidávání kanálu zvolili možnost `Všechny zprávy (včetně botů)`.
 
-_Pokud se jedná o zprávu od bota (bot vloží do kanálu oznámení zprávu) - Taková zpráva se automaticky nepublikuje. Automatická publikace zpráv se pouze týká odeslaných zpráv od uživatelů._
-
----
-
-Doufáme, že vám tento modul pomůže s efektivním šířením důležitých oznámení! Pokud máte jakékoli dotazy nebo narazíte na problémy, neváhejte se zeptat administrátorů serveru nebo bot supportu.
+Pokud má bot správná oprávnění a kanál je kanál oznámení, zpráva se objeví jako "Zveřejněná" a bude dostupná pro sledování jinými servery.
