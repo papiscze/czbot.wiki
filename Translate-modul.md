@@ -58,11 +58,11 @@ A je to! Bot vám pošle překlad zprávy v **soukromé (ephemeralní)** odpově
 
 ---
 
-### 2. Překlad textu pomocí příkazu `/translate`
+### 2. Překlad textu pomocí příkazu `/prelozit`
 
-Pokud potřebujete přeložit text, který není součástí zprávy na Discordu (například text, který si píšete sami), můžete použít příkaz `/translate`.
+Pokud potřebujete přeložit text, který není součástí zprávy na Discordu (například text, který si píšete sami), můžete použít příkaz `/prelozit`.
 
-1.  **Napište příkaz**: Do chatovacího pole napište `/translate`.
+1.  **Napište příkaz**: Do chatovacího pole napište `/prelozit`.
 2.  **Vyplňte parametry**: Discord vám automaticky nabídne pole k vyplnění:
     * `lang`: Zde zadejte **kód jazyka**, do kterého chcete text přeložit (např. `CS`, `EN-GB`, `DE`).
     * `text`: Sem vložte **text**, který chcete přeložit.
@@ -72,7 +72,7 @@ Pokud potřebujete přeložit text, který není součástí zprávy na Discordu
 
 * **Vy**: Do chatu napíšete:
     ```
-    /translate lang:es text:Dobrý den, jak se máte?
+    /prelozit lang:es text:Dobrý den, jak se máte?
     ```
 * **Odpověď bota (vidíte jen vy)**:
     ```
