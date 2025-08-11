@@ -26,7 +26,7 @@ Některé servery používají ověřovací systém, aby se ujistily, že noví 
 
 Pro ověření a získání role je proces velmi jednoduchý:
 
-1.  **Napište příkaz**: Do chatovacího pole v libovolném kanálu napište `/verify`.
+1.  **Napište příkaz**: Do chatovacího pole v libovolném kanálu napište `/verify overit`.
 2.  **Odešlete příkaz**: Stiskněte `Enter`.
 
 Pokud je na serveru nastavena ověřovací role, bot vám ji automaticky přidělí a potvrdí to zprávou, kterou uvidíte jen vy.
@@ -35,12 +35,40 @@ Pokud je na serveru nastavena ověřovací role, bot vám ji automaticky přidě
 
 * **Vy**: Do chatu napíšete:
     ```
-    /verify
+    /verify overit
     ```
 * **Odpověď bota (vidíte jen vy)**:
     ```
     Ověření úspěšné, získali jste roli Ověřený Uživatel. ✅
     ```
+## 🛠️ Správa rolí (POUZE PRO MODERÁTORY)
+
+Tato sekce je určena **pouze pro moderátory** serveru, kteří mají oprávnění `Spravovat zprávy` a `Spravovat role`. Tyto příkazy slouží k nastavení a správě ověřovací role a reakčních rolí.
+
+### Správa ověřovací role
+
+* **`verify set <role>`**:
+    * **Popis**: Nastaví roli, kterou uživatel získá po použití příkazu `/verify`.
+    * **Použití**: `/verify set role:@NazevRole` (vyberte roli z nabídky Discordu)
+    * **Příklad**:
+        ```
+        /verif set role:Ověřený uživatel
+        ```
+        **Výsledek bota**:
+        ```
+        Role pro ověření byla nastavena na Ověřený uživatel ✅
+        ```
+* **`verify remove`**:
+    * **Popis**: Odstraní aktuálně nastavenou ověřovací roli pro server. Uživatelé pak nebudou moci získat roli přes `/verify`.
+    * **Použití**: `/verify remove`
+    * **Příklad**:
+        ```
+        /verify remove
+        ```
+        **Výsledek bota**:
+        ```
+        Role pro ověření byla odstraněna. ✅
+        ```
 
 ---
 
@@ -68,67 +96,38 @@ Představte si zprávu v kanálu `#výběr-rolí`:
 
 ---
 
-## 🛠️ Správa rolí (POUZE PRO MODERÁTORY)
-
-Tato sekce je určena **pouze pro moderátory** serveru, kteří mají oprávnění `Spravovat zprávy` a `Spravovat role`. Tyto příkazy slouží k nastavení a správě ověřovací role a reakčních rolí.
-
-### Správa ověřovací role
-
-* **`nastavitovereni <role>`**:
-    * **Popis**: Nastaví roli, kterou uživatel získá po použití příkazu `/verify`.
-    * **Použití**: `/nastavitovereni role:@NazevRole` (vyberte roli z nabídky Discordu)
-    * **Příklad**:
-        ```
-        /nastavitovereni role:Ověřený uživatel
-        ```
-        **Výsledek bota**:
-        ```
-        Role pro ověření byla nastavena na Ověřený uživatel ✅
-        ```
-* **`odstranitovereni`**:
-    * **Popis**: Odstraní aktuálně nastavenou ověřovací roli pro server. Uživatelé pak nebudou moci získat roli přes `/verify`.
-    * **Použití**: `/odstranitovereni`
-    * **Příklad**:
-        ```
-        /odstranitovereni
-        ```
-        **Výsledek bota**:
-        ```
-        Role pro ověření byla odstraněna. ✅
-        ```
-
 ### Správa reakčních rolí
 
-* **`rrole <id_zprávy> <emoji> <role>`**:
+* **`reactionroles nastavit <id_zprávy> <emoji> <role>`**:
     * **Popis**: Nastaví, že po kliknutí na konkrétní `emoji` u zprávy s daným `id_zprávy` uživatel získá `role`.
     * **Jak získat ID zprávy**: Přejděte na zprávu, klikněte na tři tečky (více možností) a zvolte "Kopírovat ID zprávy".
-    * **Použití**: `/rrole message_id:123456789012345678 emoji:🔔 role:@Notifikace`
+    * **Použití**: `/reactionroles nastavit message_id:123456789012345678 emoji:🔔 role:@Notifikace`
     * **Důležité**: Bot musí být schopen přidat reakci na zprávu (musí mít oprávnění `Přidat reakce` v daném kanále) a role, kterou nastavujete, nesmí být výše než nejvyšší role bota.
     * **Příklad**:
         ```
-        /rrole message_id:123456789012345678 emoji:🎮 role:Hráč
+        /reactionroles nastavit message_id:123456789012345678 emoji:🎮 role:Hráč
         ```
         **Výsledek bota (ephemeral)**:
         ```
         Reakční role byla nastavena pro zprávu 123456789012345678 s emoji 🎮.
         ```
-* **`rroleremove <id_zprávy> <emoji>`**:
+* **`reactionroles odstranit <id_zprávy> <emoji>`**:
     * **Popis**: Odstraní reakční roli spojenou s konkrétním `emoji` u zprávy s daným `id_zprávy`. Bot také odstraní svou reakci ze zprávy.
-    * **Použití**: `/rroleremove message_id:123456789012345678 emoji:🔔`
+    * **Použití**: `/reactionroles odstranit message_id:123456789012345678 emoji:🔔`
     * **Příklad**:
         ```
-        /rroleremove message_id:123456789012345678 emoji:🎮
+        /reactionroles odstranit message_id:123456789012345678 emoji:🎮
         ```
         **Výsledek bota (ephemeral)**:
         ```
         Reakční role byla odstraněna pro zprávu 123456789012345678 s emoji 🎮.
         ```
-* **`rrolelist`**:
+* **`reactionroles list`**:
     * **Popis**: Zobrazí seznam všech aktivních reakčních rolí nastavených na serveru, včetně ID zprávy, emoji a role.
-    * **Použití**: `/rrolelist`
+    * **Použití**: `/reactionroles list`
     * **Příklad**:
         ```
-        /rrolelist
+        /reactionroles list
         ```
         **Výsledek bota (ephemeralní embed)**:
         ```
