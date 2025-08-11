@@ -35,7 +35,7 @@ Náš bot vám pomůže udržovat váš server v obraze s nejnovějšími inform
 
 Všechny příkazy pro správu RSS čtečky jsou určeny **pouze pro moderátory serveru**. Tím je zajištěno, že jen oprávnění lidé mohou spravovat, jaké zprávy se na serveru objevují.
 
-### 1. Přidání nového RSS zdroje: `/rsscatch`
+### 1. Přidání nového RSS zdroje: `/rss add`
 
 Tento příkaz řekne botovi, jaký **RSS zdroj** má sledovat a do kterého **Discord kanálu** má novinky posílat.
 
