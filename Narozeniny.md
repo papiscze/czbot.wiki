@@ -84,5 +84,5 @@ Všechny příkazy jsou rozděleny do dvou skupin: pro uživatele a pro moderát
 
 * Bot kontroluje narozeniny jednou denně ve **12:00**. ⏰
 * Pokud zjistí, že má některý člen narozeniny a tento člen ještě nebyl v aktuálním roce pozdraven, odešle zprávu do nastaveného kanálu. ✉️
-* Všechny časy a data jsou zpracovány a zobrazeny v **Pražské časové zóně**. 🇨🇿
+* Všechny časy a data jsou zpracovány a zobrazeny v **Pražské časové zóně**.
 * Doufáme, že se vám bude modul Narozeniny líbit a pomůže vám oslavovat vaši komunitu! 🎉🥳🎂
