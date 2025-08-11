@@ -28,11 +28,11 @@ Aby mohla funkce automatických reakcí správně fungovat, potřebuje bot na va
 
 Všechny příkazy pro správu automatických reakcí jsou určeny **pouze pro moderátory serveru**. Tím je zajištěno, že jen oprávnění lidé mohou spravovat tato nastavení.
 
-### 1. Přidání reakce do kanálu: `/reactionadd`
+### 1. Přidání reakce do kanálu: `/reactions add`
 
 Tento příkaz přidá vybraný smajlík k automatickým reakcím v daném kanálu. Po nastavení bude bot automaticky přidávat tento smajlík ke všem **novým zprávám** v daném kanálu.
 
-* **Jak použít:** Napište do chatu `/reactionadd` a Discord vám nabídne pole k vyplnění:
+* **Jak použít:** Napište do chatu `/reactions add` a Discord vám nabídne pole k vyplnění:
 
     * `channel`: Vyberte **textový kanál**, do kterého chcete přidávat automatické reakce.
     * `emoji`: Zadejte **smajlík**, který chcete přidat.
@@ -41,28 +41,28 @@ Tento příkaz přidá vybraný smajlík k automatickým reakcím v daném kaná
 
 * **Příklad (přidání palce nahoru do kanálu #diskuze):**
     ```
-    /reactionadd channel:#diskuze emoji:👍
+    /reactions add channel:#diskuze emoji:👍
     ```
 * **Příklad (přidání vlastního smajlíku do kanálu #hlasovani):**
     ```
-    /reactionadd channel:#hlasovani emoji:<:ano:123456789012345678>
+    /reactions add channel:#hlasovani emoji:<:ano:123456789012345678>
     ```
 * **Co se stane:** Bot potvrdí, že reakce byla přidána do kanálu. Pokud už reakce v kanálu existuje, bot vás na to upozorní.
 
 ---
 
-### 2. Odstranění reakce z kanálu: `/reactionremove`
+### 2. Odstranění reakce z kanálu: `/reactions remove`
 
 Pokud už nechcete, aby bot automaticky přidával určitý smajlík ke zprávám v daném kanálu, použijte tento příkaz.
 
-* **Jak použít:** Napište do chatu `/reactionremove` a zadejte:
+* **Jak použít:** Napište do chatu `/reactions remove` a zadejte:
 
     * `channel`: Vyberte **textový kanál**, ze kterého chcete reakci odstranit.
     * `emoji`: Zadejte **smajlík**, který chcete odstranit. Použijte stejný formát jako při přidávání.
 
 * **Příklad (odebrání palce nahoru z kanálu #diskuze):**
     ```
-    /reactionremove channel:#diskuze emoji:👍
+    /reactions remove channel:#diskuze emoji:👍
     ```
 * **Co se stane:** Bot potvrdí, že reakce byla odstraněna z kanálu. Pokud reakce nebyla nalezena, bot vás na to upozorní.
 
