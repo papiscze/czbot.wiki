@@ -80,6 +80,9 @@ Všechny příkazy jsou rozděleny do dvou skupin: pro uživatele a pro moderát
 
 ---
 
-### Jak to funguje v praxi?
+### Jak to funguje? 🤖
 
-Jednou denně se bot probudí a zkontroluje, zda nějaký uživatel, který je členem vašeho serveru, nemá narozeniny. Pokud ano, odešle přání do kanálu, který jste nastavili pomocí `/birthday setchannel`. Tímto způsobem automaticky a efektivně poblahopřeje vašim členům k jejich výjimečnému dni.
+Bot kontroluje narozeniny jednou denně ve **12:00**. ⏰
+Pokud zjistí, že má některý člen narozeniny a tento člen ještě nebyl v aktuálním roce pozdraven, odešle zprávu do nastaveného kanálu. ✉️
+Všechny časy a data jsou zpracovány a zobrazeny v **Pražské časové zóně**. 🇨🇿
+Doufáme, že se vám bude modul Narozeniny líbit a pomůže vám oslavovat vaši komunitu! 🎉🥳🎂
