@@ -1,68 +1,85 @@
-# Modul Narozeniny 🎉
+# 🎉 Automatické oznámení narozenin
 
-Tato příručka vám pomůže pochopit, jak náš Discord bot **czbot** spravuje a oznamuje narozeniny členů na vašem serveru.
-
----
-
-## Co modul narozenin dělá? 🥳
-
-Modul narozenin umožňuje členům vašeho serveru nastavit si své datum narození. Bot poté automaticky oznámí jejich narozeniny v určeném kanálu, takže vaše komunita může oslavit své členy. Můžete si přizpůsobit zprávu a dokonce i GIFY, které se při oznámení použijí. 🎁
+Tento modul umožňuje uživatelům nastavit si své narozeniny a automaticky posílat přání do předem určeného kanálu na serveru. Je to skvělý způsob, jak si udržet dobrou náladu a nezapomenout na významné dny vašich členů.
 
 ---
 
-## Jaké údaje bot ukládá? 💾
+## ⚙️ Důležitá oprávnění bota
 
-Pro fungování modulu narozenin bot bezpečně ukládá následující data:
+Aby modul mohl správně fungovat, potřebuje bot na vašem serveru určitá **oprávnění**. Ujistěte se, že bot má v příslušných kanálech následující oprávnění:
 
-* **Discord ID uživatele:** Unikátní identifikátor každého uživatele, který si nastaví narozeniny.
-* **Měsíc a Den narození:** Datum narození (bez roku), které je nezbytné pro správné oznámení narozenin.
-* **Rok narození (volitelné):** Uživatelé mohou volitelně zadat i rok narození. Pokud je rok zadán, bot ho uloží a může být použit pro výpočet věku v oznámení. 🎂
-* **ID serveru (Guild ID):** Unikátní identifikátor Discord serveru, na kterém je nastaven kanál pro oznámení narozenin.
-* **ID kanálu (Channel ID):** ID textového kanálu na serveru, kam bot posílá narozeninová oznámení.
-* **Vlastní zpráva pro přání (volitelné):** Text zprávy, kterou si administrátor serveru nastaví pro narozeninová oznámení.
-* **URL adresy GIFů (volitelné):** Seznam URL adres GIFů, které si administrátor serveru nastaví. Bot z nich pak náhodně vybere jeden pro oznámení.
-
-**Důležité:** Všechna shromažďovaná data jsou určena **výhradně** pro funkci narozeninových oznámení. Více informací o ochraně osobních údajů naleznete v našich [Zásadách ochrany osobních údajů](https://github.com/papiscze/czbot/wiki/GDPR). 🔒
+* **Číst zprávy** a **Zobrazit kanály**
+* **Odesílat zprávy**: Pro posílání oznámení o narozeninách.
+* **Spravovat kanály**: Toto je nutné oprávnění pro moderátory k nastavení a správě modulu.
+* **Používat příkazy aplikací**
 
 ---
 
-## Jak nastavit a spravovat narozeniny? 🛠️
+## 💡 Co umí modul?
 
-Modul narozenin používá skupinu příkazů `/birthday` pro snadnou správu.
-
-### Pro uživatele: Nastavení a správa vlastních narozenin 👤
-
-* **`/birthday set <měsíc> <den> [rok]`**
-    * Nastaví vaše datum narození.
-    * **Příklad:** `/birthday set 07 28` (pro 28. července) nebo `/birthday set 07 28 1990` (pro 28. července 1990).
-    * Bot vás při nastavení upozorní na ukládání dat a vaše práva. ✅
-* **`/birthday remove`**
-    * Odstraní vaše nastavené narozeniny z databáze bota. Bot pak již nebude oznamovat vaše narozeniny. 👋
-* **`/birthday list`**
-    * Zobrazí vaše aktuálně nastavené narozeniny. 📝
-
-### Pro administrátory: Nastavení a správa oznámení na serveru ⚙️
-
-* **`/birthday setchannel <kanál> [zpráva] [URL_gifů]`**
-    * Nastaví kanál pro oznámení narozenin na vašem serveru.
-    * `**<kanál>**`: Textový kanál, kam bot bude posílat narozeninová oznámení (označte ho např. `#obecné`).
-    * `**[zpráva]**` (volitelné): Vlastní text zprávy. Použijte `{user}` pro zmínku oslavence. Pokud zadáte `none`, použije se výchozí zpráva.
-    * `**[URL_gifů]**` (volitelné): Čárkou oddělené URL adresy GIFů. Bot z nich bude náhodně vybírat. Pokud je prázdné nebo zadáte nic, použijí se výchozí GIFY.
-    * **Příklad:** `/birthday setchannel #narozeniny Všechno nejlepší, {user}!`
-    * **Příklad s GIFy:** `/birthday setchannel #oslavy Gratulujeme, {user}!, https://gif1.com/url, https://gif2.com/url`
-* **`/birthday removechannel`**
-    * Odstraní nastavení kanálu pro oznámení narozenin z databáze pro váš server. Bot pak již nebude na serveru oznamovat narozeniny. ❌
-* **`/birthday listsettings`**
-    * Zobrazí aktuální nastavení narozeninového modulu pro váš server (kanál, zprávu, vlastní GIFY). 📊
+* **Nastavení narozenin**: Uživatelé si mohou snadno nastavit své narozeniny (den, měsíc a volitelně rok).
+* **Automatické oznámení**: Bot denně kontroluje všechny uložené narozeniny a v den narozenin automaticky pošle přání do nastaveného kanálu.
+* **Přizpůsobitelné oznámení**: Moderátoři mohou nastavit vlastní zprávu a přidat seznam URL adres GIFů, ze kterých se bude náhodně vybírat.
+* **Soukromí (GDPR)**: Při ukládání dat je uživatel informován o účelu a možnosti smazání svých údajů.
+* **Jednoduchá správa**: Snadno přidávejte, odebírejte a kontrolujte nastavení serveru pomocí lomítkových příkazů.
+* **Prevence duplicit**: Bot zajistí, že přání k narozeninám bude odesláno pouze jednou ročně.
 
 ---
 
-## Jak to funguje? 🤖
+## 🚀 Jak modul používat?
 
-* Bot kontroluje narozeniny **jednou denně ve 12:00**. ⏰
-* Pokud zjistí, že má některý člen narozeniny a tento člen ještě nebyl v aktuálním roce pozdraven, odešle zprávu do nastaveného kanálu. ✉️
-* Všechny časy a data jsou zpracovány a zobrazeny v **Pražské časové zóně**. 🇨🇿
+Všechny příkazy jsou rozděleny do dvou skupin: pro uživatele a pro moderátory.
+
+### 1. Pro uživatele (nastavení vlastních narozenin)
+
+* **Nastavení narozenin**: `/birthday set`
+    * **Jak použít:** Napište `/birthday set` a vyplňte pole:
+        * `month`: Měsíc narození (1-12).
+        * `day`: Den narození (1-31).
+        * `year` (volitelné): Rok narození, pro výpočet věku.
+    * **Příklad:**
+        ```
+        /birthday set month:7 day:28 year:1990
+        ```
+* **Odstranění narozenin**: `/birthday remove`
+    * **Jak použít:** Napište `/birthday remove`
+    * **Příklad:**
+        ```
+        /birthday remove
+        ```
+* **Zobrazení narozenin**: `/birthday list`
+    * **Jak použít:** Napište `/birthday list`
+    * **Příklad:**
+        ```
+        /birthday list
+        ```
+
+### 2. Pro moderátory (nastavení serveru)
+
+* **Nastavení oznámení**: `/birthday setchannel`
+    * **Jak použít:** Napište `/birthday setchannel` a vyplňte pole:
+        * `channel`: Vyberte **textový kanál**, kam se budou posílat oznámení.
+        * `greeting_message` (volitelné): Vlastní zpráva. Použijte `{user}` pro zmínku uživatele. Pro výchozí zprávu zadejte `none`.
+        * `gif_urls` (volitelné): Seznam URL adres GIFů oddělených čárkou. Pro výchozí GIFy nechte prázdné.
+    * **Příklad:**
+        ```
+        /birthday setchannel channel:#oznámení greeting_message:Všechno nejlepší k narozeninám, {user}! gif_urls:[https://prvni.gif](https://prvni.gif),[https://druhy.gif](https://druhy.gif)
+        ```
+* **Odebrání nastavení**: `/birthday removechannel`
+    * **Jak použít:** Napište `/birthday removechannel`
+    * **Příklad:**
+        ```
+        /birthday removechannel
+        ```
+* **Zobrazení nastavení**: `/birthday listsettings`
+    * **Jak použít:** Napište `/birthday listsettings`
+    * **Příklad:**
+        ```
+        /birthday listsettings
+        ```
 
 ---
 
-Doufáme, že se vám bude modul Narozeniny líbit a pomůže vám oslavovat vaši komunitu! 🎉🥳🎂
+### Jak to funguje v praxi?
+
+Jednou denně se bot probudí a zkontroluje, zda nějaký uživatel, který je členem vašeho serveru, nemá narozeniny. Pokud ano, odešle přání do kanálu, který jste nastavili pomocí `/birthday setchannel`. Tímto způsobem automaticky a efektivně poblahopřeje vašim členům k jejich výjimečnému dni.
