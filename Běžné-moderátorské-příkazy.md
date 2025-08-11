@@ -14,7 +14,6 @@ Aby mohl modul správně fungovat, ujistěte se, že bot má na vašem Discord s
 * **Vykopnout členy**: Pro příkaz `/kick`.
 * **Zabanovat členy**: Pro příkaz `/ban`.
 * **Umlčet členy**: Pro příkaz `/mute` (nastavení timeoutu).
-* **Číst historii zpráv**: Pro příkaz `/logs`.
 * **Zpomalení chatu**: Pro příkaz `/slowmode`.
 * **Používat příkazy aplikací**: Aby bot mohl reagovat na `/slash` příkazy.
 * **Zasílat soukromé zprávy (DM)**: Pro upozornění uživatelů o moderačních akcích.
@@ -119,16 +118,7 @@ Trvale zabanuje uživatele ze serveru. Zabanovaný uživatel se nemůže vrátit
     /ban user:@EvaProchazkova reason:Těžké porušení TOS delete_messages_days:7
     ```
 
-### f. Zobrazení posledních zpráv v kanálu: `/logs`
-Zobrazí posledních 10 zpráv v kanálu, ve kterém je příkaz použit.
-
-* **Jak použít:**
-    ```
-    /logs
-    ```
-* **Co se stane:** Bot vypíše posledních 10 zpráv s autorem a obsahem.
-
-### h. Zpomalení chatu `/slowmode`
+### f. Zpomalení chatu `/slowmode`
 
 Tento příkaz umožňuje **moderátorům** nastavit nebo vypnout pomalý režim v textovém kanále. Pomalý režim omezuje, jak často mohou uživatelé posílat zprávy v daném kanále, což pomáhá předcházet spamu nebo rychlému toku zpráv.
 
@@ -156,7 +146,7 @@ Tento příkaz umožňuje **moderátorům** nastavit nebo vypnout pomalý režim
 
 ---
 
-### i. Automatické odpovědi na zprávy: `/odpoved`
+### g. Automatické odpovědi na zprávy: `/odpoved`
 
 Tato skupina příkazů umožňuje **moderátorům** nastavit, spravovat a zobrazit automatické odpovědi bota na specifická klíčová slova. Odpovědi fungují nezávisle na každém serveru.
 
