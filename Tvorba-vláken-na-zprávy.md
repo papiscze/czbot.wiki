@@ -44,42 +44,42 @@ Všechny příkazy pro správu vláken jsou určeny **pouze pro moderátory serv
 
 Tato sada příkazů slouží k automatickému vytváření vláken pod **každou** zprávou v kanálu a vkládání úvodního textu.
 
-#### a. Nastavení úvodního textu pro vlákna: `/vlaknatext`
+#### a. Nastavení úvodního textu pro vlákna: `/vlaknatext add`
 
 Tento příkaz aktivuje automatické vytváření vláken pod každou novou zprávou v daném kanálu a nastaví úvodní zprávu pro tato vlákna.
 
-* **Jak použít:** Napište do chatu `/vlaknatext` a Discord vám nabídne pole k vyplnění:
+* **Jak použít:** Napište do chatu `/vlaknatext add` a Discord vám nabídne pole k vyplnění:
     * `channel`: Vyberte **textový kanál**, ve kterém chcete aktivovat automatické vytváření vláken.
     * `text`: Zadejte **text zprávy**, který bot odešle jako první zprávu do nového vlákna.
         * Pro **nový řádek** v textu použijte `\n`. Například: `Toto je první řádek.\nToto je druhý řádek.`
 
 * **Příklad:**
     ```
-    /vlaknatext channel:#návrhy text:Děkujeme za váš nápad! Prosím, rozveďte ho v tomto vlákně.
+    /vlaknatext add channel:#návrhy text:Děkujeme za váš nápad! Prosím, rozveďte ho v tomto vlákně.
     ```
 * **Co se stane:** Bot potvrdí, že text pro vlákna byl nastaven. Od této chvíle budou pod každou novou zprávou v `#návrhy` automaticky vznikat vlákna s touto úvodní zprávou.
     * **Důležité:** Pokud je pro kanál již nastaven text, musíte ho nejprve odebrat pomocí `/vlaknatextremove`, než budete moci nastavit nový.
 
-#### b. Výpis kanálů s nastaveným textem pro vlákna: `/vlaknatextlist`
+#### b. Výpis kanálů s nastaveným textem pro vlákna: `/vlakna textlist`
 
 Tento příkaz vám ukáže seznam všech kanálů, pro které je aktivováno automatické vytváření vláken s úvodním textem.
 
 * **Jak použít:** Jednoduše napište do chatu:
     ```
-    /vlaknatextlist
+    /vlakna textlist
     ```
 * **Co se stane:** Bot vypíše všechny kanály s nastaveným textem pro vlákna a zobrazí i samotný text. Pokud nejsou žádné kanály nastaveny, bot vás na to upozorní.
 
-#### c. Odebrání nastaveného textu pro vlákna: `/vlaknatextremove`
+#### c. Odebrání nastaveného textu pro vlákna: `/vlakna textremove`
 
 Použijte tento příkaz, pokud už nechcete, aby bot automaticky vytvářel vlákna s úvodní zprávou v daném kanálu.
 
-* **Jak použít:** Napište do chatu `/vlaknatextremove` a zadejte:
+* **Jak použít:** Napište do chatu `/vlakna textremove` a zadejte:
     * `channel`: Vyberte **textový kanál**, ze kterého chcete automatické vytváření vláken odebrat.
 
 * **Příklad:**
     ```
-    /vlaknatextremove channel:#návrhy
+    /vlakna textremove channel:#návrhy
     ```
 * **Co se stane:** Bot potvrdí, že nastavený text a tím i automatické vytváření vláken byly z kanálu odstraněny.
 
@@ -89,39 +89,39 @@ Použijte tento příkaz, pokud už nechcete, aby bot automaticky vytvářel vl�
 
 Tato sada příkazů slouží k automatickému vytváření vláken pod zprávami s obrázky/videy/odkazy a zároveň moderuje kanál tak, aby v něm byla povolena pouze média.
 
-#### a. Přidání kanálu pro moderaci vláken k fotkám/médiím: `/vlaknaadd`
+#### a. Přidání kanálu pro moderaci vláken k fotkám/médiím: `/vlakna add`
 
 Tento příkaz aktivuje moderaci kanálu, kde se budou automaticky vytvářet vlákna pouze pod zprávami s přílohami nebo mediálními odkazy. Jakákoli jiná textová zpráva bude smazána.
 
-* **Jak použít:** Napište do chatu `/vlaknaadd` a Discord vám nabídne pole k vyplnění:
+* **Jak použít:** Napište do chatu `/vlakna add` a Discord vám nabídne pole k vyplnění:
     * `channel`: Vyberte **textový kanál**, který chcete nastavit pro tento typ moderace a vláken.
 
 * **Příklad:**
     ```
-    /vlaknaadd channel:#obrázky-a-videa
+    /vlakna add channel:#obrázky-a-videa
     ```
 * **Co se stane:** Bot potvrdí, že kanál `#obrázky-a-videa` byl přidán k moderaci. Od této chvíle budou v tomto kanále povoleny pouze zprávy s médii, a pod nimi se budou automaticky vytvářet vlákna pro diskuzi.
 
-#### b. Odebrání kanálu z moderace vláken k fotkám/médiím: `/vlaknaremove`
+#### b. Odebrání kanálu z moderace vláken k fotkám/médiím: `/vlakna remove`
 
 Použijte tento příkaz, pokud chcete deaktivovat moderaci a automatické vytváření vláken k médiím v daném kanálu.
 
-* **Jak použít:** Napište do chatu `/vlaknaremove` a zadejte:
+* **Jak použít:** Napište do chatu `/vlakna remove` a zadejte:
     * `channel`: Vyberte **textový kanál**, který chcete odebrat z moderace.
 
 * **Příklad:**
     ```
-    /vlaknaremove channel:#obrázky-a-videa
+    /vlakna remove channel:#obrázky-a-videa
     ```
 * **Co se stane:** Bot potvrdí, že kanál byl odebrán z moderace.
 
-#### c. Výpis moderovaných kanálů pro vlákna k fotkám/médiím: `/vlaknalist`
+#### c. Výpis moderovaných kanálů pro vlákna k fotkám/médiím: `/vlakna list`
 
 Tento příkaz vám ukáže seznam všech kanálů, které jsou aktuálně nastaveny pro moderaci s automatickým vytvářením vláken k fotkám a médiím.
 
 * **Jak použít:** Jednoduše napište do chatu:
     ```
-    /vlaknalist
+    /vlakna list
     ```
 * **Co se stane:** Bot vypíše názvy všech moderovaných kanálů. Pokud nejsou žádné kanály nastaveny, bot vás na to upozorní.
 
@@ -130,13 +130,13 @@ Tento příkaz vám ukáže seznam všech kanálů, které jsou aktuálně nasta
 ### Jak funguje automatické vytváření vláken v praxi?
 
 #### Pro textové zprávy (s úvodním textem)
-Jakmile je kanál nastaven pomocí `/vlaknatext`, bot bude **naslouchat všem novým zprávám** v tomto kanálu. Pro každou novou zprávu (která není od bota a již nemá přidělené vlákno) bot:
+Jakmile je kanál nastaven pomocí `/vlakna textadd`, bot bude **naslouchat všem novým zprávám** v tomto kanálu. Pro každou novou zprávu (která není od bota a již nemá přidělené vlákno) bot:
 1.  Vytvoří nové vlákno pod touto zprávou s názvem `Vlákno uživatele [jméno autora]`.
 2.  Odešle do nově vytvořeného vlákna vámi definovaný úvodní text.
 Tato funkce je perfektní pro kanály podpory, nápady, návrhy nebo FAQ, kde každá původní zpráva zahajuje samostatnou diskusi.
 
 #### Pro fotky a média (s moderací obsahu)
-Pokud je kanál přidán pomocí `/vlaknaadd`, bot bude **naslouchat všem novým zprávám** v tomto kanálu a:
+Pokud je kanál přidán pomocí `/vlakna add`, bot bude **naslouchat všem novým zprávám** v tomto kanálu a:
 * **Pokud zpráva obsahuje přílohy (obrázky, videa) nebo podporovaný mediální odkaz**, bot pod ní automaticky vytvoří vlákno. Název vlákna bude `Diskuze k příspěvku od [jméno autora]` nebo `Diskuze k odkazu [jméno autora]`. Toto vlákno slouží pro veškerou diskuzi k danému mediálnímu obsahu.
 * **Pokud zpráva neobsahuje přílohy ani podporovaný mediální odkaz**, bot tuto zprávu **automaticky smaže** a upozorní autora v soukromé zprávě (DM), že v tomto kanále jsou povoleny pouze snímky obrazovky, videa nebo odkazy, a že pro diskuzi má použít vlákna.
 
