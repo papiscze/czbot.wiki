@@ -38,41 +38,41 @@ Nastavení kanálů pro zpětnou vazbu a návrhy je určeno **pouze pro moderát
 
 ### 1. Systém zpětné vazby
 
-#### a. Nastavení kanálu pro zpětnou vazbu: `/setfeedbackchannel` (MOD)
+#### a. Nastavení kanálu pro zpětnou vazbu: `/feedback nastavit` (MOD)
 Nastaví kanál, do kterého budou odesílány anonymní zpětné vazby.
 
 * **Jak použít:**
     ```
-    /setfeedbackchannel channel:<#kanál>
+    /feedback nastavit channel:<#kanál>
     ```
 * **Parametry:**
     * `channel`: Textový kanál, který bude sloužit pro příjem zpětné vazby.
 * **Příklad:**
     ```
-    /setfeedbackchannel channel:#feedback
+    /feedback nastavit channel:#feedback
     ```
 
-#### b. Odeslání anonymní zpětné vazby: `/feedback` (UŽIVATEL)
+#### b. Odeslání anonymní zpětné vazby: `/feedback poslat` (UŽIVATEL)
 Odešle vaši zprávu anonymně do nastaveného kanálu zpětné vazby.
 
 * **Jak použít:**
     ```
-    /feedback message:<vaše zpráva>
+    /feedback poslat message:<vaše zpráva>
     ```
 * **Parametry:**
     * `message`: Text vaší zpětné vazby.
 * **Příklad:**
     ```
-    /feedback message:Bot je skvělý, ale mohl by mít více příkazů pro hudbu.
+    /feedback poslat message:Bot je skvělý, ale mohl by mít více příkazů pro hudbu.
     ```
 * **Co se stane:** Bot odešle vaši zprávu jako embed do nastaveného kanálu pro zpětnou vazbu, přičemž vaše jméno nebude zobrazeno.
 
-#### c. Odebrání kanálu pro zpětnou vazbu: `/removefeedbackchannel` (MOD)
+#### c. Odebrání kanálu pro zpětnou vazbu: `/feedback odstranit` (MOD)
 Deaktivuje systém zpětné vazby a odstraní nastavený kanál.
 
 * **Jak použít:**
     ```
-    /removefeedbackchannel
+    /feedback odstranit
     ```
 * **Co se stane:** Bot potvrdí odstranění kanálu pro zpětnou vazbu.
 
