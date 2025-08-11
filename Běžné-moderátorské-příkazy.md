@@ -263,7 +263,7 @@ Raid prevence monitoruje **rychlost připojování nových uživatelů** na serv
 Jakmile je raid detekován, bot automaticky provede následující kroky, aby ochránil váš server:
 
 1.  **Upozornění moderátorů**:
-    * Bot odešle **naléhavou zprávu s `@here` zmínkou** do kanálu, který je nastaven pro upozornění na raidy (pomocí příkazu `/setraidalertchannel`). Tato zpráva bude obsahovat embed s informacemi o detekovaném raidu a doporučenými akcemi.
+    * Bot odešle **naléhavou zprávu s `@here` zmínkou** do kanálu, který je nastaven pro upozornění na raidy (pomocí příkazu `/raid setalertchannel`). Tato zpráva bude obsahovat embed s informacemi o detekovaném raidu a doporučenými akcemi.
     * **Důležité**: Pro správné fungování upozornění musí být nastaven **kanál pro raid upozornění**. Pokud není, bot nemůže upozornění odeslat.
 
 2.  **Zvýšení verifikační úrovně serveru**:
@@ -276,35 +276,35 @@ Jakmile je raid detekován, bot automaticky provede následující kroky, aby oc
 
 Příkazy pro správu raid prevence jsou určeny **pouze pro moderátory serveru**.
 
-### a. Nastavení kanálu pro upozornění na raidy: `/setraidalertchannel`
+### a. Nastavení kanálu pro upozornění na raidy: `/raid setalertchannel`
 Nastaví kanál, kam budou odesílána upozornění o detekovaných raidech.
 
 * **Jak použít:**
     ```
-    /setraidalertchannel channel:<#kanál>
+    /raid setalertchannel channel:<#kanál>
     ```
 * **Parametry:**
     * `channel`: Textový kanál, který chcete nastavit pro upozornění na raidy.
 * **Příklad:**
     ```
-    /setraidalertchannel channel:#mod-log
+    /raid setalertchannel channel:#mod-log
     ```
 
-### b. Odstranění kanálu pro upozornění na raidy: `/removeraidalertchannel`
+### b. Odstranění kanálu pro upozornění na raidy: `/raid removealertchannel`
 Odstraní nastavený kanál pro upozornění na raidy. Po odstranění nebudou žádná upozornění o raidech zasílána.
 
 * **Jak použít:**
     ```
-    /removeraidalertchannel
+    //raid removealertchannel
     ```
 
-### c. Resetování módu detekce raidu: `/resetraidmode`
+### c. Resetování módu detekce raidu: `/raid resetmode`
 
 Pokud byl detekován raid a automatické akce byly spuštěny, bot přejde do stavu `raid_mode_active = True`. To zabrání opakovaným upozorněním na tentýž raid. Jakmile je situace pod kontrolou, **administrátor** musí tento mód ručně resetovat.
 
 * **Jak použít:**
     ```
-    /resetraidmode
+    /raid resetmode
     ```
 * **Co se stane:**
     * Bot vynuluje interní sledování připojení a deaktivuje `raid_mode_active` flag.
