@@ -27,41 +27,41 @@ Aby mohla funkce uvítacích a odchodových zpráv správně fungovat, potřebuj
 
 Všechny příkazy pro nastavení uvítacích a odchodových zpráv jsou určeny **pouze pro moderátory serveru**. Tím je zajištěno, že jen oprávnění lidé mohou spravovat nastavení zpráv na serveru.
 
-### 1. Nastavení uvítacího kanálu: `/setwelcomechannel`
+### 1. Nastavení uvítacího kanálu: `/welcome set`
 
 Tento příkaz nastaví, do kterého kanálu bot bude posílat uvítací a odchodové zprávy.
 
-* **Jak použít:** Napište do chatu `/setwelcomechannel` a Discord vám nabídne pole k vyplnění:
+* **Jak použít:** Napište do chatu `/welcome set` a Discord vám nabídne pole k vyplnění:
 
     * `channel`: Vyberte **textový kanál** na vašem serveru, kam se mají tyto zprávy posílat.
 
 * **Příklad:**
     ```
-    /setwelcomechannel channel:#uvitaci-zpravy
+    /welcome set channel:#uvitaci-zpravy
     ```
 * **Co se stane:** Bot potvrdí, že kanál `#uvitaci-zpravy` (nebo jiný, který jste vybrali) byl nastaven pro uvítací a odchodové zprávy.
 
 ---
 
-### 2. Získání aktuálního uvítacího kanálu: `/getwelcomechannel`
+### 2. Získání aktuálního uvítacího kanálu: `/welcome show`
 
 Tento příkaz vám ukáže, který kanál je aktuálně nastaven pro uvítací a odchodové zprávy.
 
 * **Jak použít:** Jednoduše napište do chatu:
     ```
-    /getwelcomechannel
+    /welcome show
     ```
 * **Co se stane:** Bot vám odpoví, který kanál je nastaven (např. "Aktuální welcome kanál je #uvitaci-zpravy.") nebo že žádný kanál není nastaven.
 
 ---
 
-### 3. Odstranění uvítacího kanálu: `/removewelcomechannel`
+### 3. Odstranění uvítacího kanálu: `/remove welcome`
 
 Pokud chcete přestat používat funkci uvítacích a odchodových zpráv nebo změnit kanál, můžete tímto příkazem stávající nastavení zrušit.
 
 * **Jak použít:** Jednoduše napište do chatu:
     ```
-    /removewelcomechannel
+    /welcome remove
     ```
 * **Co se stane:** Bot potvrdí, že nastavený uvítací kanál byl odstraněn. Poté už nebude posílat žádné zprávy o příchodech nebo odchodech členů. Pokud chcete nastavit nový kanál, použijte `/setwelcomechannel` znovu.
 
