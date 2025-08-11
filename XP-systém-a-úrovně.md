@@ -11,8 +11,8 @@ Aby mohl XP systém správně fungovat, ujistěte se, že bot má na vašem Disc
 * **Číst zprávy/Zobrazit kanály**: Aby bot mohl detekovat textové zprávy a sledovat aktivitu v hlasových kanálech.
 * **Posílat zprávy**: Aby bot mohl odesílat oznámení o postupu na úroveň a leaderboard.
 * **Používat příkazy aplikací**: Aby bot mohl reagovat na `/slash` příkazy.
-* **Spravovat server** (`manage_guild`): **Pouze pro příkaz `/set_xp_status`**, který umožňuje zapnout/vypnout XP systém pro celý server.
-* **Spravovat zprávy** (`manage_messages`): **Pouze pro příkazy `/pridej_xp` a `/setxp`**, které umožňují moderátorům ručně spravovat XP a úrovně uživatelů.
+* **Spravovat server** (`manage_guild`): **Pouze pro příkaz `/xp config`**, který umožňuje zapnout/vypnout XP systém pro celý server.
+* **Spravovat zprávy** (`manage_messages`): **Pouze pro příkazy `/xp pridat_xp` a `/setxp`**, které umožňují moderátorům ručně spravovat XP a úrovně uživatelů.
 
 ---
 
@@ -52,79 +52,79 @@ Aby mohl XP systém správně fungovat, ujistěte se, že bot má na vašem Disc
 
 ### 1. Správa XP Systému (pouze pro Administrátory)
 
-#### a. Povolení/Zakázání XP systému: `/set_xp_status`
+#### a. Povolení/Zakázání XP systému: `/xp config`
 Tento příkaz umožňuje administrátorům serveru zapnout nebo vypnout celý XP systém.
 
 * **Jak použít:**
     ```
-    /set_xp_status status:<True/False> kanal:<kanál>
+    /xp config status:<True/False> kanal:<kanál>
     ```
 * **Parametry:**
     * `status`: Zvolte `True` pro povolení nebo `False` pro zakázání XP systému.
     * `kanal`: Zvolte kanál, kam bude bot zasílat oznámení o zvýšení úrovně. Bez zadání bot zasílá oznámení do kanálu poslední odeslané zprávy uživatele.
 * **Příklad:**
     ```
-    /set_xp_status status:True kanal:bot-commands
+    /xp config status:True kanal:bot-commands
     ```
     * Bot odpoví: `XP systém byl na tomto serveru **povolen**! Uživatelé nyní budou sbírat XP.`
 
 ### 2. Uživatelské příkazy (pro všechny členy)
 
-#### a. Zobrazení tvého ranku: `/rank`
+#### a. Zobrazení tvého ranku: `/xp rank`
 Zobrazí tvou aktuální úroveň a množství XP. Můžeš se podívat i na rank jiného uživatele.
 
 * **Jak použít:**
     ```
-    /rank member:<@uživatel (volitelné)>
+    /xp rank member:<@uživatel (volitelné)>
     ```
 * **Parametry:**
     * `member` (volitelné): Uživatel, jehož rank chcete zobrazit. Pokud není zadán, zobrazí se váš rank.
 * **Příklad:**
     ```
-    /rank
+    /xp rank
     ```
     * Bot zobrazí embed s vaší úrovní, XP a progres barem.
 
-#### b. Zobrazení XP žebříčku: `/xptop`
+#### b. Zobrazení XP žebříčku: `/xp top`
 Zobrazí žebříček uživatelů s nejvíce XP na serveru.
 
 * **Jak použít:**
     ```
-    /xptop
+    /xp top
     ```
 * **Co se stane:** Bot odešle embed s top uživateli. Pokud je uživatelů více než 10, objeví se tlačítka pro procházení stránek.
 
 ### 3. Moderační příkazy (pouze pro Moderátory)
 
-#### a. Přidání XP uživateli: `/pridej_xp`
+#### a. Přidání XP uživateli: `/xp pridat_xp`
 Ručně přidá zadané množství XP bodů konkrétnímu uživateli.
 
 * **Jak použít:**
     ```
-    /pridej_xp uzivatel:<@uživatel> mnozstvi:<počet_xp>
+    /xp pridat_xp uzivatel:<@uživatel> mnozstvi:<počet_xp>
     ```
 * **Parametry:**
     * `uzivatel`: Uživatel, kterému chcete přidat XP.
     * `mnozstvi`: Počet XP bodů k přidání (musí být kladné číslo).
 * **Příklad:**
     ```
-    /pridej_xp uzivatel:@JanNovak mnozstvi:500
+    /xp pridat_xp uzivatel:@JanNovak mnozstvi:500
     ```
     * Bot potvrdí přidání XP a informuje o nové úrovni, pokud k ní došlo.
 
-#### b. Nastavení úrovně uživateli: `/setxp`
+#### b. Nastavení úrovně uživateli: `/xp nastavit_uroven`
 Ručně nastaví úroveň konkrétnímu uživateli. XP body se automaticky přepočítají na základě nastavené úrovně.
 
 * **Jak použít:**
     ```
-    /setxp uzivatel:<@uživatel> uroven:<číslo_úrovně>
+    /xp nastavit_uroven uzivatel:<@uživatel> uroven:<číslo_úrovně>
     ```
 * **Parametry:**
     * `uzivatel`: Uživatel, kterému chcete nastavit úroveň.
     * `uroven`: Číslo úrovně, na kterou chcete uživatele nastavit (nemůže být záporné).
 * **Příklad:**
     ```
-    /setxp uzivatel:@PetraDvorakova uroven:5
+    /xp nastavit_uroven uzivatel:@PetraDvorakova uroven:5
     ```
     * Bot potvrdí nastavení úrovně a celkové XP.
 
