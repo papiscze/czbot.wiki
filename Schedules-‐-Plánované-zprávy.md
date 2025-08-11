@@ -28,11 +28,11 @@ Aby mohla funkce plánovaných zpráv správně fungovat, potřebuje bot na vaš
 
 S plánovanými zprávami můžete spravovat komunikaci na serveru efektivněji.
 
-### 1. Naplánování nové zprávy: `/schedule`
+### 1. Naplánování nové zprávy: `/schedules schedule`
 
 Tento příkaz slouží k nastavení nové naplánované zprávy.
 
-* **Jak použít:** Napište do chatu `/schedule` a Discord vám nabídne pole k vyplnění:
+* **Jak použít:** Napište do chatu `/schedules schedule` a Discord vám nabídne pole k vyplnění:
 
     * `zprava`: Zde zadejte **text zprávy**, který má být odeslán.
     * `channel`: Vyberte **textový kanál**, kam má být zpráva odeslána.
@@ -45,27 +45,27 @@ Tento příkaz slouží k nastavení nové naplánované zprávy.
 
 * **Příklad jednorázové zprávy (v pátek ve 17:00):**
     ```
-    /schedule zprava:Dneska je pátek, užijte si víkend! channel:#obecny time:17:00 day_of_week:friday repeat:0
+    /schedules schedule zprava:Dneska je pátek, užijte si víkend! channel:#obecny time:17:00 day_of_week:friday repeat:0
     ```
 * **Příklad denní zprávy (každý den v 9:00, 10 opakování):**
     ```
-    /schedule zprava:Dobré ráno, přátelé! channel:#pozrav time:09:00 day_of_week:everyday repeat:10
+    /schedules schedule zprava:Dobré ráno, přátelé! channel:#pozrav time:09:00 day_of_week:everyday repeat:10
     ```
 * **Příklad týdenní zprávy (každé úterý ve 20:00, dokud ji nesmažete):**
     ```
-    /schedule zprava:Nezapomeňte na úterní schůzku! channel:#oznameni time:20:00 day_of_week:tuesday repeat:999
+    /schedules schedule zprava:Nezapomeňte na úterní schůzku! channel:#oznameni time:20:00 day_of_week:tuesday repeat:999
     ```
 * **Co se stane:** Bot potvrdí, že zpráva byla naplánována, a zobrazí její unikátní **ID**. Toto ID si uložte, pokud budete chtít zprávu později odstranit nebo se na ni odkazovat.
 
 ---
 
-### 2. Výpis naplánovaných zpráv: `/schedules`
+### 2. Výpis naplánovaných zpráv: `/schedules list`
 
 Tento příkaz vám ukáže seznam všech naplánovaných zpráv na serveru.
 
 * **Jak použít:** Jednoduše napište do chatu:
     ```
-    /schedules
+    /schedules list
     ```
 * **Co se stane:** Bot vypíše všechny naplánované zprávy.
     * **Běžní uživatelé** uvidí pouze zprávy, které sami naplánovali.
@@ -74,17 +74,17 @@ Tento příkaz vám ukáže seznam všech naplánovaných zpráv na serveru.
 
 ---
 
-### 3. Odstranění naplánované zprávy: `/scheduleremove`
+### 3. Odstranění naplánované zprávy: `/schedules remove`
 
 Pokud už nepotřebujete, aby se zpráva automaticky odesílala, můžete ji tímto příkazem odstranit.
 
-* **Jak použít:** Napište do chatu `/scheduleremove` a zadejte:
+* **Jak použít:** Napište do chatu `/schedules remove` a zadejte:
 
     * `message_id`: **ID naplánované zprávy**, kterou chcete odstranit. Toto ID získáte pomocí příkazu `/schedules`.
 
 * **Příklad:**
     ```
-    /scheduleremove message_id:abcdef12-3456-7890-abcd-ef1234567890
+    /schedules remove message_id:abcdef12-3456-7890-abcd-ef1234567890
     ```
 * **Co se stane:** Bot potvrdí, že zpráva s daným ID byla odstraněna.
     * **Důležité:** Zprávu může odstranit pouze její **autor** nebo **moderátor** serveru.
