@@ -162,7 +162,7 @@ Bot kontroluje novinky automaticky každých 10 minut. Pokud ale chcete vidět n
 
 * ~~**Jak použít:** Napište do chatu `/podcastremove` a zadejte:~~
 
-    * `podcast_name`: **Název podcastu**, který chcete přestat sledovat (musí se shodovat s názvem, který jste zadali při přidávání).
+    * ~~`podcast_name`: **Název podcastu**, který chcete přestat sledovat (musí se shodovat s názvem, který jste zadali při přidávání).~~
 
 * **~~Příklad:~~**
     ```
