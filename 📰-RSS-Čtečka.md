@@ -116,59 +116,59 @@ Bot kontroluje novinky automaticky každých 10 minut. Pokud ale chcete vidět n
 
 ---
 
-## 🎧 Podcasty: Sledování nových epizod
+## ~~🎧 Podcasty: Sledování nových epizod~~ - Bude odebráno ve verzi 2.7
 
-Kromě běžných RSS zdrojů umí náš bot sledovat i vaše oblíbené **podcasty** a posílat upozornění na nové epizody přímo do Discordu! Funguje to velmi podobně jako sledování běžných RSS feedů, ale zaměřuje se na audio obsah.
+~~Kromě běžných RSS zdrojů umí náš bot sledovat i vaše oblíbené **podcasty** a posílat upozornění na nové epizody přímo do Discordu! Funguje to velmi podobně jako sledování běžných RSS feedů, ale zaměřuje se na audio obsah.~~
 
-### Jak to funguje?
+### ~~Jak to funguje?~~
 
-Stačí botovi zadat RSS odkaz na váš oblíbený podcast a vybrat kanál, kam chcete dostávat upozornění. Bot pak pravidelně kontroluje, zda vyšla nová epizoda, a jakmile ji najde, pošle do určeného kanálu zprávu s názvem epizody, jejím popisem a odkazem na poslech.
+~~Stačí botovi zadat RSS odkaz na váš oblíbený podcast a vybrat kanál, kam chcete dostávat upozornění. Bot pak pravidelně kontroluje, zda vyšla nová epizoda, a jakmile ji najde, pošle do určeného kanálu zprávu s názvem epizody, jejím popisem a odkazem na poslech.~~
 
 ---
 
-### 1. Přidání nového podcastu: `/podcastadd`
+### ~~1. Přidání nového podcastu: `/podcastadd`~~ 
 
-Tento příkaz slouží k přidání podcastu, který chcete sledovat.
+~~Tento příkaz slouží k přidání podcastu, který chcete sledovat.~~
 
-* **Jak použít:** Napište do chatu `/podcastadd` a Discord vám nabídne pole k vyplnění:
+* ~~**Jak použít:** Napište do chatu `/podcastadd` a Discord vám nabídne pole k vyplnění:~~
 
-    * `podcast_name`: Zde zadejte **název podcastu**, pod kterým ho chcete sledovat (např. "Opravdu divné věci").
-    * `podcast_rss_feed`: Sem vložte **RSS odkaz podcastu**. Ten najdete obvykle na stránkách podcastu, nebo v přehrávačích podcastů.
-    * `target_channel`: Vyberte **Discord kanál**, kam mají chodit oznámení o nových epizodách.
+    * ~~`podcast_name`: Zde zadejte **název podcastu**, pod kterým ho chcete sledovat (např. "Opravdu divné věci").~~
+    * ~~`podcast_rss_feed`: Sem vložte **RSS odkaz podcastu**. Ten najdete obvykle na stránkách podcastu, nebo v přehrávačích podcastů.~~
+    * ~~`target_channel`: Vyberte **Discord kanál**, kam mají chodit oznámení o nových epizodách.~~
 
-* **Příklad:**
+* ~~**Příklad:**~~
     ```
     /podcastadd podcast_name:Opravdu divné věci podcast_rss_feed:[https://example.com/podcast-rss](https://example.com/podcast-rss) target_channel:#podcast-novinky
     ```
-* **Co se stane:** Bot přidá podcast do sledování a pošle do kanálu `#podcast-novinky` oznámení o nejnovější epizodě, aby se ujistil, že vše funguje správně.
+* ~~**Co se stane:** Bot přidá podcast do sledování a pošle do kanálu `#podcast-novinky` oznámení o nejnovější epizodě, aby se ujistil, že vše funguje správně.~~
 
 ---
 
-### 2. Zobrazení sledovaných podcastů: `/podcastlist`
+### ~~2. Zobrazení sledovaných podcastů: `/podcastlist`~~
 
-Tento příkaz vám ukáže seznam všech podcastů, které váš server aktuálně sleduje.
+~~Tento příkaz vám ukáže seznam všech podcastů, které váš server aktuálně sleduje.~~
 
-* **Jak použít:** Jednoduše napište do chatu:
+* ~~**Jak použít:** Jednoduše napište do chatu:~~
     ```
     /podcastlist
     ```
-* **Co se stane:** Bot vypíše seznam všech podcastů, které má server nastavené, včetně jejich názvu, RSS odkazu a kanálu, kam posílají novinky.
+* ~~**Co se stane:** Bot vypíše seznam všech podcastů, které má server nastavené, včetně jejich názvu, RSS odkazu a kanálu, kam posílají novinky.~~
 
 ---
 
-### 3. Odebrání sledovaného podcastu: `/podcastremove`
+### ~~3. Odebrání sledovaného podcastu: `/podcastremove`~~
 
-Pokud už nechcete sledovat určitý podcast, můžete ho tímto příkazem odstranit.
+~~Pokud už nechcete sledovat určitý podcast, můžete ho tímto příkazem odstranit.~~
 
-* **Jak použít:** Napište do chatu `/podcastremove` a zadejte:
+* ~~**Jak použít:** Napište do chatu `/podcastremove` a zadejte:~~
 
     * `podcast_name`: **Název podcastu**, který chcete přestat sledovat (musí se shodovat s názvem, který jste zadali při přidávání).
 
-* **Příklad:**
+* **~~Příklad:~~**
     ```
     /podcastremove podcast_name:Opravdu divné věci
     ```
-* **Co se stane:** Bot přestane sledovat tento podcast a nebude už posílat upozornění na nové epizody.
+* ~~**Co se stane:** Bot přestane sledovat tento podcast a nebude už posílat upozornění na nové epizody.~~
 
 ---
 
