@@ -72,7 +72,7 @@ Tento příkaz slouží k nastavení pokročilých plánů pro opakované zpráv
 
 * **Příklad příkazu:**
     ```
-    /planzpravu pridat_cron cron_vyraz:59 11 1-7 * 3 channel:#obecny zprava:Dnes je první středa v měsíci!
+    /planzpravu pridat_cron cron_vyraz:00 12 1-7 * 3 channel:#obecny zprava:Dnes je první středa v měsíci!
     ```
 * **Co se stane:** Bot potvrdí, že zpráva byla naplánována a zobrazí její unikátní **ID**.
 
