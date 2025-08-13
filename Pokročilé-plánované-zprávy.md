@@ -53,7 +53,7 @@ Typy plánování: **JEDNORÁZOVÉ**, **CRON**, **INTERVAL**.
 
 Tento příkaz slouží k nastavení pokročilých plánů pro opakované zprávy pomocí CRON výrazů. Na rozdíl od jednorázové zprávy se tato úloha bude opakovat podle zadaného schématu, dokud ji ručně neodstraníte.
 
-**⚠️ Upozornění:** V našem systému platí, že **pondělí = 0**, úterý = 1, středa = 2, čtvrtek = 3, pátek = 4, sobota = 5, neděle = 6.  
+**⚠️ Upozornění:** V námi používaném APScheduleru platí, že **pondělí = 0**, úterý = 1, středa = 2, čtvrtek = 3, pátek = 4, sobota = 5, neděle = 6.  
 
 * **Jak použít:** Napište do chatu `/planzpravu pridat_cron` a vyplňte pole:
     * `cron_vyraz`: Zadejte **CRON výraz** (např. `0 12 * * 2` pro středu).
