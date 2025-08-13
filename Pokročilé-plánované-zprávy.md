@@ -53,8 +53,10 @@ Typy plánování: **JEDNORÁZOVÉ**, **CRON**, **INTERVAL**.
 
 Tento příkaz slouží k nastavení pokročilých plánů pro opakované zprávy pomocí CRON výrazů. Na rozdíl od jednorázové zprávy se tato úloha bude opakovat podle zadaného schématu, dokud ji ručně neodstraníte.
 
+**⚠️ Upozornění:** V našem systému platí, že **pondělí = 0**, úterý = 1, středa = 2, čtvrtek = 3, pátek = 4, sobota = 5, neděle = 6.  
+
 * **Jak použít:** Napište do chatu `/planzpravu pridat_cron` a vyplňte pole:
-    * `cron_vyraz`: Zadejte **CRON výraz** (např. `0 12 * * 3#1`).
+    * `cron_vyraz`: Zadejte **CRON výraz** (např. `0 12 * * 2` pro středu).
     * `channel`: Vyberte **textový kanál**, kam má být zpráva odeslána.
     * `zprava`: Zde zadejte **text zprávy**. Pro nový řádek použijte `|`.
 
@@ -62,17 +64,17 @@ Tento příkaz slouží k nastavení pokročilých plánů pro opakované zpráv
     | Cron výraz | Význam |
     | :--- | :--- |
     | `0 10 * * *` | každý den v 10:00 |
-    | `0 12 * * 1-5` | každý pracovní den v 12:00 |
-    | `0 8 * * 0` | každou neděli v 8:00 |
+    | `0 12 * * 0-4` | každý pracovní den v 12:00 |
+    | `0 8 * * 6` | každou neděli v 8:00 |
     | `*/15 * * * *` | každých 15 minut |
     | `0 10 1 * *` | první den v měsíci v 10:00 |
     | `0 10 1,15 * *` | 1. a 15. den v měsíci v 10:00 |
-    | `59 11 1-7 * 3` | první středa v měsíci v 11:59 |
-    | `0 12 * 10 3` | každá středa v říjnu ve 12:00 |
+    | `59 11 1-7 * 2` | první středa v měsíci v 11:59 |
+    | `0 12 * 10 2` | každá středa v říjnu ve 12:00 |
 
 * **Příklad příkazu:**
     ```
-    /planzpravu pridat_cron cron_vyraz:00 12 1-7 * 3 channel:#obecny zprava:Dnes je první středa v měsíci!
+    /planzpravu pridat_cron cron_vyraz:00 12 1-7 * 2 channel:#obecny zprava:Dnes je první středa v měsíci!
     ```
 * **Co se stane:** Bot potvrdí, že zpráva byla naplánována a zobrazí její unikátní **ID**.
 
