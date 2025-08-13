@@ -60,6 +60,21 @@ Tento příkaz slouží k nastavení pokročilých plánů pro opakované zpráv
     * `channel`: Vyberte **textový kanál**, kam má být zpráva odeslána.
     * `zprava`: Zde zadejte **text zprávy**. Pro nový řádek použijte `|`.
 
+| Den v týdnu | Číslo pro CRON |
+| :--- | :--- |
+| Pondělí | 0 |
+| Úterý | 1 |
+| Středa | 2 |
+| Čtvrtek | 3 |
+| Pátek | 4 |
+| Sobota | 5 |
+| Neděle | 6 |
+
+* **Jak použít:** Napište do chatu `/planzpravu pridat_cron` a vyplňte pole:
+    * `cron_vyraz`: Zadejte **CRON výraz** (např. `0 12 * * 2` pro středu).
+    * `channel`: Vyberte **textový kanál**, kam má být zpráva odeslána.
+    * `zprava`: Zde zadejte **text zprávy**. Pro nový řádek použijte `|`.
+
 * **Příklady kompatibilních CRON výrazů:**
     | Cron výraz | Význam |
     | :--- | :--- |
