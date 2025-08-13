@@ -2,52 +2,50 @@
 
 Náš bot nyní využívá pokročilý plánovací modul, který vám umožňuje vytvářet zprávy s mnohem větší flexibilitou než dříve. Můžete nastavit jednorázové zprávy, zprávy opakující se v pevném intervalu, nebo dokonce použít komplexní CRON výrazy pro specifická časová pravidla.
 
-***
+---
 
 ## ⚙️ Důležitá oprávnění bota pro správnou funkci
 
 Aby mohla funkce pokročilých plánovaných zpráv správně fungovat, potřebuje bot na vašem Discord serveru určitá **oprávnění**. Ujistěte se, že bot má následující oprávnění v kanálech, kde ho chcete používat, a také v rámci celého serveru:
 
-* **Číst zprávy/Zobrazit kanály**: Aby bot mohl vidět kanál, kam má posílat zprávy.
-* **Posílat zprávy**: Aby bot mohl odesílat naplánované zprávy.
-* **Vkládat odkazy**: Není přímo nutné pro tuto funkci, ale dobré mít pro celkovou funkčnost bota.
-* **Používat příkazy aplikací**: Aby bot mohl reagovat na `/slash` příkazy.
+* **Číst zprávy / Zobrazit kanály** – bot musí mít přístup ke kanálu.
+* **Posílat zprávy** – pro odesílání naplánovaných zpráv.
+* **Vkládat odkazy** – volitelné, pro zajištění správného formátování.
+* **Používat příkazy aplikací** – aby bot mohl reagovat na `/slash` příkazy.
 
-***
+---
 
 ## 💡 Co umí pokročilý modul plánovaných zpráv?
 
-* **Jednorázové plánování**: Naplánujte zprávu, která se odešle v přesně daný den a čas. Po odeslání se úloha automaticky smaže.
-* **CRON plánování**: Naplánujte zprávy s maximální přesností a flexibilitou pomocí CRON výrazů. Můžete nastavit opakování na specifický den v měsíci, den v týdnu (např. každou první středu v měsíci) nebo přesný čas.
-* **Intervalové plánování**: Nastavte zprávy, které se opakují po pevném časovém intervalu (např. každých 5 minut, 12 hodin, nebo 3 dny).
-* **Jednoduchá správa**: Můžete snadno vypsat všechny naplánované zprávy a odstranit ty, které už nepotřebujete.
-* **Dynamická oprávnění**: **Běžní uživatelé** spravují pouze své vlastní zprávy, zatímco **moderátoři** mají plnou kontrolu nad všemi naplánovanými zprávami na serveru.
+* **Jednorázové plánování** – zpráva se odešle pouze jednou a poté se úloha smaže.
+* **CRON plánování** – zprávy se opakují podle CRON výrazu, např. každý pondělí, první středu v měsíci apod.
+* **Intervalové plánování** – opakované zprávy po definovaném časovém intervalu (např. každých 5 minut, 12 hodin, nebo 3 dny).
+* **Jednoduchá správa** – snadný výpis a odstranění naplánovaných zpráv.
+* **Dynamická oprávnění** – běžní uživatelé spravují své vlastní zprávy, moderátoři mají plnou kontrolu nad všemi naplánovanými zprávami.
 
-***
+---
 
 ## 🚀 Jak používat pokročilý modul plánovaných zpráv?
 
-Všechny příkazy jsou sdruženy pod skupinou `/planzpravu` pro lepší přehlednost.
+Všechny příkazy jsou sdruženy pod skupinou `/planzpravu`.
 
-### 1. Naplánování nové zprávy: `/planzpravu`
+### 1. Naplánování nové zprávy
 
-Máte na výběr ze tří typů plánování: **JEDNORÁZOVÉ**, **CRON** a **INTERVAL**.
+Typy plánování: **JEDNORÁZOVÉ**, **CRON**, **INTERVAL**.
 
-#### A. Naplánování jednorázové zprávy: `/planzpravu pridat_jednorazovou`
+#### A. Jednorázová zpráva: `/planzpravu pridat_jednorazovou`
 
-Tento příkaz slouží k nastavení zprávy, která se odešle pouze jednou v přesně daný čas. Je ideální pro připomenutí jednorázové události. Abyste se vyhnul chybám při zadávání, je čas rozdělen na dvě samostatné položky.
-
-* **Jak použít:** Napište do chatu `/planzpravu pridat_jednorazovou` a vyplňte pole:
-    * `datum`: Zadejte **datum** ve formátu **YYYY-MM-DD** (např. `2025-08-07`).
-    * `cas`: Zadejte **čas** ve formátu **HH:MM** (např. `08:03`).
-    * `channel`: Vyberte **textový kanál**, kam má být zpráva odeslána.
-    * `zprava`: Zde zadejte **text zprávy**. Pro nový řádek použijte `|` (svislou čáru).
-
-* **Příklad příkazu:**
+* **Popis:** Naplánuje zprávu, která se odešle jednou.
+* **Parametry:**
+  * `datum` – ve formátu **YYYY-MM-DD** (např. `2025-08-07`)
+  * `cas` – ve formátu **HH:MM** (např. `08:03`)
+  * `channel` – textový kanál, kam se má zpráva odeslat
+  * `zprava` – text zprávy, nový řádek lze zadat pomocí `|`
+* **Příklad:**
     ```
     /planzpravu pridat_jednorazovou datum:2025-08-07 cas:08:03 channel:#oznameni zprava:Schůzka začíná v 08:03!
     ```
-* **Co se stane:** Bot potvrdí naplánování jednorázové zprávy a zobrazí její unikátní **ID**. Po odeslání v určený čas bude úloha automaticky odstraněna.
+* **Výsledek:** Bot potvrdí naplánování a zobrazí unikátní **ID**.
 
 ***
 
@@ -60,20 +58,21 @@ Tento příkaz slouží k nastavení pokročilých plánů pro opakované zpráv
     * `channel`: Vyberte **textový kanál**, kam má být zpráva odeslána.
     * `zprava`: Zde zadejte **text zprávy**. Pro nový řádek použijte `|`.
 
-* **Příklady CRON výrazů:**
+* **Příklady kompatibilních CRON výrazů:**
     | Cron výraz | Význam |
     | :--- | :--- |
-    | `0 10 * * *` | **Každý den v 10:00.** |
-    | `0 12 * * 1-5` | **Každé pondělí až pátek ve 12:00.** |
-    | `0 8 * * sun` | **Každou neděli v 8:00.** (Místo `0` nebo `7` lze použít i `sun`) |
-    | `*/15 * * * *` | **Každých 15 minut.** |
-    | `0 10 1 * *` | **První den v každém měsíci v 10:00.** |
-    | `0 10 1,15 * *` | **1. a 15. den v každém měsíci v 10:00.** |
-    | `0 12 * 10 3#1` | **První středa v říjnu ve 12:00.** |
+    | `0 10 * * *` | každý den v 10:00 |
+    | `0 12 * * 1-5` | každý pracovní den v 12:00 |
+    | `0 8 * * 0` | každou neděli v 8:00 |
+    | `*/15 * * * *` | každých 15 minut |
+    | `0 10 1 * *` | první den v měsíci v 10:00 |
+    | `0 10 1,15 * *` | 1. a 15. den v měsíci v 10:00 |
+    | `59 11 1-7 * 3` | první středa v měsíci v 11:59 |
+    | `0 12 * 10 3` | každá středa v říjnu ve 12:00 |
 
 * **Příklad příkazu:**
     ```
-    /planzpravu pridat_cron cron_vyraz:0 12 * * 3#1 channel:#obecny zprava:Dnes je první středa v měsíci!
+    /planzpravu pridat_cron cron_vyraz:59 11 1-7 * 3 channel:#obecny zprava:Dnes je první středa v měsíci!
     ```
 * **Co se stane:** Bot potvrdí, že zpráva byla naplánována a zobrazí její unikátní **ID**.
 
