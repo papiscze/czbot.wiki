@@ -65,41 +65,41 @@ Všechny příkazy začínají prefixem `/clear`. Discord vám automaticky nabí
 
 #### Příkazy:
 
-1.  **`/clear amount`**: Smaže zadaný počet nejnovějších zpráv.
+1.  **`/clear pocet`**: Smaže zadaný počet nejnovějších zpráv.
     * **Jak použít:**
         ```
-        /clear amount množství:<počet_zpráv>
+        /clear pocet množství:<počet_zpráv>
         ```
     * **Parametry:**
         * `množství`: Počet zpráv, které chcete smazat (číslo 1-100).
     * **Příklad:**
         ```
-        /clear amount množství:50
+        /clear pocet množství:50
         ```
 
-2.  **`/clear until`**: Smaže zprávy až do zadané zprávy (všechny starší).
+2.  **`/clear od_zpravy`**: Smaže zprávy až do zadané zprávy (všechny starší).
     * **Jak použít:**
         ```
-        /clear until id:<ID_zprávy>
+        /clear od_zpravy id:<ID_zprávy>
         ```
     * **Parametry:**
         * `id`: ID zprávy. Všechny zprávy, které byly odeslány před touto zprávou, budou smazány.
     * **Příklad:**
         ```
-        /clear until id:1405140734314545218
+        /clear od_zpravy id:1405140734314545218
         ```
 
-3.  **`/clear user`**: Smaže zprávy od konkrétního uživatele.
+3.  **`/clear uzivatel`**: Smaže zprávy od konkrétního uživatele.
     * **Jak použít:**
         ```
-        /clear user uživatel:<@uživatel> množství:<max_počet_prohledání>
+        /clear uzivatel uživatel:<@uživatel> množství:<max_počet_prohledání>
         ```
     * **Parametry:**
         * `uživatel`: Uživatel, jehož zprávy se mají smazat.
         * `množství` (volitelné): Maximální počet zpráv, které se prohledají, aby se našly zprávy od daného uživatele (výchozí hodnota je 50).
     * **Příklad:**
         ```
-        /clear user uživatel:@JanNovak množství:200
+        /clear uzivatel uživatel:@JanNovak množství:200
         ```
 
 ### c. Varování uživatele: `/warn`
