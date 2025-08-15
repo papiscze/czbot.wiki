@@ -57,19 +57,50 @@ Dočasně omezí schopnost uživatele komunikovat na serveru.
     /mute user:@JanNovak duration:2h reason:Spamování v #general
     ```
 
-### b. Smazání zpráv: `/clear`
-Rychle smaže zadaný počet nejnovějších zpráv v kanále, kde je příkaz použit.
+### b. Skupina příkazů pro smazání zpráv: `/clear`
+Rychle a přesně smaže zprávy v kanále. Tato skupina příkazů umožňuje moderátorům vybrat, jakým způsobem chtějí zprávy smazat.
 
-* **Jak použít:**
-    ```
-    /clear amount:<počet_zpráv>
-    ```
-* **Parametry:**
-    * `amount`: Počet zpráv, které chcete smazat (číslo).
-* **Příklad:**
-    ```
-    /clear amount:50
-    ```
+#### Jak používat:
+Všechny příkazy začínají prefixem `/clear`. Discord vám automaticky nabídne dostupné možnosti.
+
+#### Příkazy:
+
+1.  **`/clear amount`**: Smaže zadaný počet nejnovějších zpráv.
+    * **Jak použít:**
+        ```
+        /clear amount množství:<počet_zpráv>
+        ```
+    * **Parametry:**
+        * `množství`: Počet zpráv, které chcete smazat (číslo 1-100).
+    * **Příklad:**
+        ```
+        /clear amount množství:50
+        ```
+
+2.  **`/clear until`**: Smaže zprávy až do zadané zprávy (všechny starší).
+    * **Jak použít:**
+        ```
+        /clear until id:<ID_zprávy>
+        ```
+    * **Parametry:**
+        * `id`: ID zprávy. Všechny zprávy, které byly odeslány před touto zprávou, budou smazány.
+    * **Příklad:**
+        ```
+        /clear until id:1405140734314545218
+        ```
+
+3.  **`/clear user`**: Smaže zprávy od konkrétního uživatele.
+    * **Jak použít:**
+        ```
+        /clear user uživatel:<@uživatel> množství:<max_počet_prohledání>
+        ```
+    * **Parametry:**
+        * `uživatel`: Uživatel, jehož zprávy se mají smazat.
+        * `množství` (volitelné): Maximální počet zpráv, které se prohledají, aby se našly zprávy od daného uživatele (výchozí hodnota je 50).
+    * **Příklad:**
+        ```
+        /clear user uživatel:@JanNovak množství:200
+        ```
 
 ### c. Varování uživatele: `/warn`
 Upozorní uživatele a zaznamená varování.
