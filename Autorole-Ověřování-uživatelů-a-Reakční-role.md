@@ -1,6 +1,6 @@
-# 📚 Průvodce používáním bota pro role a ověřování
+# 📚 Průvodce používáním bota pro role a ověřování uživatelů
 
-Vítejte v průvodci používáním našeho Discord bota pro správu rolí! Tento modul vám pomůže se **samoověřením** na serveru a také s využíváním **reakčních rolí**, díky kterým si můžete sami přidávat nebo odebírat role pouhým kliknutím na emoji.
+Vítejte v průvodci používáním našeho Discord bota pro správu rolí! Tento modul vám pomůže se **samoověřením** na serveru a také s využíváním **reakčních rolí** a **automatických rolí**, díky kterým si můžete sami přidávat nebo odebírat role pouhým kliknutím na emoji, a noví uživatelé získají roli automaticky.
 
 ---
 
@@ -41,6 +41,9 @@ Pokud je na serveru nastavena ověřovací role, bot vám ji automaticky přidě
     ```
     Ověření úspěšné, získali jste roli Ověřený Uživatel. ✅
     ```
+
+---
+
 ## 🛠️ Správa rolí (POUZE PRO MODERÁTORY)
 
 Tato sekce je určena **pouze pro moderátory** serveru, kteří mají oprávnění `Spravovat zprávy` a `Spravovat role`. Tyto příkazy slouží k nastavení a správě ověřovací role a reakčních rolí.
@@ -69,6 +72,34 @@ Tato sekce je určena **pouze pro moderátory** serveru, kteří mají oprávně
         ```
         Role pro ověření byla odstraněna. ✅
         ```
+
+---
+
+## 🚀 Automatické role: Role pro nováčky automaticky!
+
+Automatické role (neboli "autorole") jsou skvělý způsob, jak automaticky přidělit novým členům na serveru uvítací roli, aniž by museli cokoli dělat. Tato funkce usnadňuje správu a zajišťuje, že noví členové ihned získají základní oprávnění nebo vizuální označení.
+
+### Jak to funguje?
+
+* Moderátor nastaví jednu roli, která bude sloužit jako automatická.
+* Jakmile se **nový uživatel** (nikoli bot!) připojí na server, bot mu automaticky přidělí tuto předem nastavenou roli.
+
+> **⚠️ Důležité!** Pro správné fungování funkce automatických rolí musí být role bota v hierarchii rolí **nad** rolí, kterou má automaticky přidělovat. . Pokud je automatická role výše než role bota, bot nebude mít oprávnění ji přidat a odešle upozornění do nastaveného **changelog kanálu**.
+
+### Příkazy pro moderátory:
+
+Správu automatických rolí provádějí moderátoři pomocí příkazu `/autorole` a jeho pod-příkazů:
+
+* **`/autorole set <role>`**:
+    * **Popis**: Nastaví vybranou roli jako automatickou. Jakýkoli nový uživatel, který se připojí, ji automaticky získá.
+    * **Použití**: `/autorole set role:@NazevRole`
+    * **Příklad**:
+        ```
+        /autorole set role:Člen
+        ```
+* **`/autorole disable`**:
+    * **Popis**: Zakáže funkci automatické role. Bot přestane novým uživatelům automaticky přidělovat role.
+    * **Použití**: `/autorole disable`
 
 ---
 
@@ -175,11 +206,11 @@ Dočasné role umožňují moderátorům přiřadit uživatelům roli na omezeno
         ```
         ⏳ Seznam dočasných rolí
         - Uživatel: @Pepa Novák
-          Role: @Mute
-          Vyprší: **08.07.2025 10:40 UTC**
+        - Role: @Mute
+        - Vyprší: **08.07.2025 10:40 UTC**
         - Uživatel: @Anna Veselá
-          Role: @VIP
-          Vyprší: **15.07.2025 12:00 UTC**
+        - Role: @VIP
+        - Vyprší: **15.07.2025 12:00 UTC**
         ```
 
 ---
