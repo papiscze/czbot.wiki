@@ -77,13 +77,13 @@ Všechny příkazy začínají prefixem `/clear`. Discord vám automaticky nabí
         /clear pocet množství:50
         ```
 
-2.  **`/clear od_zpravy`**: Smaže zprávy až do zadané zprávy (všechny starší).
+2.  **`/clear od_zpravy`**: Smaže zprávy až do zadané zprávy (všechny novější).
     * **Jak použít:**
         ```
         /clear od_zpravy id:<ID_zprávy>
         ```
     * **Parametry:**
-        * `id`: ID zprávy. Všechny zprávy, které byly odeslány před touto zprávou, budou smazány.
+        * `id`: ID zprávy. Všechny zprávy, které byly odeslány po této zprávě, budou smazány.
     * **Příklad:**
         ```
         /clear od_zpravy id:1405140734314545218
