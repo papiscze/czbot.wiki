@@ -177,47 +177,47 @@ Tento příkaz umožňuje **moderátorům** nastavit nebo vypnout pomalý režim
 
 ---
 
-### g. Automatické odpovědi na zprávy: `/odpoved`
+### g. Automatické odpovědi na zprávy: `/autoodpoved`
 
 Tato skupina příkazů umožňuje **moderátorům** nastavit, spravovat a zobrazit automatické odpovědi bota na specifická klíčová slova. Odpovědi fungují nezávisle na každém serveru.
 
 #### Jak používat:
 
-* **Skupina příkazů:** `/odpoved` (všechny podřízené příkazy začínají tímto prefixem)
+* **Skupina příkazů:** `/autoodpoved` (všechny podřízené příkazy začínají tímto prefixem)
 * **Oprávnění:** Všechny příkazy v této skupině jsou dostupné **pouze pro moderátory serveru**.
 
 #### Příkazy:
 
-1.  **`/odpoved add`**: Přidá nebo aktualizuje automatickou odpověď na klíčové slovo.
+1.  **`/autoodpoved add`**: Přidá nebo aktualizuje automatickou odpověď na klíčové slovo.
     * **Jak použít:**
         ```
-        /odpoved add keyword:<klíčové_slovo> response:<odpověď_bota>
+        /autoodpoved add keyword:<klíčové_slovo> response:<odpověď_bota>
         ```
     * **Parametry:**
         * `keyword`: **Klíčové slovo** (jedno slovo nebo fráze), na které bot bude reagovat. Bot reaguje na klíčové slovo bez ohledu na velikost písmen a stačí, aby se klíčové slovo objevilo kdekoli ve zprávě uživatele.
         * `response`: **Zpráva**, kterou bot odešle jako odpověď.
     * **Příklad:**
         ```
-        /odpoved add keyword:praha response:Hlavní město České republiky.
+        /autoodpoved add keyword:praha response:Hlavní město České republiky.
         ```
         (Pokud uživatel napíše "praha" nebo "PRAHA" nebo "miluji prahu", bot odpoví "Hlavní město České republiky.")
 
-2.  **`/odpoved remove`**: Odebere existující automatickou odpověď.
+2.  **`/autoodpoved remove`**: Odebere existující automatickou odpověď.
     * **Jak použít:**
         ```
-        /odpoved remove keyword:<klíčové_slovo>
+        /autoodpoved remove keyword:<klíčové_slovo>
         ```
     * **Parametry:**
         * `keyword`: **Klíčové slovo**, které chcete odebrat.
     * **Příklad:**
         ```
-        /odpoved remove keyword:praha
+        /autoodpoved remove keyword:praha
         ```
 
-3.  **`/odpoved list`**: Zobrazí seznam všech nastavených automatických odpovědí na daném serveru.
+3.  **`/autoodpoved list`**: Zobrazí seznam všech nastavených automatických odpovědí na daném serveru.
     * **Jak použít:**
         ```
-        /odpoved list
+        /autoodpoved list
         ```
     * **Co se stane:** Bot zobrazí embed se seznamem klíčových slov a jejich přiřazených odpovědí.
 
