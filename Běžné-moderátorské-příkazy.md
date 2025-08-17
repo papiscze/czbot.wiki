@@ -194,7 +194,7 @@ Tato skupina příkazů umožňuje **moderátorům** nastavit, spravovat a zobra
         /autoodpoved add keyword:<klíčové_slovo> response:<odpověď_bota>
         ```
     * **Parametry:**
-        * `keyword`: **Klíčové slovo** (jedno slovo nebo fráze), na které bot bude reagovat. Bot reaguje na klíčové slovo bez ohledu na velikost písmen a stačí, aby se klíčové slovo objevilo kdekoli ve zprávě uživatele.
+        * `keyword`: **Klíčové slovo** (jedno slovo nebo fráze), na které bot reaguje pouze pokud je zpráva přesně toto slovo nebo fráze, bez dalších slov či uvozovek. Bot ignoruje zprávy, které obsahují klíčové slovo jako součást jiné věty.
         * `response`: **Zpráva**, kterou bot odešle jako odpověď.
     * **Příklad:**
         ```
