@@ -18,10 +18,10 @@ Aby modul **Počítání** fungoval bez problémů, ujistěte se, že váš bot 
 ### 💡 Co modul umí?
 
 * **Start/Nastavení hry**: Umožňuje nastavit, ve kterém kanále bude hra probíhat, a spustit ji.
-* **Automatická detekce chyb**:
-    * **Špatné číslo**: Pokud uživatel napíše špatné číslo, bot zprávu smaže a upozorní na chybu.
-    * **Dvojitý příspěvek**: Pokud se stejný uživatel pokusí poslat číslo dvakrát za sebou, bot zprávu smaže a hru restartuje.
-* **Automatický restart**: Po každé chybě se počítání automaticky restartuje od čísla **1**.
+* **Přizpůsobitelné chybové akce**:
+    * **Akce pro špatné číslo**: Můžete si vybrat, zda se po špatném čísle hra **restartuje** nebo se jen zobrazí **upozornění** a hra pokračuje.
+    * **Akce pro dvojitý příspěvek**: Můžete si vybrat, zda se po příspěvku od stejného uživatele dvakrát za sebou hra **restartuje** nebo se zobrazí jen **upozornění**.
+* **Automatický restart**: Po každé chybě, kde je zvolena akce `reset`, se počítání automaticky restartuje od čísla **1**.
 * **Správa databáze**: Bot si automaticky pamatuje aktuální číslo, posledního uživatele a kanál pro každý server, aby hra pokračovala i po restartu bota.
 * **Zrušení hry**: Umožňuje trvale zrušit hru a vymazat veškerá data pro daný server.
 
@@ -35,14 +35,21 @@ Modul Počítání používá **slash příkazy** (`/`). Pro správu hry jsou ty
 
 #### 1. Spuštění/Nastavení hry: `/pocitani nastavit` 🎯
 
-Tento příkaz určí, ve kterém kanále bude probíhat počítací hra.
+Tento příkaz určí, ve kterém kanále bude probíhat počítací hra a jaká budou pravidla pro chyby.
 
 * **Příkaz:** `/pocitani nastavit`
 * **Parametry:**
     * `channel` (povinné): Kanál, kde se má hra spustit.
+    * `wrong_number_action` (volitelné): Akce při napsání špatného čísla.
+        * `reset`: Hra se restartuje.
+        * `upozornění`: Hra pokračuje, ale s varováním.
+    * `double_post_action` (volitelné): Akce při poslání dvou zpráv za sebou.
+        * `reset`: Hra se restartuje.
+        * `upozornění`: Hra pokračuje, ale s varováním.
 
-* **Příklad:**
-    * `/pocitani nastavit #pocitaci-kanal` (Spustí hru v kanále `#pocitaci-kanal`. Hra začíná od **1**.)
+* **Příklady:**
+    * `/pocitani nastavit #pocitaci-kanal` (Spustí hru v kanále `#pocitaci-kanal` s výchozími pravidly - `reset` pro obě chyby).
+    * `/pocitani nastavit channel:#pocitaci-kanal wrong_number_action:upozornění double_post_action:reset` (Špatná čísla hru nerestartují, ale dvojité zprávy ano).
 
 #### 2. Restartování hry: `/pocitani reset` 🔄
 
@@ -66,22 +73,22 @@ Tento příkaz trvale ukončí hru na serveru a smaže veškerá data z databáz
 
 #### 4. Zobrazení informací: `/pocitani info` ❓
 
-Tento příkaz zobrazí aktuální stav hry (aktuální číslo a kanál, ve kterém se počítá).
+Tento příkaz zobrazí aktuální stav hry (aktuální číslo a kanál, ve kterém se počítá) a také aktuálně nastavená pravidla.
 
 * **Příkaz:** `/pocitani info`
 * **Parametry:** Žádné.
 
 * **Příklad:**
-    * `/pocitani info` (Bot odpoví, např. "Počítání běží v kanálu `#pocitaci-kanal`. Aktuální číslo je **158**.")
+    * `/pocitani info` (Bot odpoví, např. "Počítání běží v kanálu `#pocitaci-kanal`. Aktuální číslo je **158**.\n\nPravidla chyb: 'Špatné číslo' -> **reset**, 'Dvojitá zpráva' -> **upozornění**.")
 
 ---
 
 ### Chování a interakce:
 
 * **Pravidla hry**: Uživatelé musí posílat zprávy obsahující pouze jedno číslo, které je o 1 vyšší než to poslední.
-* **Oznámení chyb**: Pokud uživatel poruší pravidlo (napíše špatné číslo nebo dvakrát za sebou), bot **smaže zprávu** a pošle veřejnou zprávu, která informuje o chybě a restartu.
-* **Nezúčastnění se**: Pokud uživatel pošle zprávu do počítacího kanálu, která není číslem, bot ji smaže a hra se restartuje.
+* **Oznámení chyb**: Pokud uživatel poruší pravidlo, bot smaže jeho zprávu (pokud má na to oprávnění) a podle nastavených pravidel **restartuje hru** nebo pošle **upozornění**.
+* **Nezúčastnění se**: Pokud uživatel pošle zprávu do počítacího kanálu, která není číslem, bot ji smaže a chová se podle nastavení pro `wrong_number_action`.
 
 ---
 
-Hodně štěstí! 🎮
+Šťastnou hru! 🎮
