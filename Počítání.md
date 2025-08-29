@@ -9,7 +9,7 @@ Modul **Počítání** umožňuje členům serveru zapojit se do jednoduché, al
 Aby modul **Počítání** fungoval bez problémů, ujistěte se, že váš bot má na Discord serveru a v kanálech následující **oprávnění**:
 
 * **Číst zprávy/Zobrazit kanály**: Bot potřebuje vidět kanál, ve kterém probíhá počítání.
-* **Spravovat zprávy** (`manage_messages`): **Klíčové oprávnění!** Bot potřebuje toto oprávnění, aby mohl mazat chybné zprávy (např. špatné číslo nebo zprávu od stejného uživatele dvakrát za sebou).
+* **Spravovat zprávy** (`manage_messages`): **Klíčové oprávnění!** Bot potřebuje toto oprávnění, aby mohl mazat chybné zprávy (např. špatné číslo, ne-číselné zprávy nebo zprávu od stejného uživatele dvakrát za sebou).
 * **Posílat zprávy**: Bot potřebuje odesílat zprávy s upozorněním na chyby a s informacemi o resetu počítání.
 * **Používat příkazy aplikací**: Aby bot mohl reagovat na `/slash` příkazy (např. `/pocitani nastavit`).
 
@@ -19,8 +19,9 @@ Aby modul **Počítání** fungoval bez problémů, ujistěte se, že váš bot 
 
 * **Start/Nastavení hry**: Umožňuje nastavit, ve kterém kanále bude hra probíhat, a spustit ji.
 * **Přizpůsobitelné chybové akce**:
-    * **Akce pro špatné číslo**: Můžete si vybrat, zda se po špatném čísle hra **restartuje** nebo se jen zobrazí **upozornění** a hra pokračuje.
-    * **Akce pro dvojitý příspěvek**: Můžete si vybrat, zda se po příspěvku od stejného uživatele dvakrát za sebou hra **restartuje** nebo se zobrazí jen **upozornění**.
+    * **Akce pro špatné číslo**: Můžete si vybrat, zda se po špatném čísle hra **restartuje** nebo se jen zobrazí **upozornění** a hra pokračuje.
+    * **Akce pro dvojitý příspěvek**: Můžete si vybrat, zda se po příspěvku od stejného uživatele dvakrát za sebou hra **restartuje** nebo se zobrazí jen **upozornění**.
+    * **Akce pro ne-číselný příspěvek**: Můžete si vybrat, zda se hra po ne-číselné zprávě **restartuje**, zobrazí **upozornění** nebo se zpráva **ignoruje**.
 * **Automatický restart**: Po každé chybě, kde je zvolena akce `reset`, se počítání automaticky restartuje od čísla **1**.
 * **Správa databáze**: Bot si automaticky pamatuje aktuální číslo, posledního uživatele a kanál pro každý server, aby hra pokračovala i po restartu bota.
 * **Zrušení hry**: Umožňuje trvale zrušit hru a vymazat veškerá data pro daný server.
@@ -39,17 +40,22 @@ Tento příkaz určí, ve kterém kanále bude probíhat počítací hra a jaká
 
 * **Příkaz:** `/pocitani nastavit`
 * **Parametry:**
-    * `channel` (povinné): Kanál, kde se má hra spustit.
-    * `wrong_number_action` (volitelné): Akce při napsání špatného čísla.
-        * `reset`: Hra se restartuje.
-        * `upozornění`: Hra pokračuje, ale s varováním.
-    * `double_post_action` (volitelné): Akce při poslání dvou zpráv za sebou.
-        * `reset`: Hra se restartuje.
-        * `upozornění`: Hra pokračuje, ale s varováním.
+    * `channel` (povinné): Kanál, kde se má hra spustit.
+    * `wrong_number_action` (volitelné): Akce při napsání špatného čísla.
+        * `reset`: Hra se restartuje.
+        * `upozornění`: Hra pokračuje, ale s varováním.
+        * `ignorovat`: Zpráva se nechá, nic se nestane.
+    * `double_post_action` (volitelné): Akce při poslání dvou zpráv za sebou.
+        * `reset`: Hra se restartuje.
+        * `upozornění`: Hra pokračuje, ale s varováním.
+    * `non_number_action` (volitelné): Akce při napsání ne-číselné zprávy.
+        * `reset`: Hra se restartuje.
+        * `upozornění`: Zobrazí se varování, ale hra pokračuje.
+        * `ignorovat`: Zpráva se nechá, nic se nestane.
 
 * **Příklady:**
-    * `/pocitani nastavit #pocitaci-kanal` (Spustí hru v kanále `#pocitaci-kanal` s výchozími pravidly - `reset` pro obě chyby).
-    * `/pocitani nastavit channel:#pocitaci-kanal wrong_number_action:upozornění double_post_action:reset` (Špatná čísla hru nerestartují, ale dvojité zprávy ano).
+    * `/pocitani nastavit #pocitaci-kanal` (Spustí hru v kanále `#pocitaci-kanal` s výchozími pravidly - `reset` pro všechny chyby).
+    * `/pocitani nastavit channel:#pocitaci-kanal wrong_number_action:upozornění non_number_action:ignorovat` (Špatná čísla hru nerestartují a ne-číselné zprávy se ignorují).
 
 #### 2. Restartování hry: `/pocitani reset` 🔄
 
@@ -59,7 +65,7 @@ Tento příkaz okamžitě resetuje počítací hru zpět na číslo **1**.
 * **Parametry:** Žádné.
 
 * **Příklad:**
-    * `/pocitani reset` (Hra se resetuje a další číslo musí být **1**.)
+    * `/pocitani reset` (Hra se resetuje a další číslo musí být **1**.)
 
 #### 3. Zrušení hry: `/pocitani smazat` 🗑️
 
@@ -69,7 +75,7 @@ Tento příkaz trvale ukončí hru na serveru a smaže veškerá data z databáz
 * **Parametry:** Žádné.
 
 * **Příklad:**
-    * `/pocitani smazat` (Hra je zrušena a již nefunguje.)
+    * `/pocitani smazat` (Hra je zrušena a již nefunguje.)
 
 #### 4. Zobrazení informací: `/pocitani info` ❓
 
@@ -79,7 +85,7 @@ Tento příkaz zobrazí aktuální stav hry (aktuální číslo a kanál, ve kte
 * **Parametry:** Žádné.
 
 * **Příklad:**
-    * `/pocitani info` (Bot odpoví, např. "Počítání běží v kanálu `#pocitaci-kanal`. Aktuální číslo je **158**.\n\nPravidla chyb: 'Špatné číslo' -> **reset**, 'Dvojitá zpráva' -> **upozornění**.")
+    * `/pocitani info` (Bot odpoví, např. "Počítání běží v kanálu `#pocitaci-kanal`. Aktuální číslo je **158**.\n\nPravidla chyb: 'Špatné číslo' -> **reset**, 'Dvojitá zpráva' -> **upozornění**, 'Ne-číselná zpráva' -> **upozornění**.")
 
 ---
 
@@ -87,7 +93,8 @@ Tento příkaz zobrazí aktuální stav hry (aktuální číslo a kanál, ve kte
 
 * **Pravidla hry**: Uživatelé musí posílat zprávy obsahující pouze jedno číslo, které je o 1 vyšší než to poslední.
 * **Oznámení chyb**: Pokud uživatel poruší pravidlo, bot smaže jeho zprávu (pokud má na to oprávnění) a podle nastavených pravidel **restartuje hru** nebo pošle **upozornění**.
-* **Nezúčastnění se**: Pokud uživatel pošle zprávu do počítacího kanálu, která není číslem, bot ji smaže a chová se podle nastavení pro `wrong_number_action`.
+* **Ne-číselné zprávy**: Pokud uživatel pošle zprávu, která není platným číslem, chování bota se řídí nastavením pro `non_number_action`.
+* **Automatické akce**: Všechny akce, které mají za následek smazání zprávy nebo resetování hry, se provedou automaticky.
 
 ---
 
