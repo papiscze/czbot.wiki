@@ -1,6 +1,6 @@
 # 👋 Uvítací a odchodové zprávy
 
-Náš bot může automaticky vítat nové členy a oznamovat odchod těch stávajících. To pomáhá udržet server přátelský a informovaný. Můžete si vybrat speciální kanál, kam se tyto zprávy budou posílat.
+Náš bot může automaticky vítat nové členy a oznamovat odchod těch stávajících. To pomáhá udržet server přátelský a informovaný. Nyní si navíc můžete vybrat, jestli se zprávy o odchodu budou posílat do stejného kanálu, nebo do jiného, určeného speciálně pro tyto účely.
 
 ---
 
@@ -19,7 +19,7 @@ Aby mohla funkce uvítacích a odchodových zpráv správně fungovat, potřebuj
 
 * **Automatické přivítání nových členů**: Bot automaticky pošle zprávu, když se někdo připojí k vašemu serveru. Zpráva obsahuje zmínku o novém členovi, jeho ID a stáří jeho Discord účtu.
 * **Oznámení o odchodu členů**: Bot informuje, když někdo opustí server, s jeho jménem a ID.
-* **Vyhrazený kanál pro zprávy**: Můžete si zvolit konkrétní textový kanál, kam se všechny tyto zprávy budou posílat.
+* **Vyhrazené kanály pro zprávy**: Můžete si zvolit konkrétní textový kanál, kam se budou posílat uvítací zprávy, a volitelně i jiný kanál pro zprávy o odchodu.
 
 ---
 
@@ -27,43 +27,48 @@ Aby mohla funkce uvítacích a odchodových zpráv správně fungovat, potřebuj
 
 Všechny příkazy pro nastavení uvítacích a odchodových zpráv jsou určeny **pouze pro moderátory serveru**. Tím je zajištěno, že jen oprávnění lidé mohou spravovat nastavení zpráv na serveru.
 
-### 1. Nastavení uvítacího kanálu: `/welcome set`
+### 1. Nastavení uvítacího a odchodového kanálu: `/welcome set`
 
-Tento příkaz nastaví, do kterého kanálu bot bude posílat uvítací a odchodové zprávy.
+Tento příkaz nastaví, do kterého kanálu bot bude posílat uvítací zprávy. Navíc můžete volitelně určit i jiný kanál pro zprávy o odchodu.
 
 * **Jak použít:** Napište do chatu `/welcome set` a Discord vám nabídne pole k vyplnění:
+    * `welcome_channel`: Vyberte **textový kanál**, kam se mají posílat uvítací zprávy.
+    * `leave_channel` (volitelný): Vyberte **jiný textový kanál**, kam se budou posílat zprávy o odchodu. Pokud tento parametr necháte prázdný, budou se zprávy o odchodu posílat do stejného kanálu jako uvítací zprávy.
 
-    * `channel`: Vyberte **textový kanál** na vašem serveru, kam se mají tyto zprávy posílat.
+* **Příklady:**
+    ```
+    /welcome set welcome_channel:#uvitaci-zpravy
+    ```
+    * Co se stane: Bot potvrdí, že kanál `#uvitaci-zpravy` byl nastaven pro oba typy zpráv.
 
-* **Příklad:**
     ```
-    /welcome set channel:#uvitaci-zpravy
+    /welcome set welcome_channel:#prichody leave_channel:#odchody
     ```
-* **Co se stane:** Bot potvrdí, že kanál `#uvitaci-zpravy` (nebo jiný, který jste vybrali) byl nastaven pro uvítací a odchodové zprávy.
+    * Co se stane: Bot potvrdí, že uvítací zprávy se budou posílat do `#prichody` a zprávy o odchodu do `#odchody`.
 
 ---
 
-### 2. Získání aktuálního uvítacího kanálu: `/welcome show`
+### 2. Zobrazení aktuálního nastavení: `/welcome show`
 
-Tento příkaz vám ukáže, který kanál je aktuálně nastaven pro uvítací a odchodové zprávy.
+Tento příkaz vám ukáže, které kanály jsou aktuálně nastaveny pro uvítací a odchodové zprávy.
 
 * **Jak použít:** Jednoduše napište do chatu:
     ```
     /welcome show
     ```
-* **Co se stane:** Bot vám odpoví, který kanál je nastaven (např. "Aktuální welcome kanál je #uvitaci-zpravy.") nebo že žádný kanál není nastaven.
+* **Co se stane:** Bot vám odpoví, který kanál je nastaven (nebo že žádný kanál není nastaven). Pokud máte nastavený samostatný kanál pro odchody, zobrazí se i on.
 
 ---
 
-### 3. Odstranění uvítacího kanálu: `/remove welcome`
+### 3. Odstranění kanálů: `/welcome remove`
 
-Pokud chcete přestat používat funkci uvítacích a odchodových zpráv nebo změnit kanál, můžete tímto příkazem stávající nastavení zrušit.
+Pokud chcete přestat používat tuto funkci, tento příkaz odstraní nastavení uvítacího i odchodového kanálu najednou.
 
 * **Jak použít:** Jednoduše napište do chatu:
     ```
     /welcome remove
     ```
-* **Co se stane:** Bot potvrdí, že nastavený uvítací kanál byl odstraněn. Poté už nebude posílat žádné zprávy o příchodech nebo odchodech členů. Pokud chcete nastavit nový kanál, použijte `/setwelcomechannel` znovu.
+* **Co se stane:** Bot potvrdí, že obě nastavení kanálů byla odstraněna. Poté už nebude posílat žádné zprávy o příchodech nebo odchodech.
 
 ---
 
@@ -71,16 +76,15 @@ Pokud chcete přestat používat funkci uvítacích a odchodových zpráv nebo z
 
 * **Příklad uvítací zprávy (když se někdo připojí):**
     ```
-    @NovyClen dorazil k nám na server. User ID: 123456789012345678 | Stáří účtu: 30 dní
+    NovyClen dorazil k nám na server. User ID: 123456789012345678 | Stáří účtu: 30 dní
     ```
-    * **Vysvětlení:** Bot zmíní nového člena, zobrazí jeho unikátní Discord ID a informuje o stáří jeho Discord účtu (kolik dní je účet aktivní).
 
 * **Příklad odchodové zprávy (když někdo odejde):**
     ```
     JmenoUzivatele odešel z tohoto serveru, čus! User ID: 123456789012345678
+    Počet členů nyní: 123
     ```
-    * **Vysvětlení:** Bot oznámí jméno uživatele, který opustil server, a jeho Discord ID.
 
 ---
 
-Doufáme, že vám tento průvodce pomůže efektivně využívat funkce uvítacích a odchodových zpráv našeho bota! Pokud máte jakékoli dotazy nebo narazíte na problémy, neváhejte se zeptat administrátorů serveru nebo bot supportu.
+Doufáme, že vám tento průvodce pomůže efektivně využívat funkce našeho bota! Pokud máte jakékoli dotazy nebo narazíte na problémy, neváhejte se zeptat administrátorů serveru nebo bot supportu.
