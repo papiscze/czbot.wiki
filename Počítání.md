@@ -18,6 +18,7 @@ Aby modul **Počítání** fungoval bez problémů, ujistěte se, že váš bot 
 ### 💡 Co modul umí?
 
 * **Start/Nastavení hry**: Umožňuje nastavit, ve kterém kanále bude hra probíhat, a spustit ji.
+* **Úprava pravidel**: Umožňuje upravit pravidla hry, aniž by se musela resetovat.
 * **Přizpůsobitelné chybové akce**:
     * **Akce pro špatné číslo**: Můžete si vybrat, zda se po špatném čísle hra **restartuje** nebo se jen zobrazí **upozornění** a hra pokračuje.
     * **Akce pro dvojitý příspěvek**: Můžete si vybrat, zda se po příspěvku od stejného uživatele dvakrát za sebou hra **restartuje** nebo se zobrazí jen **upozornění**.
@@ -57,7 +58,24 @@ Tento příkaz určí, ve kterém kanále bude probíhat počítací hra a jaká
     * `/pocitani nastavit #pocitaci-kanal` (Spustí hru v kanále `#pocitaci-kanal` s výchozími pravidly - `reset` pro všechny chyby).
     * `/pocitani nastavit channel:#pocitaci-kanal wrong_number_action:upozornění non_number_action:ignorovat` (Špatná čísla hru nerestartují a ne-číselné zprávy se ignorují).
 
-#### 2. Restartování hry: `/pocitani reset` 🔄
+#### 2. Úprava pravidel: `/pocitani edit` 🖊️
+
+Tento příkaz umožňuje změnit pravidla hry, aniž by se resetovalo aktuální číslo.
+
+* **Příkaz:** `/pocitani edit`
+* **Parametry:**
+    * `wrong_number_action` (volitelné): Akce při napsání špatného čísla.
+        * `reset`, `upozornění`, `ignorovat`
+    * `double_post_action` (volitelné): Akce při poslání dvou zpráv za sebou.
+        * `reset`, `upozornění`
+    * `non_number_action` (volitelné): Akce při napsání ne-číselné zprávy.
+        * `reset`, `upozornění`, `ignorovat`
+
+* **Příklady:**
+    * `/pocitani edit wrong_number_action:upozornění` (Změní pravidlo pro špatná čísla na `upozornění`, ostatní pravidla zůstanou stejná).
+    * `/pocitani edit double_post_action:upozornění non_number_action:reset` (Upraví pravidla pro obě chyby najednou).
+
+#### 3. Restartování hry: `/pocitani reset` 🔄
 
 Tento příkaz okamžitě resetuje počítací hru zpět na číslo **1**.
 
@@ -67,7 +85,7 @@ Tento příkaz okamžitě resetuje počítací hru zpět na číslo **1**.
 * **Příklad:**
     * `/pocitani reset` (Hra se resetuje a další číslo musí být **1**.)
 
-#### 3. Zrušení hry: `/pocitani smazat` 🗑️
+#### 4. Zrušení hry: `/pocitani smazat` 🗑️
 
 Tento příkaz trvale ukončí hru na serveru a smaže veškerá data z databáze. Hra už nebude v daném kanále fungovat, dokud ji znovu nespustíte.
 
@@ -77,7 +95,7 @@ Tento příkaz trvale ukončí hru na serveru a smaže veškerá data z databáz
 * **Příklad:**
     * `/pocitani smazat` (Hra je zrušena a již nefunguje.)
 
-#### 4. Zobrazení informací: `/pocitani info` ❓
+#### 5. Zobrazení informací: `/pocitani info` ❓
 
 Tento příkaz zobrazí aktuální stav hry (aktuální číslo a kanál, ve kterém se počítá) a také aktuálně nastavená pravidla.
 
@@ -92,8 +110,7 @@ Tento příkaz zobrazí aktuální stav hry (aktuální číslo a kanál, ve kte
 ### Chování a interakce:
 
 * **Pravidla hry**: Uživatelé musí posílat zprávy obsahující pouze jedno číslo, které je o 1 vyšší než to poslední.
-* **Oznámení chyb**: Pokud uživatel poruší pravidlo, bot smaže jeho zprávu (pokud má na to oprávnění) a podle nastavených pravidel **restartuje hru** nebo pošle **upozornění**.
-* **Ne-číselné zprávy**: Pokud uživatel pošle zprávu, která není platným číslem, chování bota se řídí nastavením pro `non_number_action`.
+* **Oznámení chyb**: Pokud uživatel poruší pravidlo, bot zareaguje podle nastavených pravidel pro daný typ chyby.
 * **Automatické akce**: Všechny akce, které mají za následek smazání zprávy nebo resetování hry, se provedou automaticky.
 
 ---
