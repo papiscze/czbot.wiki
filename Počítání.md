@@ -1,6 +1,6 @@
-## 🎉 Modul Počítání
+# 🎉 Modul Počítání
 
-Modul **Počítání** umožňuje členům serveru zapojit se do jednoduché, ale zábavné hry, kde se střídají v psaní čísel v daném kanále. Cílem je dosáhnout co nejvyššího čísla. Tento modul je skvělým způsobem, jak podpořit aktivitu a interakci v komunitě.
+Modul **Počítání** je jednoduchá, ale zábavná hra, kde se členové serveru střídají v psaní čísel v daném kanále s cílem dosáhnout co nejvyššího čísla. Tento modul je skvělým způsobem, jak podpořit aktivitu a interakci v komunitě.
 
 ---
 
@@ -22,7 +22,7 @@ Aby modul **Počítání** fungoval bez problémů, ujistěte se, že váš bot 
 * **Přizpůsobitelné chybové akce**:
     * **Akce pro špatné číslo**: Můžete si vybrat, zda se po špatném čísle hra **restartuje** nebo se jen zobrazí **upozornění** a hra pokračuje.
     * **Akce pro dvojitý příspěvek**: Můžete si vybrat, zda se po příspěvku od stejného uživatele dvakrát za sebou hra **restartuje** nebo se zobrazí jen **upozornění**.
-    * **Akce pro ne-číselný příspěvek**: Můžete si vybrat, zda se hra po ne-číselné zprávě **restartuje**, zobrazí **upozornění** nebo se zpráva **ignoruje**.
+    * **Akce pro ne-číselný příspěvek**: Můžete si vybrat, zda se hra po ne-číselné zprávě **restartuje**, zobrazí **upozornění** nebo se zpráva **ignoruje**.
 * **Automatický restart**: Po každé chybě, kde je zvolena akce `reset`, se počítání automaticky restartuje od čísla **1**.
 * **Správa databáze**: Bot si automaticky pamatuje aktuální číslo, posledního uživatele a kanál pro každý server, aby hra pokračovala i po restartu bota.
 * **Zrušení hry**: Umožňuje trvale zrušit hru a vymazat veškerá data pro daný server.
@@ -49,7 +49,7 @@ Tento příkaz určí, ve kterém kanále bude probíhat počítací hra a jaká
     * `double_post_action` (volitelné): Akce při poslání dvou zpráv za sebou.
         * `reset`: Hra se restartuje.
         * `upozornění`: Hra pokračuje, ale s varováním.
-    * `non_number_action` (volitelné): Akce při napsání ne-číselné zprávy.
+    * `non_number_action` (volitelné): Akce při napsání ne-číselné zprávy.
         * `reset`: Hra se restartuje.
         * `upozornění`: Zobrazí se varování, ale hra pokračuje.
         * `ignorovat`: Zpráva se nechá, nic se nestane.
@@ -68,7 +68,7 @@ Tento příkaz umožňuje změnit pravidla hry, aniž by se resetovalo aktuáln�
         * `reset`, `upozornění`, `ignorovat`
     * `double_post_action` (volitelné): Akce při poslání dvou zpráv za sebou.
         * `reset`, `upozornění`
-    * `non_number_action` (volitelné): Akce při napsání ne-číselné zprávy.
+    * `non_number_action` (volitelné): Akce při napsání ne-číselné zprávy.
         * `reset`, `upozornění`, `ignorovat`
 
 * **Příklady:**
