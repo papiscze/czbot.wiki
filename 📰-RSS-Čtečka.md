@@ -53,6 +53,22 @@ Tento příkaz řekne botovi, jaký **RSS zdroj** má sledovat a do kterého **D
     ```
 * **Co se stane:** Bot přidá RSS zdroj do seznamu sledovaných a pokusí se okamžitě poslat nejnovější článek do určeného kanálu. Pokud se novinky objeví, uvidíte je v kanále `#novinky`.
 
+### 📝 Získání YouTube Channel ID pro odběr
+Pro odběr novinek z YouTube kanálu je potřeba získat jeho jedinečné **Channel ID** (formát `UC...`). Toto ID se liší od uživatelského jména nebo zkráceného názvu kanálu.
+
+1.  **Navštivte YouTube kanál:** Jděte na stránku YouTube kanálu, který chcete odebírat (např. `https://www.youtube.com/@nazevkanalu`).
+2.  **Zobrazte zdrojový kód (Ctrl+U):** Stiskněte klávesovou zkratku **Ctrl+U** (nebo pravé tlačítko myši a *Zobrazit zdrojový kód stránky*). Otevře se nová záložka s čistým kódem stránky.
+3.  **Vyhledejte ID (Ctrl+F):** V této nové záložce stiskněte **Ctrl+F** (Cmd+F na Macu) pro otevření vyhledávacího pole.
+4.  **Hledejte "channelId":** Do vyhledávacího pole zadejte `channelId` (s velkým 'I' uprostřed).
+5.  **Zkopírujte ID:** Měli byste najít řádek, který vypadá nějak takto: `"channelId":"UC..."`. Zkopírujte text, který je v uvozovkách, tedy celé to **`UC...` ID**.
+
+#### 🔗 Sestavení RSS odkazu pro YouTube
+Jakmile máte Channel ID (`UC...`), stačí ho vložit do následujícího univerzálního RSS formátu pro YouTube:
+
+`https://www.youtube.com/feeds/videos.xml?channel_id=[VAŠE_YOUTUBE_CHANNEL_ID]`
+
+Tuto sestavenou URL adresu pak použijete jako hodnotu pro parametr `rss_feed_url` v příkazu `/rss add`.
+
 ---
 
 ### 2. Úprava existujícího RSS zdroje: `/rss edit`
