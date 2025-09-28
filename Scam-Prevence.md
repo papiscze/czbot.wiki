@@ -65,6 +65,8 @@ Modul `ScamPrevention` používá interní seznam slov a názvů souborů, kter�
     * `sync your wallet`
     * `crypto airdrop`
     * `free nft`
+    * `discordapp.com/invite/GU5hWXZnjp`
+    * `а все`
 
 * **Podezřelé názvy souborů:**
     * `1.jpg`, `2.jpg`, `3.jpg`, `4.jpg`
@@ -74,6 +76,8 @@ Modul `ScamPrevention` používá interní seznam slov a názvů souborů, kter�
     * `discord-gift.rar`
     * `cracked-game.scr`
     * `free-game.bat`
+    * `asdasd.png`
+    * `asdasd.webp`
 
 **Máte návrh na nová slova nebo přílohy, které by se měly přidat?**
 
