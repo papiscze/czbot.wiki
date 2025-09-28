@@ -6,3 +6,5 @@
 * [Status stránka](https://papiscze.github.io/czbot/status)
 ***
 * [API moderátorských záznamů](https://rs422cznas.myds.me:5038/logs)
+***
+* [czbot roadmapa](https://github.com/users/papiscze/projects/9/views/1)
