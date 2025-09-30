@@ -26,6 +26,9 @@ Zobrazí seznam aktuálně blokovaných slov, názvů příloh a rolí, které m
 #### `/scamochrana vyjimka`
 Spravuje seznam rolí, které mají výjimku z automatické ochrany. Uživatelé s touto rolí nebudou umlčeni ani jim nebudou mazány zprávy.
 
+#### `/scamochrana status`
+Zobrazení statusu scam ochrany na serveru.
+
 **Parametry:**
 * **akce:** `pridat` nebo `odebrat` roli ze seznamu výjimek.
 * **role:** Označení role, pro kterou se má výjimka nastavit.
