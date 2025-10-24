@@ -51,7 +51,7 @@ Spustí stream z přímé audio adresy nebo z playlistu.
     * `url`: Přímý odkaz na audio stream (např. `.mp3`) **NEBO playlist** (např. **`.pls`**).
 * **Příklad:**
     ```
-    /stream play url:[https://90hit.ro/asculta.pls](https://90hit.ro/asculta.pls)
+    /stream play url:https://90hit.ro/asculta.pls
     ```
 * **Odpověď bota:** `📻 Spouštím stream na [URL] v kanálu [Název kanálu]...`
 
