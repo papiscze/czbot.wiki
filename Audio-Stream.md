@@ -68,10 +68,6 @@ Zastaví aktuální přehrávání a odpojí bota z hlasového kanálu.
     ```
     /stream stop
     ```
-* **Příklad:**
-    ```
-    /stream stop
-    ```
 * **Odpověď bota:** `Přehrávání zastaveno a opouštím hlasový kanál.`
 
 ***
