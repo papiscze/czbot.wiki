@@ -29,19 +29,6 @@ Aby modul `Audio` fungoval bez problémů, ujistěte se, že bot má na serveru 
 
 ***
 
-## 🧠 Jak modul funguje v pozadí?
-
-1.  **FFmpeg Konfigurace**: Bot používá specifickou binárku FFmpeg a přidává argumenty (`-reconnect 1`, `-analyzeduration 0`, `-probesize 32`) pro **řešení ticha a timeoutů** u živých streamů.
-2.  **Zpracování playlistů**:
-    * Když je zadána URL s koncovkou **`.pls`** nebo **`.m3u`**, bot použije modul `requests` ke stažení obsahu tohoto souboru.
-    * Poté parsuje soubor a **extrahujeme přímou streamovací URL** (např. `http://live.radio.cz:8000/stream`), která je následně předána FFmpeg.
-3.  **Validace URL a Blokace Videa (Klíčové)**:
-    * Po extrakci přímé URL (nebo pokud byla zadána přímo) bot kontroluje doménu na přítomnost blokovaných video platforem (např. `youtube.com`).
-    * **Důvod blokace**: Většina rádií používá generické URL bez koncovek (např. `.../stream`), takže pouhá kontrola koncovky URL by zablokovala legitimní rádio streamy. Explicitní blokování video domén je nutné.
-4.  **Hlasové spojení**: Bot se připojí do kanálu uživatele a spustí přehrávání pomocí `FFmpegOpusAudio`.
-
-***
-
 ## 🚀 Příkazy
 
 Všechny příkazy patří do skupiny `/stream`. Pro použití musíte být v **jakémkoli hlasovém kanálu**.
