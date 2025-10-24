@@ -28,21 +28,6 @@ Aby modul `Audio` fungoval bez problémů, ujistěte se, že bot má na serveru 
 
 ---
 
-## 🧠 Jak modul funguje v pozadí?
-
-1.  **FFmpeg Konfigurace**: Bot používá specifickou binárku FFmpeg a přidává argumenty (`-reconnect 1`, `-analyzeduration 0`, `-probesize 32`) pro **řešení ticha a timeoutů** u živých streamů.
-2.  **Zpracování playlistů**:
-    * Když je zadána URL s koncovkou **`.pls`** nebo **`.m3u`**, bot použije modul **`requests`** ke stažení obsahu tohoto souboru.
-    * Poté parsuje textový soubor a **extrahujeme přímou streamovací URL** (např. `http://live.radio.cz:8000/stream`).
-    * Teprve tato **přímá URL** je předána FFmpeg.
-3. **Validace URL a Blokace Videa (Klíčové)**:
-    * Po extrakci přímé URL (nebo pokud byla zadána přímo) bot **kontroluje doménu** na přítomnost blokovaných video platform (např. `youtube.com`).
-    * **Poznámka:** Pouze kontrola koncovky URL (např. zda nekončí na `.mp3`) není dostatečná, protože většina legitimních internetových rádií používá generické URL, které koncovku nemají (např. `.../stream`). **Explicitní blokování video domén** je proto nutné pro zajištění čistě audio streamování.
-4.  **Hlasové spojení (`discord.VoiceClient`)**: Bot se připojí do kanálu uživatele a spustí přehrávání pomocí objektu `FFmpegOpusAudio`, který integruje streamování s FFmpegem.
-5.  **Hlasitost**: Příkaz `/stream volume` přímo manipuluje s atributem `.volume` aktuálně běžícího audio zdroje (`vc.source.volume`), což umožňuje okamžitou změnu hlasitosti. 🔊
-
----
-
 ## 🚀 Jak používat modul?
 
 Modul používá skupinu příkazů `/stream`. Pro použití všech příkazů musíte být v **jakémkoli hlasovém kanálu**.
