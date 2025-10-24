@@ -14,6 +14,7 @@ Aby modul `Audio` fungoval bez problémů, ujistěte se, že bot má na serveru 
 
 **Omezení**:
 * Bot podporuje **pouze jeden aktivní stream na celou guildu (server)**. Další příkazy `/stream play` budou odmítnuty.
+* **Chování v prázdném kanále**: Bot **zůstane** v hlasovém kanále a bude pokračovat ve streamování, i když ho **všichni uživatelé opustí**. Streamování se zastaví pouze po explicitním použití příkazu **`/stream stop`** nebo při ručním odpojení bota.
 
 ***
 
@@ -25,6 +26,19 @@ Aby modul `Audio` fungoval bez problémů, ujistěte se, že bot má na serveru 
 * **Blokování videa**: URL adresy vedoucí na video platformy jako **YouTube** jsou **explicitně blokovány**. **Streamování videa není podporováno!** 🚫
 * **Dynamická hlasitost**: Umožňuje uživatelům nastavit hlasitost streamu v reálném čase.
 * **Lokalizace**: Všechny zprávy jsou plně lokalizovány (CZ/EN) pro lepší uživatelský zážitek.
+
+***
+
+## 🧠 Jak modul funguje v pozadí?
+
+1.  **FFmpeg Konfigurace**: Bot používá specifickou binárku FFmpeg a přidává argumenty (`-reconnect 1`, `-analyzeduration 0`, `-probesize 32`) pro **řešení ticha a timeoutů** u živých streamů.
+2.  **Zpracování playlistů**:
+    * Když je zadána URL s koncovkou **`.pls`** nebo **`.m3u`**, bot použije modul `requests` ke stažení obsahu tohoto souboru.
+    * Poté parsuje soubor a **extrahujeme přímou streamovací URL** (např. `http://live.radio.cz:8000/stream`), která je následně předána FFmpeg.
+3.  **Validace URL a Blokace Videa (Klíčové)**:
+    * Po extrakci přímé URL (nebo pokud byla zadána přímo) bot kontroluje doménu na přítomnost blokovaných video platforem (např. `youtube.com`).
+    * **Důvod blokace**: Většina rádií používá generické URL bez koncovek (např. `.../stream`), takže pouhá kontrola koncovky URL by zablokovala legitimní rádio streamy. Explicitní blokování video domén je nutné.
+4.  **Hlasové spojení**: Bot se připojí do kanálu uživatele a spustí přehrávání pomocí `FFmpegOpusAudio`.
 
 ***
 
@@ -52,7 +66,7 @@ Spustí stream z přímé audio adresy nebo z playlistu.
     * `url`: Přímý odkaz na audio stream (např. `.mp3`) **NEBO playlist** (např. **`.pls`**).
 * **Příklad:**
     ```
-    /stream play url:https://90hit.ro/asculta.pls
+    /stream play url:[https://90hit.ro/asculta.pls](https://90hit.ro/asculta.pls)
     ```
 * **Odpověď bota:** `📻 Spouštím stream na [URL] v kanálu [Název kanálu]...`
 
