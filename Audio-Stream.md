@@ -24,7 +24,7 @@ Aby modul `Audio` fungoval bez problémů, ujistěte se, že bot má na serveru 
 * **Extrakce přímé URL**: Automaticky stáhne obsah playlistu (`.pls`, `.m3u`), extrahuje skutečnou streamovací URL a tu předá FFmpeg. ✅
 * **Blokování videa**: URL adresy vedoucí na video platformy jako **YouTube** jsou **explicitně blokovány**. **Streamování videa není podporováno!** 🚫
 * **Dynamická hlasitost**: Umožňuje uživatelům nastavit hlasitost streamu v reálném čase.
-* **Lokalizace: Všechny zprávy jsou plně lokalizovány (CZ/EN) pro lepší uživatelský zážitek.
+* **Lokalizace**: Všechny zprávy jsou plně lokalizovány (CZ/EN) pro lepší uživatelský zážitek.
 
 ***
 
