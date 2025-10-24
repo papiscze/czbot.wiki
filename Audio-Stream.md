@@ -54,7 +54,7 @@ Tento příkaz připojí bota do vašeho kanálu a spustí stream z dané URL ad
     * `url`: Přímý odkaz na audio stream (např. `https://radio.mujserver.cz/stream.mp3`).
 * **Příklad:**
     ```
-    /stream play url:[https://icecast.vlnacz.cz/vlnacz-128.mp3](https://icecast.vlnacz.cz/vlnacz-128.mp3)
+    /stream play url:https://icecast.vlnacz.cz/vlnacz-128.mp3
     ```
 * **Odpověď bota:** `📻 Spouštím stream na [URL] v kanálu [Název kanálu]...`
 
