@@ -66,7 +66,7 @@ Spustí stream z přímé audio adresy nebo z playlistu.
     * `url`: Přímý odkaz na audio stream (např. `.mp3`) **NEBO playlist** (např. **`.pls`**).
 * **Příklad:**
     ```
-    /stream play url:[https://90hit.ro/asculta.pls](https://90hit.ro/asculta.pls)
+    /stream play url:https://radioabc.cz/stream.mp3
     ```
 * **Odpověď bota:** `📻 Spouštím stream na [URL] v kanálu [Název kanálu]...`
 
@@ -94,6 +94,7 @@ Nastaví hlasitost aktuálně běžícího streamu.
     ```
 * **Parametry:**
     * `volume`: Celé číslo od **0** (ticho) do **100** (maximální hlasitost).
+* **Důležitá poznámka**: Ne všechny streamovací zdroje (např. některé typy internetových rádií nebo streamů) podporují softwarovou úpravu hlasitosti. V takovém případě příkaz **nebude funkční** a je nutné upravit hlasitost manuálně v Discordu.
 * **Příklad:**
     ```
     /stream volume volume:50
