@@ -2,9 +2,9 @@
 
 Tento modul umožňuje botovi připojit se do hlasového kanálu a **streamovat hudbu, rádio nebo jakýkoli přímý audio odkaz (MP3, AAC, OGG)** přímo do vašeho Discord serveru. Používá robustní nástroj **FFmpeg** pro stabilní a spolehlivé streamování. 🎧
 
----
+***
 
-## ⚙️ Důležitá oprávnění bota pro správnou funkci
+## ⚙️ Důležitá oprávnění a omezení
 
 Aby modul `Audio` fungoval bez problémů, ujistěte se, že bot má na serveru následující **oprávnění**:
 
@@ -12,40 +12,47 @@ Aby modul `Audio` fungoval bez problémů, ujistěte se, že bot má na serveru 
 * **Mluvit** (`speak`): Bot musí mít možnost vysílat zvuk v hlasovém kanálu.
 * **Zobrazit kanály**: Bot potřebuje vidět hlasové kanály, aby se mohl připojit.
 
-**Důležité**: Kvůli omezením Discordu a knihovny `discord.py` **bot momentálně podporuje pouze jeden aktivní stream na celou guildu (server)**. Pokud je stream aktivní, další příkazy `/stream play` budou odmítnuty.
+**Omezení**:
+* Bot podporuje **pouze jeden aktivní stream na celou guildu (server)**. Další příkazy `/stream play` budou odmítnuty.
 
----
+***
 
 ## 💡 Co modul umí?
 
-* **Stabilní streamování**: Využívá FFmpeg s parametry optimalizovanými pro spolehlivé streamování rádií a online audio zdrojů.
-* **Rozšířená podpora odkazů**: Kromě přímých audio URL (jako **`.mp3`**, **`.aac`**, **`.ogg`**, **`.flac`**, **`.m3u8`**) automaticky zpracuje i **playlisty** (**`.pls`** a **`.m3u`**).
-* **Extrakce přímé URL**: Modul dokáže automaticky **stáhnout obsah playlistu** (`.pls`, `.m3u`), extrahovat skutečnou streamovací URL a tu pak předat FFmpeg. Tím se zajišťuje funkčnost rádií, které jinak nefungují. ✅
+* **Stabilní streamování**: Využívá FFmpeg s parametry optimalizovanými pro řešení ticha a timeoutů u živých streamů.
+* **Rozšířená podpora odkazů**: Zpracovává přímé audio URL a **playlisty** (**`.pls`**, **`.m3u`**).
+* **Extrakce přímé URL**: Automaticky stáhne obsah playlistu (`.pls`, `.m3u`), extrahuje skutečnou streamovací URL a tu předá FFmpeg. ✅
 * **Blokování videa**: URL adresy vedoucí na video platformy jako **YouTube** jsou **explicitně blokovány**. **Streamování videa není podporováno!** 🚫
-* **Kontrola streamu**: Umožňuje spustit a elegantně zastavit aktuálně běžící stream.
 * **Dynamická hlasitost**: Umožňuje uživatelům nastavit hlasitost streamu v reálném čase.
-* **Lokalizace**: Všechny zprávy jsou plně lokalizovány (CZ/EN) pro lepší uživatelský zážitek.
 
----
+***
 
-## 🚀 Jak používat modul?
+## 🚀 Příkazy
 
-Modul používá skupinu příkazů `/stream`. Pro použití všech příkazů musíte být v **jakémkoli hlasovém kanálu**.
+Všechny příkazy patří do skupiny `/stream`. Pro použití musíte být v **jakémkoli hlasovém kanálu**.
+
+### Seznam příkazů
+
+| Příkaz | Popis | Parametry |
+| :--- | :--- | :--- |
+| **`/stream play`** | Připojí se a spustí stream z dané URL. | `url` |
+| **`/stream stop`** | Zastaví přehrávání a opustí kanál. | Žádné |
+| **`/stream volume`** | Nastaví hlasitost streamu v %. | `volume` (0-100) |
 
 ### 1. Spuštění streamu: `/stream play`
 
-Tento příkaz připojí bota do vašeho kanálu a spustí stream z dané URL adresy.
+Spustí stream z přímé audio adresy nebo z playlistu.
 
-* **Použití:**
-    ```
-    /stream play url:<URL_adresa_streamu>
-    ```
+* **Syntaxe:**
+    ```
+    /stream play url:<URL_adresa_streamu>
+    ```
 * **Parametry:**
-    * `url`: Přímý odkaz na audio stream **NEBO playlist** (např. `.mp3` nebo **`.pls`**).
+    * `url`: Přímý odkaz na audio stream (např. `.mp3`) **NEBO playlist** (např. **`.pls`**).
 * **Příklad:**
-    ```
-    /stream play url:[https://90hit.ro/asculta.pls](https://90hit.ro/asculta.pls) 
-    ```
+    ```
+    /stream play url:[https://90hit.ro/asculta.pls](https://90hit.ro/asculta.pls)
+    ```
 * **Odpověď bota:** `📻 Spouštím stream na [URL] v kanálu [Název kanálu]...`
 
 ***
@@ -54,26 +61,26 @@ Tento příkaz připojí bota do vašeho kanálu a spustí stream z dané URL ad
 
 Zastaví aktuální přehrávání a odpojí bota z hlasového kanálu.
 
-* **Použití:**
-    ```
-    /stream stop
-    ```
+* **Syntaxe:**
+    ```
+    /stream stop
+    ```
 * **Odpověď bota:** `Přehrávání zastaveno a opouštím hlasový kanál.`
 
 ***
 
 ### 3. Nastavení hlasitosti: `/stream volume`
 
-Nastaví hlasitost aktuálně běžícího streamu v reálném čase.
+Nastaví hlasitost aktuálně běžícího streamu.
 
-* **Použití:**
-    ```
-    /stream volume volume:<číslo_0_až_100>
-    ```
+* **Syntaxe:**
+    ```
+    /stream volume volume:<číslo_0_až_100>
+    ```
 * **Parametry:**
-    * `volume`: Celé číslo od 0 (ticho) do 100 (maximální hlasitost).
+    * `volume`: Celé číslo od **0** (ticho) do **100** (maximální hlasitost).
 * **Příklad:**
-    ```
-    /stream volume volume:50
-    ```
-* **Odpověď bota (efemérní - vidí jen uživatel):** `🔊 Hlasitost nastavena na 50%.`
+    ```
+    /stream volume volume:50
+    ```
+* **Odpověď bota (efemérní):** `🔊 Hlasitost nastavena na 50%.`
