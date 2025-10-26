@@ -15,7 +15,6 @@ CrossBan funguje na principu **peer-to-peer federace** (server-to-server):
 3.  **Akce Partnera:** Všem těmto partnerům (např. **Server B** a **Server C**), kteří si nastavili **Tier 1 (Upozornění)**, je okamžitě odeslána notifikace.
 4.  **Auto-Ban:** Pokud má partner nastavený **Tier 2 (Auto-Ban)**, ban je proveden **automaticky** bez nutnosti zásahu moderátora.
 
-> 
 > **Klíčová transparentnost:** V notifikaci je vždy uvedeno, **KDO** (který server) ban inicioval a **PROČ**.
 
 ***
@@ -31,7 +30,7 @@ Tento příkaz určuje, **jakým způsobem bude Váš server reagovat** na cross
 | Příkaz | Hodnota | Reakce na Vašem serveru | Požadované kanály |
 | :--- | :--- | :--- | :--- |
 | `/crossban tier 0` | Vypnuto | **IGNOROVAT** všechny crossbany. Bot nebude reagovat ani notifikovat. (Výchozí stav) | Žádné |
-| `/crossban tier 1` | Upozornění | **NOTIFIKOVAT** moderátory a **zobrazit tlačítka** pro ruční schválení/ignorování. Pokud se zabanovaný uživatel připojí, je **kicknut** do doby, než moderátoři rozhodnou. | **Moderační kanál** (pomocí `mod_channel`) |
+| `/crossban tier 1` | Upozornění | **NOTIFIKOVAT** moderátory a **zobrazit tlačítka** pro ruční schválení/ignorování. | **Moderační kanál** (pomocí `mod_channel`) |
 | `/crossban tier 2` | Auto-Ban | **AUTOMATICKY BANUJEME** každého, kdo je na listu od partnera. Není potřeba zásah moderátora. | **Moderační kanál** (doporučeno pro log) |
 
 * **Příklad:** `/crossban tier 1 mod_channel:#mod-log`
@@ -82,13 +81,28 @@ Tento příkaz je srdcem celého systému. Spustí ban, zanese ho do globálníh
 
 ***
 
-## 👁️ Sledování a Reakce na Tieru 1
+## 👁️ Sledování a Reakce na Tieru 1 a 2
 
-Pokud máte nastavený **Tier 1 (Upozornění)** a obdržíte notifikaci o banu, zobrazí se ve Vašem Moderačním kanálu speciální zpráva s interaktivními tlačítky.
+Na Tieru 1 a 2 systém automaticky kontroluje příchozí uživatele na základě ban listu od Vašich partnerů. Chování systému závisí na úrovni, kterou jste si nastavili.
+
+### Tier 1: Upozornění a Manuální Rozhodnutí 🟢🔴
+
+Pokud máte nastavený **Tier 1 (Upozornění)** a obdržíte notifikaci o banu, zobrazí se ve Vašem Moderačním kanálu speciální zpráva s interaktivními tlačítky pro **okamžité rozhodnutí**.
 
 | Tlačítko | Akce | Důsledek pro Uživatelovu historii |
 | :--- | :--- | :--- |
 | **🟢 Schválit a zabanovat** | Okamžitě zabanuje uživatele na **Vašem serveru**. | Rozhodnutí je uloženo do DB jako **CONFIRMED**. Při budoucím joinu uživatele na Váš server dojde k **Auto-Banu**. |
 | **🔴 Ignorovat ban** | Nijak nereaguje. | Rozhodnutí je uloženo do DB jako **IGNORED**. Bot už nikdy nebude kontrolovat ani notifikovat o tomto konkrétním banu pro **Vaše servery**. |
 
-> **Důležité**: Rozhodnutí je **trvalé**. Pokud se rozhodnete ban ignorovat, Váš server už nikdy nebude upozorněn na stejného uživatele, i kdyby byl zabanován jiným partnerem.
+> **Důležité při joinu:** Pokud se uživatel, na kterého se vztahuje notifikace, pokusí připojit **předtím, než moderátoři stihnou rozhodnout**, bot ho **okamžitě kickne**. Tím zabráníte případné okamžité škodě (spam, trolling), dokud se neschválí ban.
+
+### Tier 2: Automatický Ban (Auto-Ban) 🤖
+
+Při nastavení **Tieru 2 (Auto-Ban)** systém provede akci bez nutnosti zásahu moderátora, čímž zajišťuje maximální ochranu.
+
+| Událost | Akce systému | Důsledek pro Uživatelovu historii |
+| :--- | :--- | :--- |
+| **Notifikace od partnera** | **Okamžitě zabanuje** uživatele na **Vašem serveru**. | Rozhodnutí je automaticky uloženo do DB jako **CONFIRMED**. |
+| **Připojení crossbanovaného uživatele** | **Okamžitě zabanuje** uživatele při vstupu (on\_member\_join). | Zajišťuje, že uživatel nemůže ani vstoupit. |
+
+> **Shrnutí Tieru 2:** Tento režim je vhodný pouze pro komunity, které **zcela důvěřují** svým partnerům a preferují rychlou ochranu před manuální kontrolou.
