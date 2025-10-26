@@ -1,6 +1,6 @@
-# 🛡️ CrossBan: Federální Systém Banování (Anti-Raid/Anti-Trolling)
+# 🛡️ CrossBan: Federativní Systém Banování (Anti-Raid/Anti-Trolling)
 
-Modul **CrossBan** transformuje banování uživatelů na vašem serveru z lokální akce na **federální rozhodnutí**. Cílem je zamezit trollům a raiderům v rychlém přeskakování mezi partnerskými servery a **zvýšit bezpečnost** celé sítě.
+Modul **CrossBan** transformuje banování uživatelů na vašem serveru z lokální akce na **federativní rozhodnutí**. Cílem je zamezit trollům a raiderům v rychlém přeskakování mezi partnerskými servery a **zvýšit bezpečnost** celé sítě.
 
 Systém je založen na **dobrovolném partnerství** mezi servery a **plné transparentnosti** o tom, kdo komu důvěřuje.
 
