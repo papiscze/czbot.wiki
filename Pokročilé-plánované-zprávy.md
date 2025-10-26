@@ -52,10 +52,10 @@ Typy plánování: **JEDNORÁZOVÉ**, **CRON**, **INTERVAL**.
 #### B. Naplánování zprávy pomocí CRON výrazu: `/planzpravu pridat_cron`
 
 Tento příkaz slouží k nastavení pokročilých plánů pro opakované zprávy pomocí CRON výrazů. Na rozdíl od jednorázové zprávy se tato úloha bude opakovat podle zadaného schématu, dokud ji ručně neodstraníte.
+* **Online pomůcka pro tvorbu příkazu**: [na tomto odkazu](https://papiscze.github.io/czbot/crongenerator.html)
 
 **⚠️ Upozornění:** V námi používaném APScheduleru platí, že **pondělí = 0**, úterý = 1, středa = 2, čtvrtek = 3, pátek = 4, sobota = 5, neděle = 6.  
 
-* **Online pomůcka pro tvorbu příkazu**: [na tomto odkazu](https://discord.com/channels/@me/1049389696872099840/1432089854757310705)
 * **Jak použít:** Napište do chatu `/planzpravu pridat_cron` a vyplňte pole:
     * `cron_vyraz`: Zadejte **CRON výraz** (např. `0 12 * * 2` pro středu).
     * `channel`: Vyberte **textový kanál**, kam má být zpráva odeslána.
