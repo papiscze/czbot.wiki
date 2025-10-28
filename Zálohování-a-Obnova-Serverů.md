@@ -43,6 +43,8 @@ Uložte aktuální stav rolí a kanálů serveru do šablony a získejte ověřo
 | **Žádný** | Příkaz nevyžaduje žádné parametry. | `/backup save` |
 
 > 🔑 **Důležité:** Po úspěšném uložení bot vygeneruje **jednorázový ověřovací kód** a zobrazí jej ve zprávě. Tento kód si **musíte uschovat**, pokud chcete zálohu použít na jiném Discord serveru.
+>
+> ⏳ **Omezení:** Příkaz lze použít pouze **jednou za 24 hodin** na server.
 
 ---
 
@@ -61,5 +63,5 @@ Obnovte strukturu serveru z dříve uložené šablony.
 >
 > 1.  **Obnova PŘIDÁVÁ, nemaže:** Příkaz **NEODSTRANÍ** stávající kanály a role. Místo toho **PŘIDÁ** všechny prvky ze šablony.
 > 2.  **Kontrola prázdného serveru:** Obnova provedená **bez kódu** (tedy na původním serveru) je možná, jen pokud server obsahuje **pouze základní prvky** (pár kanálů a rolí, které Discord vytvoří automaticky). Pokud server již obsahuje vlastní kanály a role, obnova se zablokuje, dokud server **ručně nevyčistíte**.
-> 3.  **Časový limit:** Kvůli bezpečnosti a ochraně API lze tento příkaz použít pouze **jednou za 24 hodin** na server, bez ohledu na to, zda použijete kód, či nikoli.
+> 3.  **Časový limit:** Příkaz lze použít pouze **jednou za 24 hodin** na server.
 > 4.  **Kód se spotřebuje:** Při úspěšné obnově na novém serveru se zadaný kód **zneplatní** a nelze jej znovu použít.
