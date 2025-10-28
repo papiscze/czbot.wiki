@@ -1,60 +1,60 @@
 # 💾 Zálohování a Obnova Serverů
 
-Tento modul (Cog) umožňuje administrátorům vytvořit **šablonu struktury** celého Discord serveru. Jde o klíčový nástroj pro rychlou obnovu nastavení serveru v případě narušení (raidu), chybné konfigurace nebo při potřebě duplikovat strukturu komunity.
+Tento modul (Cog) umožňuje administrátorům vytvořit **šablonu struktury** celého Discord serveru. Jde o klíčový nástroj pro rychlou obnovu nastavení serveru v případě narušení, chybné konfigurace, nebo při potřebě duplikovat strukturu komunity.
 
 ---
 
-## ⚙️ Důležitá oprávnění bota
+## 🔒 Klíčová oprávnění
 
-Pro správnou funkci musí mít bot na serveru maximální možná oprávnění. Doporučujeme mu udělit roli s oprávněním **Administrátor**, jelikož operace s kanály a rolemi jsou kritické. Minimální požadovaná oprávnění jsou:
-
-* **Zobrazit kanály** a **Číst zprávy**
-* **Spravovat role**: Pro uložení a vytvoření všech rolí.
-* **Spravovat kanály**: Pro uložení a vytvoření všech kanálů a kategorií.
-* **Používat příkazy aplikací**
+Pro správnou funkci musí mít bot na serveru maximální možná oprávnění. Doporučujeme mu udělit roli s oprávněním **Administrátor**.
 
 ---
 
-## 💡 Co umí modul?
+## 💡 Co zálohujeme a co ne?
 
-* **Záloha struktury**: Uloží detailní nastavení rolí, kanálů a kategorií serveru do JSON souboru na hostingu bota.
-* **Obnova struktury**: Obnoví server podle uložené šablony, což je ideální pro opravu po závažném narušení.
-* **Omezení Rate Limits**: Implementuje automatické pauzy (sleep) mezi vytvářením prvků, aby se zabránilo zablokování botem ze strany Discord API.
-* **Prevence zneužití**: Příkaz pro obnovu je časově omezen a lze jej použít pouze **jednou za 24 hodin**, což zaručuje, že administrátor neprovede neúmyslně duplicitní či destruktivní operace.
-* **Lokalizace**: Všechny zprávy jsou plně lokalizovány.
+### ✅ **Co záloha ZAHRNUJE (Struktura)**
+
+* **Role:** Názvy, barvy, oprávnění a nastavení všech rolí (kromě `@everyone`).
+* **Kanály a Kategorie:** Názvy, typy (textový, hlasový) a uspořádání všech kanálů a kategorií.
+
+### ❌ **Co záloha NEZAHRNUJE (Obsah)**
+
+* **Historie zpráv:** Chat se neukládá a neobnovuje.
+* **Členové:** Seznam členů serveru se neobnovuje. Obnovený server je na členy prázdný.
+* **Emoji:** Vlastní emoji nejsou součástí zálohy struktury.
+* **Ikona serveru:** Ikona není automaticky obnovena.
 
 ---
 
-## 🚀 Jak modul používat?
+## 🚀 Jak modul používat? (Pro Administrátory)
 
 Všechny příkazy jsou dostupné v rámci skupiny **`/backup`** a jsou určeny pouze pro uživatele s oprávněním **Administrátor**.
 
 ### 1. Vytvoření zálohy
 
-* **Uložení struktury serveru**: `/backup save`
-    * **Jak použít:** Napište `/backup save`.
-    * **Co se uloží:** Názvy, oprávnění, barvy a nastavení všech **rolí** (kromě `@everyone`). Názvy, typy (text/hlas), kategorie a pozice všech **kanálů a kategorií**.
-    * **Co se NEULOŽÍ:** Historie zpráv, seznam členů serveru (Membership), vlastní emoji, ikona serveru.
-* **Příklad:**
-    ```
-    /backup save
-    ```
+Uložte aktuální stav rolí a kanálů serveru do šablony.
 
-### 2. Obnova ze zálohy
+#### Příkaz: `/backup save`
 
-* **Obnovení struktury serveru**: `/backup restore`
-    * **Jak použít:** Napište `/backup restore`.
-    * **Upozornění:** Tento příkaz **NEODSTRANÍ** stávající kanály a role! Místo toho **PŘIDÁ** všechny prvky ze šablony. Pro čistou obnovu byste měli nejprve ručně smazat staré kanály a role.
-    * **Časový limit:** Příkaz lze použít pouze **1x za 24 hodin** na server, aby se zabránilo přetížení API a neúmyslným změnám.
-* **Příklad:**
-    ```
-    /backup restore
-    ```
+| Parametr | Popis | Příklad |
+| :--- | :--- | :--- |
+| **Žádný** | Příkaz nevyžaduje žádné parametry. | `/backup save` |
+
+> 💾 **Co se stane:** Bot uloží šablonu struktury na svůj hosting. Získáte potvrzení s cestou k záložnímu souboru (pro technické účely).
 
 ---
 
-### Jak to funguje? 🤖
+### 2. Obnova ze zálohy
 
-* **Ukládání dat**: Bot využívá Discord API k získání dat o rolích (včetně komplexních oprávnění, uložených jako velké číslo) a kanálech. Data jsou uložena v JSON souboru ve formátu `backup/servers/{guild_id}.json`.
-* **Obnova dat**: Během obnovy bot čte JSON soubor a postupně vytváří role a kanály.
-* **Prevence Rate Limits**: Po každé vytvořené roli a každém vytvořeném kanálu bot automaticky čeká **0.5 sekundy** (`asyncio.sleep(0.5)`) před odesláním dalšího požadavku na Discord. To je nezbytné pro zajištění plynulé a úspěšné operace, zejména na velkých serverech. ⚙️
+Obnovte strukturu serveru z dříve uložené šablony.
+
+#### Příkaz: `/backup restore`
+
+| Parametr | Popis | Příklad |
+| :--- | :--- | :--- |
+| **Žádný** | Příkaz spustí proces obnovy z poslední uložené šablony. | `/backup restore` |
+
+> ⚠️ **Důležité upozornění!**
+>
+> 1.  **Obnova přidává, nemaže:** Příkaz **NEODSTRANÍ** stávající kanály a role. Místo toho **PŘIDÁ** všechny prvky ze šablony. Pro **čistou** obnovu byste měli nejprve **ručně smazat** všechny kanály a role, které chcete nahradit.
+> 2.  **Časový limit:** Kvůli omezením Discord API lze tento příkaz použít pouze **jednou za 24 hodin** na server, což chrání server před neúmyslným přetížením.
