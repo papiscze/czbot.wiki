@@ -1,6 +1,6 @@
 # 🎉 Modul Minihry (Minigames)
 
-Modul **Minihry** sdružuje sadu jednoduchých, ale zábavných her navržených k podpoře aktivity a interakce mezi členy serveru. Od počítání čísel v řadě až po Slovní řetěz – tento modul je skvělý pro oživení komunity.
+Modul **Minihry** sdružuje sadu jednoduchých, ale zábavných her navržených k podpoře aktivity a interakce mezi členy serveru. Od počítání čísel v řadě až po Slovní fotbálek – tento modul je skvělý pro oživení komunity.
 
 ---
 
@@ -11,7 +11,7 @@ Aby modul **Minihry** fungoval bez problémů, ujistěte se, že váš bot má n
 * **Číst zprávy/Zobrazit kanály**: Bot potřebuje vidět kanály s aktivními hrami.
 * **Spravovat zprávy** (`manage_messages`): **Klíčové oprávnění pro Počítání!** Bot jej potřebuje k mazání chybných zpráv v rámci hry Počítání.
 * **Posílat zprávy**: Bot potřebuje odesílat zprávy (výsledky, upozornění, chyby).
-* **Používat externí emoji** / **Přidat reakce**: Pro reakce na zprávy (např. v Hádání čísel a Slovním řetězu).
+* **Používat externí emoji** / **Přidat reakce**: Pro reakce na zprávy (např. v Hádání čísel a Slovním fotbálku).
 * **Používat příkazy aplikací**: Aby bot mohl reagovat na `/slash` příkazy (např. `/hra` a `/pocitani`).
 
 ---
@@ -58,7 +58,7 @@ Správu hry Počítání zajišťuje skupina příkazů `/pocitani`. Tyto přík
 
 ## 🎮 Hra 2, 3 a 4: Rychlé hry
 
-Tyto hry se spravují pod jednou skupinou příkazů `/hra`. Můžou běžet **současně** s Počítáním, ale **Hádání čísel** a **Slovní řetěz** mohou mít na serveru aktivní **jen jednu instanci** (v jednom kanále).
+Tyto hry se spravují pod jednou skupinou příkazů `/hra`. Můžou běžet **současně** s Počítáním, ale **Hádání čísel** a **Slovní fotbal** mohou mít na serveru aktivní **jen jednu instanci** (v jednom kanále).
 
 ### Základní použití: `/hra [jméno_hry] [akce]`
 
@@ -66,7 +66,7 @@ Tyto hry se spravují pod jednou skupinou příkazů `/hra`. Můžou běžet **s
 | :--- | :--- |
 | **Kámen, Nůžky, Papír** (`/hra kamen`) | Hráč hraje proti botovi pomocí tlačítek. |
 | **Hádání čísel** (`/hra cislo`) | Hráč hádá tajné číslo v zadaném rozsahu. |
-| **Slovní řetěz** (`/hra retez`) | Perzistentní hra, kde hráči střídavě posílají slova, která začínají na poslední písmeno předchozího slova. |
+| **Slovní fotbal** (`/hra fotbal`) | Perzistentní hra, kde hráči střídavě posílají slova, která začínají na poslední písmeno předchozího slova. |
 
 ### 1. Kámen, Nůžky, Papír: `/hra kamen` 🪨📄✂️
 
@@ -84,13 +84,13 @@ Tato hra vyžaduje explicitní spuštění a zastavení. Probíhá v jednom konk
     * Zastaví hru a oznámí tajné číslo a počet pokusů.
 * **Mechanika:** Uživatelé v kanále píší čísla. Bot dává zpětnou vazbu (`🔼` - vyšší, `🔽` - nižší) a dynamicky zobrazuje aktuální rozmezí.
 
-### 3. Slovní řetěz: `/hra retez` 🐍
+### 3. Slovní fotbálek: `/hra fotbal` 🐍
 
 Perzistentní hra, která pokračuje i po restartu bota, dokud není explicitně zastavena. Spravovat (start/stop/reset) mohou jen uživatelé s oprávněním `Spravovat server`.
 
-* **Spuštění:** `/hra retez action:start` (Spustí hru v kanále, odkud byl příkaz zadán.)
-* **Resetování:** `/hra retez action:reset` (Smaže aktuální slovo a začíná se od nuly, ale hra zůstane aktivní v kanále.)
-* **Zastavení:** `/hra retez action:stop` (Ukončí hru a smaže data z databáze.)
+* **Spuštění:** `/hra fotbal action:start` (Spustí hru v kanále, odkud byl příkaz zadán.)
+* **Resetování:** `/hra fotbal action:reset` (Smaže aktuální slovo a začíná se od nuly, ale hra zůstane aktivní v kanále.)
+* **Zastavení:** `/hra fotbal action:stop` (Ukončí hru a smaže data z databáze.)
 * **Pravidla:** Hráč nemůže napsat dvě slova za sebou. Každé nové slovo musí začínat na poslední písmeno slova předchozího.
 
 ---
