@@ -91,7 +91,10 @@ Perzistentní hra, která pokračuje i po restartu bota, dokud není explicitně
 * **Spuštění:** `/hra fotbal action:start` (Spustí hru v kanále, odkud byl příkaz zadán.)
 * **Resetování:** `/hra fotbal action:reset` (Smaže aktuální slovo a začíná se od nuly, ale hra zůstane aktivní v kanále.)
 * **Zastavení:** `/hra fotbal action:stop` (Ukončí hru a smaže data z databáze.)
-* **Pravidla:** Hráč nemůže napsat dvě slova za sebou. Každé nové slovo musí začínat na poslední písmeno slova předchozího.
+* **Pravidla:**
+    * Hráč nemůže napsat dvě slova za sebou.
+    * Každé nové slovo musí začínat na poslední písmeno slova předchozího.
+    * **ČESKÁ PRAVIDLA (Fallback):** Pokud poslední slovo končí na **problematický český znak** (např. *á, é, í, ó, ú, ý, ů, ě, ť, ď, ň*), další slovo musí začínat **předposledním písmenem** z předchozího slova. Bot okamžitě po tahu problematickým slovem odešle informaci, jakým písmenem se má pokračovat.
 
 ---
 
