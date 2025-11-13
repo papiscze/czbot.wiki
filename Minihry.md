@@ -1,4 +1,4 @@
-## 🎉 Modul Minihry (Minigames)
+# 🎉 Modul Minihry (Minigames)
 
 Modul **Minihry** sdružuje sadu jednoduchých, ale zábavných her navržených k podpoře aktivity a interakce mezi členy serveru. Od počítání čísel v řadě až po Slovní fotbálek – tento modul je skvělý pro oživení komunity.
 
@@ -11,7 +11,7 @@ Aby modul **Minihry** fungoval bez problémů, ujistěte se, že váš bot má n
 * **Číst zprávy/Zobrazit kanály**: Bot potřebuje vidět kanály s aktivními hrami.
 * **Spravovat zprávy** (`manage_messages`): **Klíčové oprávnění pro Počítání!** Bot jej potřebuje k mazání chybných zpráv v rámci hry Počítání.
 * **Posílat zprávy**: Bot potřebuje odesílat zprávy (výsledky, upozornění, chyby).
-* **Používat externí emoji / Přidat reakce**: Pro reakce na zprávy (např. v Hádání čísel a Slovním fotbálku).
+* **Používat externí emoji** / **Přidat reakce**: Pro reakce na zprávy (např. v Hádání čísel a Slovním fotbálku).
 * **Používat příkazy aplikací**: Aby bot mohl reagovat na `/slash` příkazy (např. `/hra` a `/pocitani`).
 
 ---
@@ -31,29 +31,28 @@ Jednoduchá, ale návyková hra, kde se členové střídají v psaní čísel s
 
 ### 🚀 Jak používat Počítání?
 
-Správu hry Počítání zajišťuje skupina příkazů `/pocitani`. Tyto příkazy jsou omezeny na uživatele s oprávněním **Spravovat zprávy** (`manage_messages`).
+Správu hry Počítání zajišťuje skupina příkazů `/pocitani`. Tyto příkazy jsou omezeny na uživatele s oprávněním `Spravovat zprávy` (`manage_messages`).
 
-**Základní použití**: `/pocitani [podpříkaz]`
+#### Základní použití: `/pocitani [podpříkaz]`
 
 | Podpříkaz | Popis | Omezení |
 | :--- | :--- | :--- |
-| `/pocitani nastavit` | Určí kanál a nastaví pravidla pro novou hru. | `manage_messages` |
-| `/pocitani edit` | Změní pravidla hry (akce při chybách) bez resetování čísla. | `manage_messages` |
-| `/pocitani reset` | Okamžitě resetuje počítání zpět na číslo **1**. | `manage_messages` |
-| `/pocitani smazat` | Trvale ukončí hru na serveru a smaže data. | `manage_messages` |
-| `/pocitani info` | Zobrazí aktuální stav hry (číslo, kanál, pravidla). | Všichni |
+| **`/pocitani nastavit`** | Určí kanál a nastaví pravidla pro novou hru. | `manage_messages` |
+| **`/pocitani edit`** | Změní pravidla hry (akce při chybách) bez resetování čísla. | `manage_messages` |
+| **`/pocitani reset`** | Okamžitě resetuje počítání zpět na číslo **1**. | `manage_messages` |
+| **`/pocitani smazat`** | Trvale ukončí hru na serveru a smaže data. | `manage_messages` |
+| **`/pocitani info`** | Zobrazí aktuální stav hry (číslo, kanál, pravidla). | Všichni |
 
-**Podrobnější parametry pro Nastavení/Editaci**:
+#### Podrobnější parametry pro Nastavení/Editaci:
 
 | Parametr | Typ chyby | Dostupné akce | Doporučená volba |
 | :--- | :--- | :--- | :--- |
-| `wrong_number_action` | Špatné číslo (např. napsání 5 po 3) | `reset`, `upozornění`, `ignorovat` | `reset` |
-| `double_post_action` | Dvojitý příspěvek (dvakrát za sebou) | `reset`, `upozornění` | `reset` |
-| `non_number_action` | Ne-číselná zpráva (text, emoji) | `reset`, `upozornění`, `ignorovat` | `ignorovat` |
+| `wrong_number_action` | Špatné číslo (např. napsání 5 po 3) | `reset`, `upozornění`, `ignorovat` | **reset** |
+| `double_post_action` | Dvojitý příspěvek (dvakrát za sebou) | `reset`, `upozornění` | **reset** |
+| `non_number_action` | Ne-číselná zpráva (text, emoji) | `reset`, `upozornění`, `ignorovat` | **ignorovat** |
 
-**Příklad**:
-/pocitani nastavit channel:#pocitaci-kanal wrong_number_action:upozornění non_number_action:ignorovat
-
+**Příklad:**
+* `/pocitani nastavit channel:#pocitaci-kanal wrong_number_action:upozornění non_number_action:ignorovat`
 
 ---
 
@@ -61,7 +60,7 @@ Správu hry Počítání zajišťuje skupina příkazů `/pocitani`. Tyto přík
 
 Tyto hry se spravují pod jednou skupinou příkazů `/hra`. Můžou běžet **současně** s Počítáním, ale **Hádání čísel** a **Slovní fotbal** mohou mít na serveru aktivní **jen jednu instanci** (v jednom kanále).
 
-**Základní použití**: `/hra [jméno_hry] [akce]`
+### Základní použití: `/hra [jméno_hry] [akce]`
 
 | Hra | Popis |
 | :--- | :--- |
@@ -71,47 +70,29 @@ Tyto hry se spravují pod jednou skupinou příkazů `/hra`. Můžou běžet **s
 
 ### 1. Kámen, Nůžky, Papír: `/hra kamen` 🪨📄✂️
 
-**Použití**:
-/hra kamen
-
-**Mechanika**: Bot odešle embed s tlačítky. Hráč kliknutím vybere a bot okamžitě určí výsledek.
-**Pravidla**: Jednoduchá hra jeden na jednoho s botem.
+* **Použití:** `/hra kamen`
+* **Mechanika:** Bot odešle embed s tlačítky. Hráč kliknutím vybere a bot okamžitě určí výsledek.
+* **Pravidla:** Jednoduchá hra jeden na jednoho s botem.
 
 ### 2. Hádání čísel: `/hra cislo` 🔢
 
 Tato hra vyžaduje explicitní spuštění a zastavení. Probíhá v jednom konkrétním kanále.
 
-**Spuštění**:
-/hra cislo akce:start minimum:1 maximum:100
-
-(Volitelné) `minimum` a `maximum` definují hádací rozsah.
-
-**Zastavení**:
-/hra cislo akce:stop
-
-Zastaví hru a oznámí tajné číslo a počet pokusů.
-
-**Mechanika**: Uživatelé v kanále píší čísla. Bot dává zpětnou vazbu (`🔼` - vyšší, `🔽` - nižší) a dynamicky zobrazuje aktuální rozmezí.
+* **Spuštění:** `/hra cislo akce:start minimum:1 maximum:100`
+    * (Volitelné) `minimum` a `maximum` definují hádací rozsah.
+* **Zastavení:** `/hra cislo akce:stop`
+    * Zastaví hru a oznámí tajné číslo a počet pokusů.
+* **Mechanika:** Uživatelé v kanále píší čísla. Bot dává zpětnou vazbu (`🔼` - vyšší, `🔽` - nižší) a dynamicky zobrazuje aktuální rozmezí.
 
 ### 3. Slovní fotbálek: `/hra fotbal` 🐍
 
-Perzistentní hra, která pokračuje i po restartu bota, dokud není explicitně zastavena. Spravovat (start/stop/reset) mohou jen uživatelé s oprávněním **Spravovat server**.
+Perzistentní hra, která pokračuje i po restartu bota, dokud není explicitně zastavena. Spravovat (start/stop/reset) mohou jen uživatelé s oprávněním `Spravovat server`.
 
-**Spuštění**:
-/hra fotbal action:start
+* **Spuštění:** `/hra fotbal action:start` (Spustí hru v kanále, odkud byl příkaz zadán.)
+* **Resetování:** `/hra fotbal action:reset` (Smaže aktuální slovo a začíná se od nuly, ale hra zůstane aktivní v kanále.)
+* **Zastavení:** `/hra fotbal action:stop` (Ukončí hru a smaže data z databáze.)
+* **Pravidla:** Hráč nemůže napsat dvě slova za sebou. Každé nové slovo musí začínat na poslední písmeno slova předchozího.
 
-(Spustí hru v kanále, odkud byl příkaz zadán.)
-
-**Resetování**:
-/hra fotbal action:reset
-
-(Smaže aktuální slovo a začíná se od nuly, ale hra zůstane aktivní v kanále.)
-
-**Zastavení**:
-/hra fotbal action:stop
-
-(Ukončí hru a smaže data z databáze.)
-
-**Pravidla**: Hráč nemůže napsat dvě slova za sebou. Každé nové slovo musí začínat na poslední písmeno slova předchozího.
+---
 
 Šťastnou hru! 🎮
