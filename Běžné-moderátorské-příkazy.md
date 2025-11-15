@@ -45,17 +45,18 @@ Všechny moderační příkazy jsou určeny **pouze pro moderátory serveru**.
 Dočasně omezí schopnost uživatele komunikovat na serveru.
 
 * **Jak použít:**
-    ```
-    /mute user:<@uživatel> duration:<délka> reason:<důvod (volitelné)>
-    ```
+    ```
+    /mute user:<@uživatel> duration:<délka> reason:<důvod (volitelné)> log_to_db:<ano/ne (volitelné)>
+    ```
 * **Parametry:**
-    * `user`: Uživatel, kterého chcete umlčet.
-    * `duration`: Délka umlčení (např. `30m` pro 30 minut, `2h` pro 2 hodiny, `7d` pro 7 dní). Podporované jednotky jsou `m` (minuty), `h` (hodiny), `d` (dny).
-    * `reason` (volitelné): Důvod umlčení.
+    * `user`: Uživatel, kterého chcete umlčet.
+    * `duration`: Délka umlčení (např. `30m` pro 30 minut, `2h` pro 2 hodiny, `7d` pro 7 dní). Podporované jednotky jsou `m` (minuty), `h` (hodiny), `d` (dny).
+    * `reason` (volitelné): Důvod umlčení.
+    * **`log_to_db`** (volitelné): Zda má být akce **zaznamenána do databáze** (ModLog). Výchozí je **`True`** (Ano).
 * **Příklad:**
-    ```
-    /mute user:@JanNovak duration:2h reason:Spamování v #general
-    ```
+    ```
+    /mute user:@JanNovak duration:2h reason:Spamování v #general log_to_db:True
+    ```
 
 ### b. Skupina příkazů pro smazání zpráv: `/clear`
 Rychle a přesně smaže zprávy v kanále. Tato skupina příkazů umožňuje moderátorům vybrat, jakým způsobem chtějí zprávy smazat.
@@ -65,89 +66,94 @@ Všechny příkazy začínají prefixem `/clear`. Discord vám automaticky nabí
 
 #### Příkazy:
 
-1.  **`/clear pocet`**: Smaže zadaný počet nejnovějších zpráv.
-    * **Jak použít:**
-        ```
-        /clear pocet množství:<počet_zpráv>
-        ```
-    * **Parametry:**
-        * `množství`: Počet zpráv, které chcete smazat (číslo 1-100).
-    * **Příklad:**
-        ```
-        /clear pocet množství:50
-        ```
+1.  **`/clear pocet`**: Smaže zadaný počet nejnovějších zpráv.
+    * **Jak použít:**
+        ```
+        /clear pocet množství:<počet_zpráv>
+        ```
+    * **Parametry:**
+        * `množství`: Počet zpráv, které chcete smazat (číslo 1-100).
+    * **Příklad:**
+        ```
+        /clear pocet množství:50
+        ```
 
-2.  **`/clear od_zpravy`**: Smaže zprávy až do zadané zprávy (všechny novější).
-    * **Jak použít:**
-        ```
-        /clear od_zpravy id:<ID_zprávy>
-        ```
-    * **Parametry:**
-        * `id`: ID zprávy. Všechny zprávy, které byly odeslány po této zprávě, budou smazány.
-    * **Příklad:**
-        ```
-        /clear od_zpravy id:1405140734314545218
-        ```
+2.  **`/clear od_zpravy`**: Smaže zprávy až do zadané zprávy (všechny novější).
+    * **Jak použít:**
+        ```
+        /clear od_zpravy id:<ID_zprávy>
+        ```
+    * **Parametry:**
+        * `id`: ID zprávy. Všechny zprávy, které byly odeslány po této zprávě, budou smazány.
+    * **Příklad:**
+        ```
+        /clear od_zpravy id:1405140734314545218
+        ```
 
-3.  **`/clear uzivatel`**: Smaže zprávy od konkrétního uživatele.
-    * **Jak použít:**
-        ```
-        /clear uzivatel uživatel:<@uživatel> množství:<max_počet_prohledání>
-        ```
-    * **Parametry:**
-        * `uživatel`: Uživatel, jehož zprávy se mají smazat.
-        * `množství` (volitelné): Maximální počet zpráv, které se prohledají, aby se našly zprávy od daného uživatele (výchozí hodnota je 50).
-    * **Příklad:**
-        ```
-        /clear uzivatel uživatel:@JanNovak množství:200
-        ```
+3.  **`/clear uzivatel`**: Smaže zprávy od konkrétního uživatele.
+    * **Jak použít:**
+        ```
+        /clear uzivatel uživatel:<@uživatel> množství:<max_počet_prohledání>
+        ```
+    * **Parametry:**
+        * `uživatel`: Uživatel, jehož zprávy se mají smazat.
+        * `množství` (volitelné): Maximální počet zpráv, které se prohledají, aby se našly zprávy od daného uživatele (výchozí hodnota je 50).
+    * **Příklad:**
+        ```
+        /clear uzivatel uživatel:@JanNovak množství:200
+        ```
 
 ### c. Varování uživatele: `/warn`
 Upozorní uživatele a zaznamená varování.
 
 * **Jak použít:**
-    ```
-    /warn user:<@uživatel> reason:<důvod>
-    ```
+    ```
+    /warn user:<@uživatel> reason:<důvod> log_to_db:<ano/ne (volitelné)>
+    ```
 * **Parametry:**
-    * `user`: Uživatel, kterého chcete varovat.
-    * `reason`: Důvod varování.
+    * `user`: Uživatel, kterého chcete varovat.
+    * `reason`: Důvod varování.
+    * **`log_to_db`** (volitelné): Zda má být akce **zaznamenána do databáze** (ModLog). Výchozí je **`True`** (Ano).
+
 * **Příklad:**
-    ```
-    /warn user:@PetraDvorakova reason:Nevhodné chování
-    ```
+    ```
+    /warn user:@PetraDvorakova reason:Nevhodné chování log_to_db:False
+    ```
 
 ### d. Vyhození uživatele: `/kick`
 Odstraní uživatele ze serveru. Uživatel se může vrátit, pokud má pozvánku.
 
 * **Jak použít:**
-    ```
-    /kick member:<@uživatel> reason:<důvod (volitelné)> delete_messages_days:<počet dní (volitelné)>
-    ```
+    ```
+    /kick member:<@uživatel> reason:<důvod (volitelné)> delete_messages_days:<počet dní (volitelné)> log_to_db:<ano/ne (volitelné)>
+    ```
 * **Parametry:**
-    * `member`: Uživatel, kterého chcete vykopnout.
-    * `reason` (volitelné): Důvod vyhození.
-    * `delete_messages_days` (volitelné): Množství zpráv, které mají být smazány (0, 1, 2, 7 dní).
+    * `member`: Uživatel, kterého chcete vykopnout.
+    * `reason` (volitelné): Důvod vyhození.
+    * `delete_messages_days` (volitelné): Množství zpráv, které mají být smazány (0, 1, 2, 7 dní).
+    * **`log_to_db`** (volitelné): Zda má být akce **zaznamenána do databáze** (ModLog). Výchozí je **`True`** (Ano).
 * **Příklad:**
-    ```
-    /kick member:@MichalKadlec reason:Opakované porušování pravidel delete_messages_days:1
-    ```
+    ```
+    /kick member:@MichalKadlec reason:Opakované porušování pravidel delete_messages_days:1 log_to_db:True
+    ```
 
 ### e. Zabanování uživatele: `/ban`
 Trvale zabanuje uživatele ze serveru. Zabanovaný uživatel se nemůže vrátit.
 
 * **Jak použít:**
-    ```
-    /ban user:<@uživatel> reason:<důvod (volitelné)> delete_messages_days:<počet dní (volitelné)>
-    ```
+    ```
+    /ban user:<@uživatel> reason:<důvod (volitelné)> delete_messages_days:<počet dní (volitelné)> is_crossban:<ano/ne (volitelné)> log_to_db:<ano/ne (volitelné)>
+    ```
 * **Parametry:**
-    * `user`: Uživatel, kterého chcete zabanovat.
-    * `reason` (volitelné): Důvod zabanování.
-    * `delete_messages_days` (volitelné): Množství zpráv, které mají být smazány (0, 1, 2, 7 dní).
+    * `user`: Uživatel, kterého chcete zabanovat.
+    * `reason` (volitelné): Důvod zabanování.
+    * `delete_messages_days` (volitelné): Množství zpráv, které mají být smazány (0, 1, 2, 7 dní).
+    * `is_crossban` (volitelné): Nastavit také globální crossban (upozorní partnery)?
+    * **`log_to_db`** (volitelné): Zda má být akce **zaznamenána do databáze** (ModLog). Výchozí je **`True`** (Ano).
 * **Příklad:**
-    ```
-    /ban user:@EvaProchazkova reason:Těžké porušení TOS delete_messages_days:7
-    ```
+    ```
+    /ban user:@EvaProchazkova reason:Těžké porušení TOS delete_messages_days:7 is_crossban:True log_to_db:True
+    ```
 
 ### f. Zpomalení chatu `/slowmode`
 
@@ -157,23 +163,23 @@ Tento příkaz umožňuje **moderátorům** nastavit nebo vypnout pomalý režim
 
 * **Příkaz:** `/slowmode`
 * **Parametry:**
-    * `seconds` (povinné): Zadejte **počet sekund**, po které musí uživatelé počkat mezi odesíláním zpráv.
-        * Pro **vypnutí** pomalého režimu zadejte `0`.
-        * Discord limit je 6 hodin, takže hodnota musí být mezi `0` a `21600` sekundami.
+    * `seconds` (povinné): Zadejte **počet sekund**, po které musí uživatelé počkat mezi odesíláním zpráv.
+        * Pro **vypnutí** pomalého režimu zadejte `0`.
+        * Discord limit je 6 hodin, takže hodnota musí být mezi `0` a `21600` sekundami.
 
 #### Příklady:
 
 * **Nastavení pomalého režimu na 10 sekund:**
-    ```
-    /slowmode seconds:10
-    ```
-    (Uživatelé pak mohou posílat zprávy každých 10 sekund.)
+    ```
+    /slowmode seconds:10
+    ```
+    (Uživatelé pak mohou posílat zprávy každých 10 sekund.)
 
 * **Vypnutí pomalého režimu:**
-    ```
-    /slowmode seconds:0
-    ```
-    (Pomalý režim bude v kanále vypnut.)
+    ```
+    /slowmode seconds:0
+    ```
+    (Pomalý režim bude v kanále vypnut.)
 
 ---
 
@@ -188,38 +194,38 @@ Tato skupina příkazů umožňuje **moderátorům** nastavit, spravovat a zobra
 
 #### Příkazy:
 
-1.  **`/autoodpoved add`**: Přidá nebo aktualizuje automatickou odpověď na klíčové slovo.
-    * **Jak použít:**
-        ```
-        /autoodpoved add keyword:<klíčové_slovo> response:<odpověď_bota>
-        ```
-    * **Parametry:**
-        * `keyword`: **Klíčové slovo** (jedno slovo nebo fráze), na které bot reaguje pouze pokud je zpráva přesně toto slovo nebo fráze, bez dalších slov či uvozovek. Bot ignoruje zprávy, které obsahují klíčové slovo jako součást jiné věty.
-        * `response`: **Zpráva**, kterou bot odešle jako odpověď.
-    * **Příklad:**
-        ```
-        /autoodpoved add keyword:praha response:Hlavní město České republiky.
-        ```
-        (Pokud uživatel napíše "praha" nebo "PRAHA" nebo "miluji prahu", bot odpoví "Hlavní město České republiky.")
+1.  **`/autoodpoved add`**: Přidá nebo aktualizuje automatickou odpověď na klíčové slovo.
+    * **Jak použít:**
+        ```
+        /autoodpoved add keyword:<klíčové_slovo> response:<odpověď_bota>
+        ```
+    * **Parametry:**
+        * `keyword`: **Klíčové slovo** (jedno slovo nebo fráze), na které bot reaguje pouze pokud je zpráva přesně toto slovo nebo fráze, bez dalších slov či uvozovek. Bot ignoruje zprávy, které obsahují klíčové slovo jako součást jiné věty.
+        * `response`: **Zpráva**, kterou bot odešle jako odpověď.
+    * **Příklad:**
+        ```
+        /autoodpoved add keyword:praha response:Hlavní město České republiky.
+        ```
+        (Pokud uživatel napíše "praha" nebo "PRAHA" nebo "miluji prahu", bot odpoví "Hlavní město České republiky.")
 
-2.  **`/autoodpoved remove`**: Odebere existující automatickou odpověď.
-    * **Jak použít:**
-        ```
-        /autoodpoved remove keyword:<klíčové_slovo>
-        ```
-    * **Parametry:**
-        * `keyword`: **Klíčové slovo**, které chcete odebrat.
-    * **Příklad:**
-        ```
-        /autoodpoved remove keyword:praha
-        ```
+2.  **`/autoodpoved remove`**: Odebere existující automatickou odpověď.
+    * **Jak použít:**
+        ```
+        /autoodpoved remove keyword:<klíčové_slovo>
+        ```
+    * **Parametry:**
+        * `keyword`: **Klíčové slovo**, které chcete odebrat.
+    * **Příklad:**
+        ```
+        /autoodpoved remove keyword:praha
+        ```
 
-3.  **`/autoodpoved list`**: Zobrazí seznam všech nastavených automatických odpovědí na daném serveru.
-    * **Jak použít:**
-        ```
-        /autoodpoved list
-        ```
-    * **Co se stane:** Bot zobrazí embed se seznamem klíčových slov a jejich přiřazených odpovědí.
+3.  **`/autoodpoved list`**: Zobrazí seznam všech nastavených automatických odpovědí na daném serveru.
+    * **Jak použít:**
+        ```
+        /autoodpoved list
+        ```
+    * **Co se stane:** Bot zobrazí embed se seznamem klíčových slov a jejich přiřazených odpovědí.
 
 ---
 
@@ -259,37 +265,37 @@ Tato skupina příkazů umožňuje **moderátorům** nastavit dynamické hlasov�
 
 #### Příkazy:
 
-1.  **`/statistiky nastavit`**: Nastaví hlasový kanál, který bude zobrazovat vybranou statistiku.
-    * **Jak použít:**
-        ```
-        /statistiky nastavit channel:<hlasový_kanál> action:<typ_statistiky> role:<role (volitelné)>
-        ```
-    * **Parametry:**
-        * `channel`: **Hlasový kanál**, jehož název se bude dynamicky měnit.
-        * `action`: **Typ statistiky**, kterou chcete zobrazit. Můžete vybrat z možností:
-            * `Počet členů`: Zobrazí celkový počet členů na serveru.
-            * `Počet botů`: Zobrazí celkový počet botů na serveru.
-            * `Počet rolí`: Zobrazí celkový počet rolí na serveru.
-            * `Počet lidí s rolí`: Zobrazí počet uživatelů s konkrétní rolí. Pokud vyberete tuto možnost, musíte vyplnit i parametr `role`.
-        * `role` (volitelné): **Role**, jejíž počet členů se bude počítat. Tento parametr je povinný, pokud je `action` nastaveno na `Počet lidí s rolí`.
-    * **Příklady:**
-        ```
-        /statistiky nastavit channel:👥-počet-členů action:Počet členů
-        /statistiky nastavit channel:🤖-počet-botů action:Počet botů
-        /statistiky nastavit channel:🏷️-moderátoři action:Počet lidí s rolí role:Moderátor
-        ```
+1.  **`/statistiky nastavit`**: Nastaví hlasový kanál, který bude zobrazovat vybranou statistiku.
+    * **Jak použít:**
+        ```
+        /statistiky nastavit channel:<hlasový_kanál> action:<typ_statistiky> role:<role (volitelné)>
+        ```
+    * **Parametry:**
+        * `channel`: **Hlasový kanál**, jehož název se bude dynamicky měnit.
+        * `action`: **Typ statistiky**, kterou chcete zobrazit. Můžete vybrat z možností:
+            * `Počet členů`: Zobrazí celkový počet členů na serveru.
+            * `Počet botů`: Zobrazí celkový počet botů na serveru.
+            * `Počet rolí`: Zobrazí celkový počet rolí na serveru.
+            * `Počet lidí s rolí`: Zobrazí počet uživatelů s konkrétní rolí. Pokud vyberete tuto možnost, musíte vyplnit i parametr `role`.
+        * `role` (volitelné): **Role**, jejíž počet členů se bude počítat. Tento parametr je povinný, pokud je `action` nastaveno na `Počet lidí s rolí`.
+    * **Příklady:**
+        ```
+        /statistiky nastavit channel:👥-počet-členů action:Počet členů
+        /statistiky nastavit channel:🤖-počet-botů action:Počet botů
+        /statistiky nastavit channel:🏷️-moderátoři action:Počet lidí s rolí role:Moderátor
+        ```
 
-2.  **`/statistiky odstranit`**: Odstraní statistiku z daného hlasového kanálu. Kanál se vrátí do normálního stavu (bude odemčen a přestane se aktualizovat).
-    * **Jak použít:**
-        ```
-        /statistiky odstranit channel:<hlasový_kanál>
-        ```
-    * **Parametry:**
-        * `channel`: **Hlasový kanál**, ze kterého chcete statistiku odstranit.
-    * **Příklad:**
-        ```
-        /statistiky odstranit channel:👥-počet-členů
-        ```
+2.  **`/statistiky odstranit`**: Odstraní statistiku z daného hlasového kanálu. Kanál se vrátí do normálního stavu (bude odemčen a přestane se aktualizovat).
+    * **Jak použít:**
+        ```
+        /statistiky odstranit channel:<hlasový_kanál>
+        ```
+    * **Parametry:**
+        * `channel`: **Hlasový kanál**, ze kterého chcete statistiku odstranit.
+    * **Příklad:**
+        ```
+        /statistiky odstranit channel:👥-počet-členů
+        ```
 
 ---
 
@@ -316,13 +322,13 @@ Raid prevence monitoruje **rychlost připojování nových uživatelů** na serv
 
 Jakmile je raid detekován, bot automaticky provede následující kroky, aby ochránil váš server:
 
-1.  **Upozornění moderátorů**:
-    * Bot odešle **naléhavou zprávu s `@here` zmínkou** do kanálu, který je nastaven pro upozornění na raidy (pomocí příkazu `/raid setalertchannel`). Tato zpráva bude obsahovat embed s informacemi o detekovaném raidu a doporučenými akcemi.
-    * **Důležité**: Pro správné fungování upozornění musí být nastaven **kanál pro raid upozornění**. Pokud není, bot nemůže upozornění odeslat.
+1.  **Upozornění moderátorů**:
+    * Bot odešle **naléhavou zprávu s `@here` zmínkou** do kanálu, který je nastaven pro upozornění na raidy (pomocí příkazu `/raid setalertchannel`). Tato zpráva bude obsahovat embed s informacemi o detekovaném raidu a doporučenými akcemi.
+    * **Důležité**: Pro správné fungování upozornění musí být nastaven **kanál pro raid upozornění**. Pokud není, bot nemůže upozornění odeslat.
 
-2.  **Zvýšení verifikační úrovně serveru**:
-    * Bot okamžitě změní **úroveň ověřování serveru na "Nejvyšší" (Highest)**. To znamená, že noví uživatelé, kteří se chtějí připojit, budou muset mít ověřené telefonní číslo na svém Discord účtu. Tím se výrazně omezí nával spamovacích botů a nově vytvořených účtů.
-    * Bot poté odešle zprávu do kanálu pro raid upozornění (pokud je nastaven), že úroveň ověřování byla změněna.
+2.  **Zvýšení verifikační úrovně serveru**:
+    * Bot okamžitě změní **úroveň ověřování serveru na "Nejvyšší" (Highest)**. To znamená, že noví uživatelé, kteří se chtějí připojit, budou muset mít ověřené telefonní číslo na svém Discord účtu. Tím se výrazně omezí nával spamovacích botů a nově vytvořených účtů.
+    * Bot poté odešle zprávu do kanálu pro raid upozornění (pokud je nastaven), že úroveň ověřování byla změněna.
 
 ---
 
@@ -334,34 +340,34 @@ Příkazy pro správu raid prevence jsou určeny **pouze pro moderátory serveru
 Nastaví kanál, kam budou odesílána upozornění o detekovaných raidech.
 
 * **Jak použít:**
-    ```
-    /raid setalertchannel channel:<#kanál>
-    ```
+    ```
+    /raid setalertchannel channel:<#kanál>
+    ```
 * **Parametry:**
-    * `channel`: Textový kanál, který chcete nastavit pro upozornění na raidy.
+    * `channel`: Textový kanál, který chcete nastavit pro upozornění na raidy.
 * **Příklad:**
-    ```
-    /raid setalertchannel channel:#mod-log
-    ```
+    ```
+    /raid setalertchannel channel:#mod-log
+    ```
 
 ### b. Odstranění kanálu pro upozornění na raidy: `/raid removealertchannel`
 Odstraní nastavený kanál pro upozornění na raidy. Po odstranění nebudou žádná upozornění o raidech zasílána.
 
 * **Jak použít:**
-    ```
-    /raid removealertchannel
-    ```
+    ```
+    /raid removealertchannel
+    ```
 
 ### c. Resetování módu detekce raidu: `/raid resetmode`
 
 Pokud byl detekován raid a automatické akce byly spuštěny, bot přejde do stavu `raid_mode_active = True`. To zabrání opakovaným upozorněním na tentýž raid. Jakmile je situace pod kontrolou, **administrátor** musí tento mód ručně resetovat.
 
 * **Jak použít:**
-    ```
-    /raid resetmode
-    ```
+    ```
+    /raid resetmode
+    ```
 * **Co se stane:**
-    * Bot vynuluje interní sledování připojení a deaktivuje `raid_mode_active` flag.
-    * Umožní tak detekci budoucích raidů.
-    * **Důležité upozornění**: Tento příkaz **NEVRACÍ verifikační úroveň serveru** do původního stavu. Tu musí moderátoři nastavit zpět ručně přes nastavení serveru v Discordu, nebo pokud máte jiný příkaz pro správu verifikační úrovně.
+    * Bot vynuluje interní sledování připojení a deaktivuje `raid_mode_active` flag.
+    * Umožní tak detekci budoucích raidů.
+    * **Důležité upozornění**: Tento příkaz **NEVRACÍ verifikační úroveň serveru** do původního stavu. Tu musí moderátoři nastavit zpět ručně přes nastavení serveru v Discordu, nebo pokud máte jiný příkaz pro správu verifikační úrovně.
 * **Oprávnění:** Tento příkaz mohou použít **pouze uživatelé s oprávněním Administrátora**.
