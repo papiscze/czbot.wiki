@@ -46,15 +46,16 @@ Dočasně omezí schopnost uživatele komunikovat na serveru.
 
 * **Jak použít:**
     ```
-    /mute user:<@uživatel> duration:<délka> reason:<důvod (volitelné)>
+    /mute user:<@uživatel> duration:<délka> reason:<důvod (volitelné)> log_to_db:<ano/ne (volitelné)>
     ```
 * **Parametry:**
     * `user`: Uživatel, kterého chcete umlčet.
     * `duration`: Délka umlčení (např. `30m` pro 30 minut, `2h` pro 2 hodiny, `7d` pro 7 dní). Podporované jednotky jsou `m` (minuty), `h` (hodiny), `d` (dny).
+    * `log_to_db` (volitelné): Zda má být akce **zaznamenána do databáze** (ModLog). Výchozí je **`True`** (Ano).
     * `reason` (volitelné): Důvod umlčení.
 * **Příklad:**
     ```
-    /mute user:@JanNovak duration:2h reason:Spamování v #general
+    /mute user:@JanNovak duration:2h reason:Spamování v #general log_to_db:True
     ```
 
 ### b. Skupina příkazů pro smazání zpráv: `/clear`
@@ -97,6 +98,7 @@ Všechny příkazy začínají prefixem `/clear`. Discord vám automaticky nabí
     * **Parametry:**
         * `uživatel`: Uživatel, jehož zprávy se mají smazat.
         * `množství` (volitelné): Maximální počet zpráv, které se prohledají, aby se našly zprávy od daného uživatele (výchozí hodnota je 50).
+        * `log_to_db` (volitelné): Zda má být akce **zaznamenána do databáze** (ModLog). Výchozí je **`True`** (Ano).
     * **Příklad:**
         ```
         /clear uzivatel uživatel:@JanNovak množství:200
@@ -107,14 +109,15 @@ Upozorní uživatele a zaznamená varování.
 
 * **Jak použít:**
     ```
-    /warn user:<@uživatel> reason:<důvod>
+    /warn user:<@uživatel> reason:<důvod> log_to_db:<ano/ne (volitelné)>
     ```
 * **Parametry:**
     * `user`: Uživatel, kterého chcete varovat.
     * `reason`: Důvod varování.
+    * `log_to_db` (volitelné): Zda má být akce **zaznamenána do databáze** (ModLog). Výchozí je **`True`** (Ano).
 * **Příklad:**
     ```
-    /warn user:@PetraDvorakova reason:Nevhodné chování
+    /warn user:@PetraDvorakova reason:Nevhodné chování log_to_db:False
     ```
 
 ### d. Vyhození uživatele: `/kick`
@@ -122,15 +125,16 @@ Odstraní uživatele ze serveru. Uživatel se může vrátit, pokud má pozvánk
 
 * **Jak použít:**
     ```
-    /kick member:<@uživatel> reason:<důvod (volitelné)> delete_messages_days:<počet dní (volitelné)>
+    /kick member:<@uživatel> reason:<důvod (volitelné)> delete_messages_days:<počet dní (volitelné)> log_to_db:<ano/ne (volitelné)>
     ```
 * **Parametry:**
     * `member`: Uživatel, kterého chcete vykopnout.
     * `reason` (volitelné): Důvod vyhození.
     * `delete_messages_days` (volitelné): Množství zpráv, které mají být smazány (0, 1, 2, 7 dní).
+    * `log_to_db` (volitelné): Zda má být akce **zaznamenána do databáze** (ModLog). Výchozí je **`True`** (Ano).
 * **Příklad:**
     ```
-    /kick member:@MichalKadlec reason:Opakované porušování pravidel delete_messages_days:1
+    /kick member:@MichalKadlec reason:Opakované porušování pravidel delete_messages_days:1 log_to_db:True
     ```
 
 ### e. Zabanování uživatele: `/ban`
@@ -138,15 +142,17 @@ Trvale zabanuje uživatele ze serveru. Zabanovaný uživatel se nemůže vrátit
 
 * **Jak použít:**
     ```
-    /ban user:<@uživatel> reason:<důvod (volitelné)> delete_messages_days:<počet dní (volitelné)>
+    /ban user:<@uživatel> reason:<důvod (volitelné)> delete_messages_days:<počet dní (volitelné)> is_crossban:<ano/ne (volitelné)> log_to_db:<ano/ne (volitelné)>
     ```
 * **Parametry:**
     * `user`: Uživatel, kterého chcete zabanovat.
     * `reason` (volitelné): Důvod zabanování.
     * `delete_messages_days` (volitelné): Množství zpráv, které mají být smazány (0, 1, 2, 7 dní).
+    * `is_crossban` (volitelné): Nastavit také globální crossban (upozorní partnery)?
+    * `log_to_db` (volitelné): Zda má být akce **zaznamenána do databáze** (ModLog). Výchozí je **`True`** (Ano).
 * **Příklad:**
     ```
-    /ban user:@EvaProchazkova reason:Těžké porušení TOS delete_messages_days:7
+    /ban user:@EvaProchazkova reason:Těžké porušení TOS delete_messages_days:7 is_crossban:True log_to_db:True
     ```
 
 ### f. Zpomalení chatu `/slowmode`
