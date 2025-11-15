@@ -51,8 +51,8 @@ Dočasně omezí schopnost uživatele komunikovat na serveru.
 * **Parametry:**
     * `user`: Uživatel, kterého chcete umlčet.
     * `duration`: Délka umlčení (např. `30m` pro 30 minut, `2h` pro 2 hodiny, `7d` pro 7 dní). Podporované jednotky jsou `m` (minuty), `h` (hodiny), `d` (dny).
-    * `log_to_db` (volitelné): Zda má být akce **zaznamenána do databáze** (ModLog). Výchozí je **`True`** (Ano).
     * `reason` (volitelné): Důvod umlčení.
+    * `log_to_db` (volitelné): Zda má být akce **zaznamenána do databáze** (ModLog). Výchozí je **`True`** (Ano).
 * **Příklad:**
     ```
     /mute user:@JanNovak duration:2h reason:Spamování v #general log_to_db:True
