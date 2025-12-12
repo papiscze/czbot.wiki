@@ -26,6 +26,7 @@ Aby modul `Audio` fungoval bez problémů, ujistěte se, že bot má na serveru 
 * **Blokování videa**: URL adresy vedoucí na video platformy jako **YouTube** jsou **explicitně blokovány**. **Streamování videa není podporováno!** 🚫
 * **Dynamická hlasitost**: Umožňuje uživatelům nastavit hlasitost streamu v reálném čase.
 * **Lokalizace**: Všechny zprávy jsou plně lokalizovány (CZ/EN) pro lepší uživatelský zážitek.
+* **Vyhledavač**: Integrovaný vyhledavač rádií dle zadaného názvu.
 
 ***
 
@@ -40,6 +41,7 @@ Všechny příkazy patří do skupiny `/stream`. Pro použití musíte být v **
 | **`/stream play`** | Připojí se a spustí stream z dané URL. | `url` |
 | **`/stream stop`** | Zastaví přehrávání a opustí kanál. | Žádné |
 | **`/stream volume`** | Nastaví hlasitost streamu v %. | `volume` (0-100) |
+| **`/stream search`** | Vyhledání rádia dle zadaného názvu. | `název` |
 
 ### 1. Spuštění streamu: `/stream play`
 
@@ -87,3 +89,14 @@ Nastaví hlasitost aktuálně běžícího streamu.
     /stream volume volume:50
     ```
 * **Odpověď bota (efemérní):** `🔊 Hlasitost nastavena na 50%.`
+
+### 4. Vyhledání streamu dle názvu: `/stream search`
+
+Podle zadaného názvu vyhledá přes API název a URL streamu rádia, po výběru stanice dojde ke spuštění streamu.
+
+* **Syntaxe:**
+    ```
+    /stream search
+    ```
+
+***
