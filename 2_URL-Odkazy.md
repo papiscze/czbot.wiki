@@ -5,7 +5,7 @@
 ***
 * [Cron generátor](https://papiscze.github.io/czbot/crongenerator.html)
 * [Embed generátor](https://papiscze.github.io/czbot/embedgenerator.html)
-* [Status stránka](https://papiscze.github.io/czbot/status)
+* [Status stránka](https://papiscze.github.io/czbot/stats.html)
 ***
 * [API moderátorských záznamů](https://rs422cznas.myds.me:5038/logs)
 * [Github - Diskuze, Návrhy](https://github.com/papiscze/czbot/discussions)
