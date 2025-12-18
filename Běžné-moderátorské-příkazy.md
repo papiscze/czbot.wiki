@@ -120,6 +120,21 @@ Upozorní uživatele a zaznamená varování.
     /warn user:@PetraDvorakova reason:Nevhodné chování log_to_db:False
     ```
 
+### c1. Historie trestů: `/warns`
+Zobrazí seznam trestů (varování, kicky, bany) uživatele z databáze.
+
+* **Jak použít:**
+    ```
+    /warns user:<@uživatel> scope:<rozsah (volitelné)>
+    ```
+* **Parametry:**
+    * `user`: Uživatel, jehož historii chcete prověřit.
+    * `scope` (volitelné): Rozsah hledání záznamů. Možnosti: **Pouze tento server** nebo **Všechny servery (globální)**. Výchozí je hledání pouze na aktuálním serveru.
+* **Příklad:**
+    ```
+    /warns user:@PetraDvorakova scope:Všechny servery (globální)
+    ```
+
 ### d. Vyhození uživatele: `/kick`
 Odstraní uživatele ze serveru. Uživatel se může vrátit, pokud má pozvánku.
 
