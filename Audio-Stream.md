@@ -100,3 +100,14 @@ Podle zadaného názvu vyhledá přes API název a URL streamu rádia, po výbě
     ```
 
 ***
+
+### 5. Zobrazení aktuálně hrané skladby: `/stream np`
+
+Pokud daný audiostream posílá metadata, bot v soukromé odpovědi zobrazí uživateli, která skladba nyní hraje.
+
+* **Syntaxe:**
+    ```
+    /stream np
+    ```
+
+***
