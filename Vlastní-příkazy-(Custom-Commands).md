@@ -61,6 +61,14 @@ Umožňuje rychle smazat nepotřebný příkaz přímo z chatu.
 * **Použití:** `/command delete nazev:<název_příkazu>`
 * **Příklad:** `/command delete nazev:test`
 
+#### c. Přidání/Úprava příkazu: `/command add`
+Umožňuje vytvořit nový příkaz nebo změnit odpověď u stávajícího přímo z Discordu.
+
+* **Použití:** `/command add nazev:<název> odpoved:<text_reakce>`
+* **Parametry:**
+    * `nazev`: Slovo, na které má bot reagovat (bez vykřičníku).
+    * `odpoved`: Text, který bot vypíše.
+* **Příklad:** `/command add nazev:pravidla odpoved:Pravidla najdeš v kanálu #info.`
 ---
 
 ### 2. Správa přes Webový Dashboard (Doporučeno)
