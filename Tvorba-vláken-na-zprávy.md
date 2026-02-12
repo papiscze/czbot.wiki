@@ -1,145 +1,88 @@
 # 💬 Vlákna a Moderace kanálů
 
-Tento modul nabízí pokročilé nástroje pro správu diskusí na vašem serveru pomocí **vláken (threads)**. Má dvě hlavní funkce:
+Tento modul nabízí pokročilé nástroje pro správu diskusí na vašem serveru pomocí **vláken (threads)** a automatických interakcí. Má tři hlavní funkce:
 1.  **Automatické vytváření vláken k textovým zprávám**, s možností nastavení úvodního textu.
 2.  **Automatické vytváření vláken k fotkám a médiím**, s moderací obsahu, která zajišťuje, že se v daném kanále publikují pouze obrázky, videa nebo odkazy na média, a diskuze probíhá výhradně ve vláknech.
+3.  **Automatické reakce**, které umožňují botovi okamžitě reagovat na zprávy v kanálu vybranými emoji.
 
 ---
 
 ## ⚙️ Důležitá oprávnění bota pro správnou funkci
 
-Aby mohla funkce vláken správně fungovat, potřebuje bot na vašem Discord serveru určitá **oprávnění**. Ujistěte se, že bot má následující oprávnění v kanálech, kde ho chcete používat:
+Aby mohla funkce vláken a reakcí správně fungovat, potřebuje bot na vašem Discord serveru určitá **oprávnění**. Ujistěte se, že bot má následující oprávnění v kanálech, kde ho chcete používat:
 
 * **Číst zprávy/Zobrazit kanály**: Aby bot mohl detekovat nové zprávy.
-* **Posílat zprávy**: Aby bot mohl odeslat úvodní zprávu do vlákna (u textových zpráv) a varovné zprávy (u vláken k fotkám/médiím).
-* **Spravovat vlákna**: Toto je **klíčové oprávnění** pro obě funkce. Bez něj bot nemůže vytvářet, spravovat ani archivovat vlákna.
-* **Spravovat zprávy**: Pro funkci "Vlákna k fotkám a médiím" je toto oprávnění nezbytné, aby bot mohl mazat zprávy, které neodpovídají nastaveným pravidlům (textové zprávy bez příloh/odkazů).
+* **Posílat zprávy**: Aby bot mohl odeslat úvodní zprávu do vlákna a varovné zprávy.
+* **Spravovat vlákna**: Toto je **klíčové oprávnění**. Bez něj bot nemůže vytvářet ani spravovat vlákna.
+* **Spravovat zprávy**: Nezbytné pro mazání zpráv, které neodpovídají pravidlům (textové zprávy bez médií).
+* **Přidávat reakce**: Nutné pro funkci automatických reakcí.
 * **Číst historii zpráv**: Aby bot mohl načíst zprávy a zkontrolovat jejich obsah.
-* **Používat příkazy aplikací**: Aby bot mohl reagovat na `/slash` příkazy (jako jsou ty níže).
+* **Používat příkazy aplikací**: Aby bot mohl reagovat na `/slash` příkazy.
 
 ---
 
-## 💡 Co umí modul vláken?
+## 💡 Co umí modul vláken a reakcí?
 
 ### Funkce pro textové zprávy (s úvodním textem)
-
 * **Automatické vytváření vláken**: Ke každé nové zprávě v nastaveném kanálu bot automaticky vytvoří vlákno.
 * **Vlastní úvodní zpráva**: Můžete definovat text, který bot automaticky vloží jako první zprávu do každého nově vytvořeného vlákna.
-* **Dynamický název vlákna**: Název vlákna automaticky obsahuje jméno autora původní zprávy pro lepší přehlednost (např. `Vlákno uživatele [jméno autora]`).
 
 ### Funkce pro fotky a média (s moderací obsahu)
+* **Automatické vytváření vláken k médiím**: Bot vytvoří vlákno pod zprávami s přílohami nebo odkazy (YouTube, Twitch, Instagram, TikTok).
+* **Moderace kanálu**: Jsou povoleny pouze zprávy s médii. Ostatní textové zprávy jsou smazány, **pokud autor nemá přidělenou roli s výjimkou**.
+* **Výjimky pro role**: Můžete nastavit role (např. moderátoři), kterým bot texty mazat nebude.
+* **Volitelná tvorba vláken**: Můžete se rozhodnout, zda chcete u médií jen mazat text, nebo i tvořit vlákna (příkaz `/vlakna setthreads`).
 
-* **Automatické vytváření vláken k médiím**: Bot vytvoří vlákno pod zprávami, které obsahují **obrázky, videa (přílohy)** nebo **odkazy na podporované mediální platformy** (YouTube, Twitch, Instagram, TikTok).
-* **Moderace kanálu**: V nastavených kanálech jsou povoleny **pouze zprávy s přílohami (fotky, videa) nebo mediálními odkazy**. Všechny ostatní textové zprávy jsou automaticky smazány a autor je upozorněn, aby pro diskuzi použil vlákno.
-* **Vlákno pro diskuzi**: Vytvořená vlákna slouží jako místo pro diskuzi k danému mediálnímu obsahu, udržují hlavní kanál čistý a přehledný.
-* **Dynamický název vlákna**: Název vlákna je generován podle typu obsahu a autora (např. `Diskuze k příspěvku od [jméno autora]` nebo `Diskuze k odkazu [jméno autora]`).
+### Funkce automatických reakcí
+* **Okamžitá interakce**: Bot na každou zprávu v kanálu přidá nastavená emoji.
+* **Chybová hlášení**: Pokud bot nemá v kanálu práva na reakce, automaticky o tom pošle zprávu do vašeho logovacího kanálu.
 
 ---
 
-## 🚀 Jak používat modul vláken?
+## 🚀 Jak používat modul?
 
-Všechny příkazy pro správu vláken jsou určeny **pouze pro moderátory serveru**. Tím je zajištěno, že jen oprávnění lidé mohou spravovat tato nastavení.
+Všechny příkazy pro správu jsou určeny **pouze pro moderátory serveru**.
 
 ### 1. Nastavení vláken k textovým zprávám
 
-Tato sada příkazů slouží k automatickému vytváření vláken pod **každou** zprávou v kanálu a vkládání úvodního textu.
+* **Aktivace a text**: `/vlaknatext add channel:<#kanál> text:<váš text>`
+    * Pro nový řádek použijte `\n`.
+* **Seznam**: `/vlakna textlist` - Vypíše kanály s aktivním textovým vláknem.
+* **Odebrání**: `/vlakna textremove channel:<#kanál>`
 
-#### a. Nastavení úvodního textu pro vlákna: `/vlaknatext add`
+### 2. Nastavení vláken k fotkám a médiím
 
-Tento příkaz aktivuje automatické vytváření vláken pod každou novou zprávou v daném kanálu a nastaví úvodní zprávu pro tato vlákna.
+* **Aktivace moderace**: `/vlakna add channel:<#kanál> tvorba_vlakna:True/False`
+    * Parametr `tvorba_vlakna` určuje, zda se pod každou fotkou založí vlákno.
+* **Nastavení výjimek**: `/vlakna role akce:Pridat/Odebrat channel:<#kanál> role:@role`
+    * Umožní vybraným rolím psát textové zprávy bez smazání.
+* **Změna chování vláken**: `/vlakna setthreads channel:<#kanál> povolit_tvorbu:True/False`
+    * Změní nastavení tvorby vláken u již existující moderace.
+* **Seznam**: `/vlakna list` - Ukáže moderované kanály, stav vláken a seznam rolí s výjimkou.
+* **Odebrání**: `/vlakna remove channel:<#kanál>`
 
-* **Jak použít:** Napište do chatu `/vlaknatext add` a Discord vám nabídne pole k vyplnění:
-    * `channel`: Vyberte **textový kanál**, ve kterém chcete aktivovat automatické vytváření vláken.
-    * `text`: Zadejte **text zprávy**, který bot odešle jako první zprávu do nového vlákna.
-        * Pro **nový řádek** v textu použijte `\n`. Například: `Toto je první řádek.\nToto je druhý řádek.`
+### 3. Nastavení automatických reakcí
 
-* **Příklad:**
-    ```
-    /vlaknatext add channel:#návrhy text:Děkujeme za váš nápad! Prosím, rozveďte ho v tomto vlákně.
-    ```
-* **Co se stane:** Bot potvrdí, že text pro vlákna byl nastaven. Od této chvíle budou pod každou novou zprávou v `#návrhy` automaticky vznikat vlákna s touto úvodní zprávou.
-    * **Důležité:** Pokud je pro kanál již nastaven text, musíte ho nejprve odebrat pomocí `/vlaknatextremove`, než budete moci nastavit nový.
-
-#### b. Výpis kanálů s nastaveným textem pro vlákna: `/vlakna textlist`
-
-Tento příkaz vám ukáže seznam všech kanálů, pro které je aktivováno automatické vytváření vláken s úvodním textem.
-
-* **Jak použít:** Jednoduše napište do chatu:
-    ```
-    /vlakna textlist
-    ```
-* **Co se stane:** Bot vypíše všechny kanály s nastaveným textem pro vlákna a zobrazí i samotný text. Pokud nejsou žádné kanály nastaveny, bot vás na to upozorní.
-
-#### c. Odebrání nastaveného textu pro vlákna: `/vlakna textremove`
-
-Použijte tento příkaz, pokud už nechcete, aby bot automaticky vytvářel vlákna s úvodní zprávou v daném kanálu.
-
-* **Jak použít:** Napište do chatu `/vlakna textremove` a zadejte:
-    * `channel`: Vyberte **textový kanál**, ze kterého chcete automatické vytváření vláken odebrat.
-
-* **Příklad:**
-    ```
-    /vlakna textremove channel:#návrhy
-    ```
-* **Co se stane:** Bot potvrdí, že nastavený text a tím i automatické vytváření vláken byly z kanálu odstraněny.
+* **Přidání reakce**: `/reakce add channel:<#kanál> emoji:<emoji>`
+    * Bot začne na každou zprávu v kanálu přidávat toto emoji.
+* **Seznam reakcí**: `/reakce list` - Přehled všech nastavených reakcí na serveru.
+* **Odebrání**: `/reakce remove channel:<#kanál> emoji:<emoji>`
 
 ---
 
-### 2. Nastavení vláken k fotkám a médiím (s moderací obsahu)
+### Jak to funguje v praxi?
 
-Tato sada příkazů slouží k automatickému vytváření vláken pod zprávami s obrázky/videy/odkazy a zároveň moderuje kanál tak, aby v něm byla povolena pouze média.
+#### Pro fotky a média s moderací
+Pokud je kanál přidán pomocí `/vlakna add`, bot naslouchá novým zprávám:
+1.  **Zpráva obsahuje média**: Bot vytvoří vlákno (pokud je to povoleno).
+2.  **Zpráva je čistý text**:
+    * Bot zkontroluje, zda má autor roli nastavenou v `/vlakna role`.
+    * Pokud **má** výjimku: Zpráva zůstane v kanálu.
+    * Pokud **nemá** výjimku: Bot zprávu smaže a pošle autorovi upozornění do soukromé zprávy (DM).
 
-#### a. Přidání kanálu pro moderaci vláken k fotkám/médiím: `/vlakna add`
-
-Tento příkaz aktivuje moderaci kanálu, kde se budou automaticky vytvářet vlákna pouze pod zprávami s přílohami nebo mediálními odkazy. Jakákoli jiná textová zpráva bude smazána.
-
-* **Jak použít:** Napište do chatu `/vlakna add` a Discord vám nabídne pole k vyplnění:
-    * `channel`: Vyberte **textový kanál**, který chcete nastavit pro tento typ moderace a vláken.
-
-* **Příklad:**
-    ```
-    /vlakna add channel:#obrázky-a-videa
-    ```
-* **Co se stane:** Bot potvrdí, že kanál `#obrázky-a-videa` byl přidán k moderaci. Od této chvíle budou v tomto kanále povoleny pouze zprávy s médii, a pod nimi se budou automaticky vytvářet vlákna pro diskuzi.
-
-#### b. Odebrání kanálu z moderace vláken k fotkám/médiím: `/vlakna remove`
-
-Použijte tento příkaz, pokud chcete deaktivovat moderaci a automatické vytváření vláken k médiím v daném kanálu.
-
-* **Jak použít:** Napište do chatu `/vlakna remove` a zadejte:
-    * `channel`: Vyberte **textový kanál**, který chcete odebrat z moderace.
-
-* **Příklad:**
-    ```
-    /vlakna remove channel:#obrázky-a-videa
-    ```
-* **Co se stane:** Bot potvrdí, že kanál byl odebrán z moderace.
-
-#### c. Výpis moderovaných kanálů pro vlákna k fotkám/médiím: `/vlakna list`
-
-Tento příkaz vám ukáže seznam všech kanálů, které jsou aktuálně nastaveny pro moderaci s automatickým vytvářením vláken k fotkám a médiím.
-
-* **Jak použít:** Jednoduše napište do chatu:
-    ```
-    /vlakna list
-    ```
-* **Co se stane:** Bot vypíše názvy všech moderovaných kanálů. Pokud nejsou žádné kanály nastaveny, bot vás na to upozorní.
+#### Pro automatické reakce
+Bot se pokusí přidat emoji hned po odeslání zprávy uživatelem. Pokud bot narazí na chybu (např. mu někdo odebral práva v konkrétním kanálu), pošle upozornění administrátorům do logu, aby věděli, kde je potřeba práva opravit.
 
 ---
 
-### Jak funguje automatické vytváření vláken v praxi?
-
-#### Pro textové zprávy (s úvodním textem)
-Jakmile je kanál nastaven pomocí `/vlakna textadd`, bot bude **naslouchat všem novým zprávám** v tomto kanálu. Pro každou novou zprávu (která není od bota a již nemá přidělené vlákno) bot:
-1.  Vytvoří nové vlákno pod touto zprávou s názvem `Vlákno uživatele [jméno autora]`.
-2.  Odešle do nově vytvořeného vlákna vámi definovaný úvodní text.
-Tato funkce je perfektní pro kanály podpory, nápady, návrhy nebo FAQ, kde každá původní zpráva zahajuje samostatnou diskusi.
-
-#### Pro fotky a média (s moderací obsahu)
-Pokud je kanál přidán pomocí `/vlakna add`, bot bude **naslouchat všem novým zprávám** v tomto kanálu a:
-* **Pokud zpráva obsahuje přílohy (obrázky, videa) nebo podporovaný mediální odkaz**, bot pod ní automaticky vytvoří vlákno. Název vlákna bude `Diskuze k příspěvku od [jméno autora]` nebo `Diskuze k odkazu [jméno autora]`. Toto vlákno slouží pro veškerou diskuzi k danému mediálnímu obsahu.
-* **Pokud zpráva neobsahuje přílohy ani podporovaný mediální odkaz**, bot tuto zprávu **automaticky smaže** a upozorní autora v soukromé zprávě (DM), že v tomto kanále jsou povoleny pouze snímky obrazovky, videa nebo odkazy, a že pro diskuzi má použít vlákna.
-
----
-
-Doufáme, že vám tento komplexní modul pomůže efektivněji spravovat diskuse a udržovat pořádek na vašem serveru! Pokud máte jakékoli dotazy nebo narazíte na problémy, neváhejte se zeptat administrátorů serveru nebo bot supportu.
+Doufáme, že vám tento komplexní modul pomůže efektivněji spravovat diskuse a udržovat pořádek na vašem serveru!
