@@ -13,7 +13,7 @@ Aby mohla funkce vláken správně fungovat, potřebuje bot na vašem Discord se
 
 * **Číst zprávy/Zobrazit kanály**: Aby bot mohl detekovat nové zprávy.
 * **Posílat zprávy**: Aby bot mohl odeslat úvodní zprávu do vlákna (u textových zpráv) a varovné zprávy (u vláken k fotkám/médiím).
-* **Spravovat vlákna**: Toto je **klíčové oprávnění** pro obě funkce. Bez něj bot nemůže vytvářet, spravovat ani archivovat vlákna.
+* **Spravovat vlákna**: Toto je **klíčové oprávnění** pro obě funkce. Bez něj bot nemůže vytvářy, spravovat ani archivovat vlákna.
 * **Spravovat zprávy**: Pro funkci "Vlákna k fotkám a médiím" je toto oprávnění nezbytné, aby bot mohl mazat zprávy, které neodpovídají nastaveným pravidlům (textové zprávy bez příloh/odkazů).
 * **Přidávat reakce**: Nezbytné pro modul automatických reakcí.
 * **Číst historii zpráv**: Aby bot mohl načíst zprávy a zkontrolovat jejich obsah.
@@ -33,7 +33,7 @@ Aby mohla funkce vláken správně fungovat, potřebuje bot na vašem Discord se
 
 * **Automatické vytváření vláken k médiím**: Bot vytvoří vlákno pod zprávami, které obsahují **obrázky, videa (přílohy)** nebo **odkazy na podporované mediální platformy** (YouTube, Twitch, Instagram, TikTok).
 * **Moderace kanálu**: V nastavených kanálech jsou povoleny **pouze zprávy s přílohami (fotky, videa) nebo mediálními odkazy**. Všechny ostatní textové zprávy jsou automaticky smazány a autor je upozorněn, aby pro diskuzi použil vlákno.
-* **Výjimky pro role**: Můžete definovat role (např. moderátoři), kterým bot zprávy mazat nebude, i když pošlou jen text.
+* **Výjimky pro role**: Můžete definovat role (např. moderátoři), kterým bot zprávy mazat nebude, i když pošlou jen text. **Při nastavování lze nyní uvést až 3 role současně.**
 * **Vlákno pro diskuzi**: Vytvořená vlákna slouží jako místo pro diskuzi k danému mediálnímu obsahu, udržují hlavní kanál čistý a přehledný.
 * **Dynamický název vlákna**: Název vlákna je generován podle typu obsahu a autora (např. `Diskuze k příspěvku od [jméno autora]` nebo `Diskuze k odkazu [jméno autora]`).
 
@@ -103,38 +103,39 @@ Tento příkaz aktivuje moderaci kanálu, kde se budou automaticky vytvářet vl
 * **Jak použít:** Napište do chatu `/vlakna add` a Discord vám nabídne pole k vyplnění:
     * `channel`: Vyberte **textový kanál**, který chcete nastavit pro tento typ moderace a vláken.
     * `tvorba_vlakna`: (Volitelné) Vyberte True/False, zda chcete, aby bot automaticky vytvářel pod médii vlákna.
+    * `role1`, `role2`, `role3`: (Volitelné) Vyberte až tři role, které mají výjimku z moderace a bot jim nebude mazat textové zprávy.
 
 * **Příklad:**
     ```
-    /vlakna add channel:#obrázky-a-videa tvorba_vlakna:True
+    /vlakna add channel:#obrázky-a-videa tvorba_vlakna:True role1:@Admin role2:@VIP
     ```
-* **Co se stane:** Bot potvrdí, že kanál `#obrázky-a-videa` byl přidán k moderaci. Od této chvíle budou v tomto kanále povoleny pouze zprávy s médii, a pod nimi se (volitelně) budou vytvářet vlákna.
+* **Co se stane:** Bot potvrdí, že kanál `#obrázky-a-videa` byl přidán k moderaci. Od této chvíle budou v tomto kanále povoleny pouze zprávy s médii, a pod nimi se (volitelně) budou vytvářet vlákna. Zároveň budou uloženy ID rolí s výjimkou.
 
-#### b. Nastavení výjimek pro role: `/vlakna role`
+#### c. Správa vláken a hromadná úprava výjimek: `/vlakna setthreads`
 
-Tento příkaz umožní vybraným rolím posílat textové zprávy do moderovaných kanálů bez smazání.
+Umožňuje změnit chování tvorby vláken v kanálu, který už je v moderaci přidán, a hromadně spravovat seznam rolí s výjimkou pomocí akcí.
 
-* **Jak použít:** Napište do chatu `/vlakna role` a vyplňte:
-    * `akce`: Vyberte "Pridat" nebo "Odebrat".
-    * `channel`: Kanál, pro který výjimka platí.
-    * `role`: Vyberte roli (např. @Moderátor).
+* **Jak použít:** Napište `/vlakna setthreads` a Discord vám nabídne pole k vyplnění:
+    * `channel`: Vyberte moderovaný kanál.
+    * `akce`: Vyberte typ úpravy rolí (Přidat vybrané / Odebrat vybrané / Nahradit vše / Smazat vše).
+    * `povolit_tvorbu`: Nastavte True/False pro automatickou tvorbu vláken.
+    * `role1`, `role2`, `role3`: Role, kterých se vybraná akce týká.
 
-* **Co se stane:** Bot přidá roli do seznamu výjimek. Pokud člen s touto rolí napíše textovou zprávu do moderovaného kanálu, bot ji nesmaže.
-
-#### c. Zapnutí/vypnutí vláken u existující moderace: `/vlakna setthreads`
-
-Umožňuje změnit chování tvorby vláken v kanálu, který už je v moderaci přidán.
-
-* **Jak použít:** Napište `/vlakna setthreads` a zadejte `channel` a `povolit_tvorbu` (True/False).
+* **Co se stane:** Bot aktualizuje nastavení v databázi i mezipaměti a potvrdí změnu zprávou s aktuálním přehledem stavu vláken a seznamem rolí s výjimkou.
 
 #### d. Výpis moderovaných kanálů: `/vlakna list`
 
+Tento příkaz zobrazí přehled všech kanálů, které bot v současnosti moderuje pro média.
+
 * **Jak použít:** Jednoduše napište do chatu `/vlakna list`.
-* **Co se stane:** Bot vypíše názvy všech moderovaných kanálů, informaci o tom, zda tvoří vlákna, a seznam rolí s výjimkou.
+* **Co se stane:** Bot vypíše názvy všech moderovaných kanálů, informaci o tom, zda v nich tvoří vlákna, a seznam všech rolí, které mají v daných kanálech udělenou výjimku.
 
 #### e. Odebrání kanálu z moderace: `/vlakna remove`
 
-* **Jak použít:** Napište `/vlakna remove` a zadejte `channel`.
+Pokud chcete moderaci média kanálu úplně zrušit.
+
+* **Jak použít:** Napište `/vlakna remove` a zadejte:
+    * `channel`: Vyberte kanál, který chcete z moderace odebrat.
 
 ---
 
