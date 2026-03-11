@@ -70,6 +70,15 @@ Správa přístupu na server na úrovni ID.
     * **Jak použít:** `/unban user_id:<ID_uživatele> reason:<důvod>`
     * **Důležité:** Protože uživatel není na serveru, je nutné zadat jeho číselné **ID**.
 
+### e1. Dočasné zabanování uživatele: `/tempban`
+Automatizovaná správa dočasných trestů s pevným datem vypršení.
+
+* **`/tempban`**: Zabanuje uživatele na serveru, přičemž bot automaticky provede odbanování v nastavený den.
+    * **Parametry:** `user`, `unban_date`, `reason`, `delete_messages_days`, `log_to_db`.
+    * **Formát data:** Datum musí být zadáno ve formátu `DD.MM.YYYY` (např. `15.05.2026`).
+    * **Jak to funguje:** Bot kontroluje databázi v hodinových intervalech. Uživatel je odbanován v první vlně kontrol poté, co nastane půlnoc nastaveného dne (00:00:00).
+    * **Výhoda:** Na rozdíl od nativního Discord timeoutu (`/mute`), který je omezen na maximálně 28 dní, `/tempban` umožňuje nastavit trest na libovolně dlouhou dobu (měsíce i roky).
+
 ### f. Zamčení kanálu: `/lock` a `/unlock`
 Rychlá kontrola nad kanálem v krizových situacích.
 * **`/lock`**: Zakáže roli `@everyone` posílat zprávy do aktuálního kanálu.
