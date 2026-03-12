@@ -79,6 +79,18 @@ Automatizovaná správa dočasných trestů s pevným datem vypršení.
     * **Jak to funguje:** Bot kontroluje databázi v hodinových intervalech. Uživatel je odbanován v první vlně kontrol poté, co nastane půlnoc nastaveného dne (00:00:00).
     * **Výhoda:** Na rozdíl od nativního Discord timeoutu (`/mute`), který je omezen na maximálně 28 dní, `/tempban` umožňuje nastavit trest na libovolně dlouhou dobu (měsíce i roky).
 
+### e2. Kontrola stavu banu: `/checkban`
+Nástroj pro rychlé prověření podrobností o trestu konkrétního uživatele.
+
+* **`/checkban`**: Zobrazí detailní informace o banu uživatele z databáze a systémových záznamů.
+    * **Parametry:** `user_id`
+    * **Jak použít:** `/checkban user_id:312536409665699840`
+    * **Funkcionalita:**
+        * **Identifikace typu banu:** Bot rozpozná, zda se jedná o trvalý ban nebo o aktivní `/tempban`.
+        * **Výpočet zbývajícího času:** U dočasných banů vypočítá a zobrazí přesný čas zbývající do vypršení trestu (dny, hodiny, minuty).
+        * **Kontext trestu:** Zobrazí moderátora, který trest udělil, datum udělení a stanovený důvod.
+    * **Důležité:** Jelikož zabanovaný uživatel již není členem serveru, příkaz vyžaduje zadání jeho číselného **ID**.
+
 ### f. Zamčení kanálu: `/lock` a `/unlock`
 Rychlá kontrola nad kanálem v krizových situacích.
 * **`/lock`**: Zakáže roli `@everyone` posílat zprávy do aktuálního kanálu.
