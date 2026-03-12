@@ -7,6 +7,8 @@ Audit logy - 8,32,128
 
 Statistiky serveru - 8,32,524288 
 
+Utility - 8,32 
+
 Vlastní příkazy a Správa modulů - pouze 8 a 32
 
 ***
