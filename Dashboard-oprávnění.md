@@ -11,6 +11,8 @@ Utility - 8,32
 
 Vlastní příkazy a Správa modulů - pouze 8 a 32
 
+Správa záznamů - pouze 8 a 32
+
 ***
 **Discord oprávnění:**
 
