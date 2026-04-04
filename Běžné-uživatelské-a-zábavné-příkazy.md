@@ -87,19 +87,22 @@ Měří, jak rychle bot reaguje na požadavky z Discord API.
 * **Co se stane:** Bot zobrazí odezvu v milisekundách.
 
 #### d. Vygenerování náhodného čísla: `/random`
-Vygeneruje náhodné celé číslo v zadaném rozmezí.
+Vygeneruje jedno nebo více náhodných celých čísel v zadaném rozmezí. Bot automaticky zajišťuje, že se vylosovaná čísla neopakují (jsou unikátní).
 
 * **Jak použít:**
     ```
-    /random min_value:<minimální_číslo> max_value:<maximální_číslo>
+    /random min_value:<minimální_číslo> max_value:<maximální_číslo> [count:<počet>]
     ```
 * **Parametry:**
-    * `min_value`: Nejnižší možné číslo.
-    * `max_value`: Nejvyšší možné číslo.
-* **Příklad:**
-    ```
-    /random min_value:1 max_value:100
-    ```
+    * `min_value`: Nejnižší možné číslo, které může být vylosováno.
+    * `max_value`: Nejvyšší možné číslo, které může být vylosováno.
+    * `count` *(volitelné)*: Kolik unikátních čísel chcete vylosovat najednou. Pokud parametr nevyplníte, bot vylosuje 1 číslo.
+* **Příklady:**
+    * **Jedno číslo:** `/random min_value:1 max_value:100`
+    * **Více čísel (např. losování utkání):** `/random min_value:1 max_value:4 count:2`
+* **Upozornění:**
+    * Hodnota `count` nesmí být vyšší než počet dostupných čísel v zadaném rozmezí.
+    * Pokud losujete více čísel, bot je pro přehlednost v odpovědi seřadí od nejmenšího po největší.
 
 #### e. Informace o botovi: `/about`
 Zobrazí popis a historii bota.
