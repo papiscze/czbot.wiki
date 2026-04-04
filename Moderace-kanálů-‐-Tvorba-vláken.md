@@ -143,15 +143,15 @@ Pokud chcete moderaci média kanálu úplně zrušit.
 
 Umožňuje botovi automaticky reagovat na každou zprávu v kanálu.
 
-#### a. Přidání reakce: `/reakce add`
-* **Jak použít:** Napište `/reakce add` a zadejte `channel` a `emoji`.
+#### a. Přidání reakce: `/reactions add`
+* **Jak použít:** Napište `/reactions add` a zadejte `channel` a `emoji`.
 * **Co se stane:** Bot potvrdí přidání. Každá nová zpráva v tomto kanálu dostane tuto reakci.
 
-#### b. Výpis reakcí: `/reakce list`
-* **Jak použít:** Napište `/reakce list`. Bot ukáže přehled všech nastavených reakcí na serveru.
+#### b. Výpis reakcí: `/reactions list`
+* **Jak použít:** Napište `/reactions list`. Bot ukáže přehled všech nastavených reakcí na serveru.
 
-#### c. Odebrání reakce: `/reakce remove`
-* **Jak použít:** Napište `/reakce remove` a zadejte `channel` a `emoji`.
+#### c. Odebrání reakce: `/reactions remove`
+* **Jak použít:** Napište `/reactions remove` a zadejte `channel` a `emoji`.
 
 ---
 
