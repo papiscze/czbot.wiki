@@ -1,6 +1,6 @@
-# 😄 Automatické reakce smajlíky v kanálech
+# 😄 Automatické reakce a klíčová slova
 
-Náš bot může automaticky přidávat vybrané smajlíky (reakce) ke každé nové zprávě v určitých kanálech. To je skvělý způsob, jak upozornit na důležité zprávy, nebo jen přidat trochu zábavy a interakce do specifických diskuzí.
+Náš bot může automaticky přidávat vybrané smajlíky (reakce) ke zprávám. To je skvělý způsob, jak upozornit na důležité zprávy, nebo jen přidat trochu zábavy a interakce do specifických diskuzí. Nově bot podporuje i reakce na základě konkrétních klíčových slov.
 
 ---
 
@@ -8,7 +8,7 @@ Náš bot může automaticky přidávat vybrané smajlíky (reakce) ke každé n
 
 Aby mohla funkce automatických reakcí správně fungovat, potřebuje bot na vašem Discord serveru určitá **oprávnění**. Ujistěte se, že bot má následující oprávnění v kanálech, kde ho chcete používat:
 
-* **Číst zprávy/Zobrazit kanály**: Aby bot mohl vidět zprávy v kanálech.
+* **Číst zprávy/Zobrazit kanály**: Aby bot mohl vidět zprávy v kanálech a analyzovat jejich text.
 * **Přidávat reakce**: Toto je **klíčové oprávnění** pro tuto funkci. Bez něj bot nemůže přidávat smajlíky ke zprávám.
 * **Používat externí emoji**: Pokud plánujete používat vlastní smajlíky serveru (ne standardní Unicode smajlíky), bot musí mít toto oprávnění.
 * **Používat příkazy aplikací**: Aby bot mohl reagovat na `/slash` příkazy (jako jsou ty níže).
@@ -17,10 +17,12 @@ Aby mohla funkce automatických reakcí správně fungovat, potřebuje bot na va
 
 ## 💡 Co umí modul automatických reakcí?
 
-* **Automatické přidávání reakcí**: Bot automaticky přidá specifikované smajlíky ke **každé nové zprávě** odeslané v kanálech, které jste nastavili.
-* **Více smajlíků na kanál**: Ke každému kanálu můžete přidat libovolný počet různých smajlíků.
+* **Automatické přidávání reakcí**: Bot automaticky přidá specifikované smajlíky ke **každé nové zprávě** v nastavených kanálech, nebo při detekci **klíčového slova**.
+* **Reakce na klíčová slova**: Můžete nastavit, aby bot reagoval pouze tehdy, pokud zpráva obsahuje určité slovo (např. při "pomoc" přidá 🆘).
+* **Globální reakce**: Reakce na klíčová slova lze nastavit pro celý server najednou bez omezení na konkrétní kanál.
+* **Více smajlíků na kanál/slovo**: Ke každému pravidlu můžete přidat libovolný počet různých smajlíků.
 * **Podpora vlastních smajlíků**: Můžete použít jak standardní Discord/Unicode smajlíky, tak i vlastní smajlíky vašeho serveru.
-* **Jednoduchá správa**: Snadno přidávejte a odebírejte smajlíky z konkrétních kanálů.
+* **Anti-spam ochrana**: Bot mezi přidáváním reakcí čeká **1 sekundu**, aby předešel zahlcení a dodržel technické limity Discordu.
 
 ---
 
@@ -28,54 +30,54 @@ Aby mohla funkce automatických reakcí správně fungovat, potřebuje bot na va
 
 Všechny příkazy pro správu automatických reakcí jsou určeny **pouze pro moderátory serveru**. Tím je zajištěno, že jen oprávnění lidé mohou spravovat tato nastavení.
 
-### 1. Přidání reakce do kanálu: `/reactions add`
+### 1. Přidání reakce: `/reactions add`
 
-Tento příkaz přidá vybraný smajlík k automatickým reakcím v daném kanálu. Po nastavení bude bot automaticky přidávat tento smajlík ke všem **novým zprávám** v daném kanálu.
+Tento příkaz přidá vybraný smajlík k automatickým reakcím. Můžete si vybrat, zda má bot reagovat v celém kanálu, nebo jen na slovo.
 
 * **Jak použít:** Napište do chatu `/reactions add` a Discord vám nabídne pole k vyplnění:
+    * `emoji`: Zadejte **smajlík**, který chcete přidat (Unicode nebo vlastní).
+    * `channel` *(volitelné)*: Vyberte **textový kanál**. Pokud jej nevynecháte, bot bude reagovat v tomto kanále.
+    * `keyword` *(volitelné)*: Zadejte **klíčové slovo**. Bot zareaguje jen tehdy, pokud zpráva toto slovo obsahuje.
 
-    * `channel`: Vyberte **textový kanál**, do kterého chcete přidávat automatické reakce.
-    * `emoji`: Zadejte **smajlík**, který chcete přidat.
-        * **Standardní smajlíky:** Můžete přímo vložit Unicode smajlík (např. `👍`, `😂`).
-        * **Vlastní smajlíky serveru:** Můžete vložit vlastní smajlík serveru (např. `<:custom_emoji:123456789012345678>`). Discord by měl automaticky přeformátovat vložený smajlík do správného tvaru ID.
-
-* **Příklad (přidání palce nahoru do kanálu #diskuze):**
+* **Příklad (reakce na vše v kanále):**
     ```
-    /reactions add channel:#diskuze emoji:👍
+    /reactions add emoji:👍 channel:#diskuze
     ```
-* **Příklad (přidání vlastního smajlíku do kanálu #hlasovani):**
+* **Příklad (reakce na slovo po celém serveru):**
     ```
-    /reactions add channel:#hlasovani emoji:<:ano:123456789012345678>
+    /reactions add emoji:🆘 keyword:sos
     ```
-* **Co se stane:** Bot potvrdí, že reakce byla přidána do kanálu. Pokud už reakce v kanálu existuje, bot vás na to upozorní.
+* **Příklad (reakce na slovo jen v určitém kanále):**
+    ```
+    /reactions add emoji:💰 channel:#obchod keyword:sleva
+    ```
 
 ---
 
-### 2. Odstranění reakce z kanálu: `/reactions remove`
+### 2. Odstranění reakce: `/reactions remove`
 
-Pokud už nechcete, aby bot automaticky přidával určitý smajlík ke zprávám v daném kanálu, použijte tento příkaz.
+Pokud už nechcete, aby bot automaticky přidával určitý smajlík, použijte tento příkaz. **Pozor:** Musíte vyplnit stejné údaje (kanál/keyword), jako při přidávání.
 
-* **Jak použít:** Napište do chatu `/reactions remove` a zadejte:
-
-    * `channel`: Vyberte **textový kanál**, ze kterého chcete reakci odstranit.
-    * `emoji`: Zadejte **smajlík**, který chcete odstranit. Použijte stejný formát jako při přidávání.
-
-* **Příklad (odebrání palce nahoru z kanálu #diskuze):**
+* **Příklad (odebrání reakce na slovo):**
     ```
-    /reactions remove channel:#diskuze emoji:👍
+    /reactions remove emoji:🆘 keyword:sos
     ```
-* **Co se stane:** Bot potvrdí, že reakce byla odstraněna z kanálu. Pokud reakce nebyla nalezena, bot vás na to upozorní.
+* **Příklad (odebrání reakce z kanálu):**
+    ```
+    /reactions remove emoji:👍 channel:#diskuze
+    ```
 
 ---
 
 ### Jak to funguje v praxi?
 
-Jakmile nastavíte automatickou reakci pro kanál, bot bude **naslouchat všem novým zprávám** v tomto kanálu. Jakmile detekuje novou zprávu (která není od jiného bota), automaticky k ní přidá všechny nastavené reakce.
+Jakmile nastavíte automatickou reakci, bot bude **naslouchat novým zprávám**. Pokud zpráva splňuje podmínku (je ve správném kanále nebo obsahuje klíčové slovo), bot k ní přidá nastavené reakce. Klíčová slova nejsou citlivá na velikost písmen (tedy "POMOC" i "pomoc" fungují stejně).
 
 Tato funkce je perfektní pro:
 * **Kanály s pravidly**: Každá nová zpráva může být automaticky "odsouhlasena" ✅.
-* **Kanály s oznámeními**: Uživatelé mohou jednoduše reagovat na oznámení pomocí specifických smajlíků, aniž by museli klikat.
-* **Zábavné kanály**: Přidejte k diskusi spontánní reakce!
+* **Automatickou podporu**: Při výskytu slova "problém" může bot přidat emoji 🛠️.
+* **Hlasování**: U zpráv obsahujících klíčové slovo "návrh" může bot automaticky přidat 👍 a 👎.
+* **Zábavné kanály**: Přidejte k diskusi spontánní reakce na oblíbená slova!
 
 ---
 
